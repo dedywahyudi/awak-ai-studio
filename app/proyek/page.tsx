@@ -21,8 +21,8 @@ const slides: HeroSlide[] = projects.map((p) => {
     beta: p.beta,
     title: p.title,
     summary: p.summary,
-    meta: p.aiUsed.none ? p.aiUsed.label : `AI: ${p.aiUsed.label}`,
-    metaIcon: 'ai',
+    meta: p.aiUsed.none ? undefined : `AI: ${p.aiUsed.label}`,
+    metaIcon: 'ai' as const,
     tags: p.tags,
     kind: phone ? 'phone' : 'website',
     image: cover,
@@ -55,7 +55,7 @@ export default function StudiKasusPage() {
         label="Proyek pilihan"
         prevLabel="Proyek sebelumnya"
         nextLabel="Proyek berikutnya"
-        note="Menampilkan proyek terbaru dan pilihan. Proyek lain tidak ditampilkan."
+        note="Hanya menampilkan proyek terbaru dan pilihan."
       />
 
       <ClosingCta

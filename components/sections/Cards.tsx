@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, BarChart3, Lightbulb, MessageCircle, Play, Sparkles, type LucideIcon } from 'lucide-react';
 import type { Project } from '@/content/projects';
 import { Badge } from '@/components/ui/Badge';
+import { Watermark } from '@/components/sections/ProjectShowcase';
 import { processIcons } from '@/components/sections/ProcessFlow';
 import { categoryLabel, type Post } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
@@ -24,10 +25,11 @@ export function ProjectCard({ project }: { project: Project }) {
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw"
             className="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
           />
+          <Watermark logoClass="h-[10%]" />
           {project.video && (
             <span
               aria-hidden="true"
-              className="absolute left-1/2 top-[calc(50%-40px)] inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_rgba(19,144,251,.5)] ring-4 ring-[rgba(19,144,251,.3)]"
+              className="absolute left-1/2 top-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_rgba(19,144,251,.5)] ring-4 ring-[rgba(19,144,251,.3)]"
             >
               <Play size={16} fill="currentColor" className="ml-0.5" />
             </span>
@@ -58,10 +60,12 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="font-display text-lg font-bold leading-snug text-strong">{project.title}</h3>
           <span className="text-sm leading-relaxed text-muted">{project.summary}</span>
         </span>
-        <span className="flex items-center gap-1.5 text-xs font-medium text-body">
-          <Sparkles size={14} className={project.aiUsed.none ? 'text-subtle' : 'text-link'} aria-hidden="true" />
-          {project.aiUsed.none ? project.aiUsed.label : `AI: ${project.aiUsed.label}`}
-        </span>
+        {!project.aiUsed.none && (
+          <span className="flex items-center gap-1.5 text-xs font-medium text-body">
+            <Sparkles size={14} className="text-link" aria-hidden="true" />
+            {`AI: ${project.aiUsed.label}`}
+          </span>
+        )}
         <ul className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag}>

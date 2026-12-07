@@ -30,7 +30,7 @@ export default function ProjectPage({ params }: { params: Params }) {
   const facts = [
     { label: 'Industri', value: project.industry },
     { label: 'Platform', value: project.platform },
-    { label: 'AI', value: project.aiUsed.detail },
+    ...(project.aiUsed.none ? [] : [{ label: 'AI', value: project.aiUsed.detail }]),
   ];
 
   return (
