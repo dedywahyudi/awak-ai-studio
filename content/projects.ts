@@ -47,6 +47,8 @@ export interface Project {
   gallery: ProjectImage[];
   /** Showcase video. When set, the detail page plays it instead of the gallery (the gallery then only feeds the card cover). */
   video?: { src: string; poster: string; alt: string; /** Phone recording: shown in a narrow device frame. */ portrait?: boolean };
+  /** Other cuts of the showcase video (for example 9:16 and 4:5 for social media), offered as downloads under the player. */
+  videoCuts?: { label: string; src: string }[];
   /** Index of the gallery image used on the list card (defaults to the first). */
   coverIndex?: number;
 }
@@ -443,6 +445,10 @@ const projectList: Project[] = [
       { src: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/02.jpg', alt: 'Pratinjau poster A4 dengan peta rute dan kode QR', width: 1400, height: 788 },
     ],
     video: { src: '/video/showcase-arus-lalin.mp4', poster: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/video-poster.jpg', alt: 'Video demo pemberitahuan lalu lintas: membuat rencana, menggambar penutupan dan pengalihan di peta, mengisi pengumuman, poster A4 dengan kode QR, dan halaman langsung di ponsel' },
+    videoCuts: [
+      { label: 'Story 9:16', src: '/video/showcase-arus-lalin-story.mp4' },
+      { label: 'Feed 4:5', src: '/video/showcase-arus-lalin-feed.mp4' },
+    ],
   },
 ];
 
