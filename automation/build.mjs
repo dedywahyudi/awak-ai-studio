@@ -574,7 +574,7 @@ return [{ json: { request: { model: ${MODEL}, max_tokens: 600, system: PROMPT + 
       String.raw`
 const o = parseModelJson($input.first().json);
 const m = $('Extract message').first().json;
-const reply = String(o.reply || '').trim().slice(0, 900) || 'Terima kasih sudah menghubungi Awak AI Studio. Pemilik kami akan membalas langsung.';
+const reply = String(o.reply || '').trim().slice(0, 900) || 'Terima kasih sudah menghubungi Awak AI Labs. Pemilik kami akan membalas langsung.';
 return [{ json: { waId: m.waId, userText: m.text, reply: reply, handoff: o.handoff === true, reason: String(o.reason || '') } }];
 `,
     { col: 8, row: 0 },

@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BarChart3, Clock, Globe, HeartPulse, MessageCircle, ShieldCheck, Sparkles, Workflow, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Clock, Globe, MessageCircle, ShieldCheck, Sparkles, Workflow, Zap, type LucideIcon } from 'lucide-react';
 import { site } from '@/lib/site';
 import { priceDisclaimer } from '@/lib/pricing';
-import { getProject } from '@/content/projects';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { Container, Eyebrow, Hl, Section } from '@/components/ui/Section';
 import { StarfieldBackground } from '@/components/ui/StarfieldBackground';
 import { ClientLogos } from '@/components/sections/ClientLogos';
 import { HeroMachine } from '@/components/sections/HeroMachine';
+import { RandomProjects } from '@/components/sections/RandomProjects';
 import { PricingCards } from '@/components/sections/PricingCards';
 import { AuditBand } from '@/components/sections/AuditBand';
 import { ClosingCta } from '@/components/sections/ClosingCta';
@@ -73,28 +73,6 @@ const forSmallBusiness: UseCase[] = [
   },
 ];
 
-/** Real projects, read from content/projects.ts so the titles, AI labels and links never go stale. */
-const showcaseProjects: { slug: string; icon: LucideIcon }[] = [
-  { slug: 'aplikasi-web-ai-bidang-medis', icon: HeartPulse },
-  { slug: 'dashboard-command-center', icon: BarChart3 },
-  { slug: 'platform-personalisasi-kondisi-diri', icon: Sparkles },
-];
-
-const forEnterprise: UseCase[] = showcaseProjects.flatMap(({ slug, icon }) => {
-  const project = getProject(slug);
-  if (!project) return [];
-  return [
-    {
-      icon,
-      kind: project.period,
-      title: project.title,
-      body: project.summary,
-      href: `/proyek/${project.slug}`,
-      meta: project.aiUsed.none ? project.aiUsed.label : `AI: ${project.aiUsed.label}`,
-    },
-  ];
-});
-
 function UseCaseGroup({ heading, items, columns }: { heading: string; items: UseCase[]; columns: string }) {
   return (
     <div className="flex flex-col gap-5">
@@ -148,7 +126,7 @@ export default function HomePage() {
           <div className="pointer-events-none relative z-10 flex items-center pb-6 pt-2 lg:flex-1 lg:pb-10 lg:pt-28">
             <Container>
               <div className="pointer-events-auto flex flex-col gap-4 lg:max-w-[42%] xl:max-w-[46%]">
-                <Eyebrow>{`${site.city} — Studio AI untuk bisnis`}</Eyebrow>
+                <Eyebrow>{`${site.city} — AI Labs untuk bisnis`}</Eyebrow>
                 <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-strong md:text-[56px]">
                   Tiga cara AI <Hl>bekerja untuk bisnis</Hl> Anda.
                 </h1>
@@ -228,15 +206,18 @@ export default function HomePage() {
       >
         <div className="flex flex-col gap-10">
           <UseCaseGroup heading="Layanan untuk bisnis Anda" items={forSmallBusiness} columns="md:grid-cols-3" />
-          <UseCaseGroup
-            heading="Proyek nyata untuk perusahaan dan organisasi"
-            items={forEnterprise}
-            columns="md:grid-cols-3"
-          />
+          <div className="flex flex-col gap-5">
+            <Reveal>
+              <h3 className="font-display text-sm font-bold uppercase tracking-widest text-link">
+                Intip proyek nyata untuk perusahaan dan organisasi
+              </h3>
+            </Reveal>
+            <RandomProjects />
+          </div>
         </div>
         <div className="mt-8">
           <Button variant="secondary" href="/proyek" arrow>
-            Lihat Proyek
+            Lihat Semua Proyek
           </Button>
         </div>
       </Section>

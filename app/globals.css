@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Awak AI Studio design tokens (dark is the default theme). */
+/* Awak AI Labs design tokens (dark is the default theme). */
 :root {
   --black-1000: #000000;
   --black-950: #07080c;
@@ -173,7 +173,7 @@ body {
 .launch-flame {
   position: absolute;
   left: 50%;
-  top: 79%;
+  top: 80%;
   width: 11%;
   height: 22%;
   transform: translateX(-50%);

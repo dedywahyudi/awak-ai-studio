@@ -92,14 +92,14 @@ export default function StudioMachine3D({
       <div
         id="scene"
         role="img"
-        aria-label="Animasi 3D studio kecil dengan lima meja kerja dan karyawannya: Kanal, AI Chat, Otomatisasi, Solusi Custom, dan Persetujuan. Pesan pelanggan masuk, dijawab AI dari data bisnis, disiapkan sebagai draf, tercatat di sistem, lalu disetujui manusia sebelum terkirim."
+        aria-label="Animasi 3D labs kecil dengan lima meja kerja dan karyawannya: Kanal, AI Chat, Otomatisasi, Solusi Custom, dan Persetujuan. Pesan pelanggan masuk, dijawab AI dari data bisnis, disiapkan sebagai draf, tercatat di sistem, lalu disetujui manusia sebelum terkirim."
       />
       <div className="vignette" />
       <header className="topbar debug-ui">
         <div className="identity">
           <div>
             <strong>{site.name}</strong>
-            <small>Cara kerja studio</small>
+            <small>Cara kerja labs</small>
           </div>
         </div>
         <div className="status" id="status">
@@ -623,8 +623,8 @@ function initMachineScene(
       }
       img.src = src
     }
-    drawLogo('/images/logo-mark.png', 10, 10, 271, 268)
-    drawLogo('/images/logo-wordmark.png', 310, 22, 714, 244)
+    drawLogo('/images/logo-mark.png', 12, 10, 265, 268)
+    drawLogo('/images/logo-wordmark.png', 310, 26, 714, 236)
     const boardTex = canvasTexture(900, 470, (c, w, h) => {
       c.fillStyle = C.paper
       c.fillRect(0, 0, w, h)

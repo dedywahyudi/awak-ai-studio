@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Admin | Awak AI Studio' },
+  title: { absolute: 'Admin | Awak AI Labs' },
   robots: { index: false, follow: false },
 };
 

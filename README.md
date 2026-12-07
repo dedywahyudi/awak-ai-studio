@@ -1,4 +1,4 @@
-# Awak AI Studio: website
+# Awak AI Labs: website
 
 Company profile + lead-generation site for an AI-augmented digital agency in Medan, aimed at businesses of every size, from small shops to large companies. Bahasa Indonesia, mobile-first, WhatsApp-first conversion, blog for long-term SEO.
 

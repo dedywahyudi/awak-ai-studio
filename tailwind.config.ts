@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * Colors map to CSS variables defined in app/globals.css (Awak AI Studio design tokens).
+ * Colors map to CSS variables defined in app/globals.css (Awak AI Labs design tokens).
  * Note: variable-based colors do not support the `/opacity` modifier. Use arbitrary
  * values (e.g. bg-[rgba(...)]) when a translucent color is needed.
  */
