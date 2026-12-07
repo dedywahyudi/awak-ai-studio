@@ -160,7 +160,7 @@ export const auditProduct = {
   tagline: 'Sebelum mulai, kami audit apa yang sebenarnya dibutuhkan bisnis Anda. Gratis dan tanpa kewajiban.',
   features: [
     'Satu sesi konsultasi: kami pelajari bisnis, alur kerja, dan masalah yang ingin Anda selesaikan',
-    'Ringkasan tertulis dalam 3 hari kerja: kebutuhan Anda dan layanan yang paling masuk akal, termasuk bila jawabannya belum perlu AI',
+    'Ringkasan tertulis berisi kebutuhan Anda dan layanan yang paling masuk akal, termasuk bila jawabannya belum perlu AI',
     'Bila Anda mau lanjut, kami tulis estimasi biaya sebelum Anda membayar apa pun',
   ],
   ctaLabel: 'Minta Audit Gratis',

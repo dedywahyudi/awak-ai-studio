@@ -1,6 +1,6 @@
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { projects } from '@/content/projects';
+import { projectCover, projects } from '@/content/projects';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { HeroSlider, type HeroSlide } from '@/components/sections/HeroSlider';
 import { ClosingCta } from '@/components/sections/ClosingCta';
@@ -12,7 +12,7 @@ export const metadata = pageMeta({
 });
 
 const slides: HeroSlide[] = projects.map((p) => {
-  const cover = p.gallery[p.coverIndex ?? 0];
+  const cover = projectCover(p);
   const phone = p.gallery.length > 0 && p.gallery.every((s) => s.width <= 600 && s.height > s.width);
   return {
     id: p.slug,

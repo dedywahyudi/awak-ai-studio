@@ -8,7 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Container, Eyebrow, Hl, Section } from '@/components/ui/Section';
 import { StarfieldBackground } from '@/components/ui/StarfieldBackground';
 import { ClientLogos } from '@/components/sections/ClientLogos';
-import { HeroMachine } from '@/components/sections/HeroMachine';
+import AwakHeroVisual from '@/components/ui/awak-hero-visual';
 import { RandomProjects } from '@/components/sections/RandomProjects';
 import { PricingCards } from '@/components/sections/PricingCards';
 import { AuditBand } from '@/components/sections/AuditBand';
@@ -145,8 +145,11 @@ export default function HomePage() {
               </div>
             </Container>
           </div>
-          {/* How the studio works, as a 3D machine: under the text on small screens, beside it on wide ones. */}
-          <HeroMachine className="order-first mt-16 h-[540px] sm:h-[560px] lg:absolute lg:inset-0 lg:order-none lg:mt-0 lg:h-auto" />
+          {/* How it works: a core that opens into five steps. Under the text on small screens, beside it on wide ones.
+              The old 3D studio scene (components/ui/studio-machine-3d.tsx) is no longer shown. */}
+          <div className="order-first mx-auto mt-16 w-full max-w-[560px] px-5 sm:px-8 lg:absolute lg:right-[1%] lg:top-1/2 lg:order-none lg:mx-0 lg:mt-0 lg:w-[min(56vw,calc(100svh-180px),860px)] lg:max-w-none lg:-translate-y-1/2 lg:px-0">
+            <AwakHeroVisual />
+          </div>
         </div>
 
         {/* Why choose us, along the bottom of the first screen. */}

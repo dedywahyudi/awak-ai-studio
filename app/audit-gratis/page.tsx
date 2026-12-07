@@ -14,6 +14,12 @@ export const metadata = pageMeta({
   path: '/audit-gratis',
 });
 
+const steps = [
+  { title: 'Sesi konsultasi', when: 'Hari 0' },
+  { title: 'Ringkasan tertulis', when: `Hari kerja ke-${auditProduct.turnaroundDays}` },
+  { title: 'Estimasi biaya', when: 'Bila Anda lanjut' },
+];
+
 export default function AuditGratisPage() {
   return (
     <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden bg-page pb-12 pt-28 md:pb-10">
@@ -35,6 +41,28 @@ export default function AuditGratisPage() {
               </li>
             ))}
           </ul>
+          <div className="rounded-card border border-line bg-card p-5">
+            <p className="text-sm text-muted">Ringkasan tertulis dalam</p>
+            <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-strong">
+              {auditProduct.turnaroundDays} <Hl>hari kerja</Hl>
+            </p>
+            <ol className="mt-5 grid grid-cols-3">
+              {steps.map((step, i) => (
+                <li key={step.title} className="relative">
+                  <div className="flex items-center" aria-hidden="true">
+                    <span className={`h-0.5 flex-1 rounded-full ${i === 0 ? 'opacity-0' : 'bg-link opacity-60'}`} />
+                    <span className="size-2.5 shrink-0 rounded-full bg-link" />
+                    <span className={`h-0.5 flex-1 rounded-full ${i === steps.length - 1 ? 'opacity-0' : 'bg-link opacity-60'}`} />
+                  </div>
+                  <p className="mt-2 text-center text-sm font-semibold text-strong">
+                    <span className="sr-only">Langkah {i + 1}: </span>
+                    {step.title}
+                  </p>
+                  <p className="text-center text-xs text-muted">{step.when}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
           <Button variant="whatsapp" href={waLink(waConsultMessage(auditProduct.name))} className="self-start">
             Chat WhatsApp
           </Button>

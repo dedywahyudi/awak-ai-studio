@@ -13,6 +13,8 @@ export const metadata = pageMeta({
   path: '/tentang',
 });
 
+const teamRoles = ['Tech lead', 'Frontend developer', 'Backend developer', 'DevOps', 'QA engineer', 'Desainer'];
+
 export default function TentangPage() {
   return (
     <>
@@ -95,6 +97,38 @@ export default function TentangPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        tone="section"
+        eyebrow="Tim"
+        title={
+          <>
+            Aplikasi yang sama biasanya dikerjakan tim <Hl>{teamRoles.length} orang</Hl>.
+          </>
+        }
+      >
+        <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-10">
+          <div>
+            <p className="mb-3 text-sm text-muted">Tim pada umumnya · {teamRoles.length} orang</p>
+            <ul className="flex flex-col gap-2">
+              {teamRoles.map((role) => (
+                <li key={role} className="rounded-card border border-line bg-card px-4 py-2.5 text-sm text-body">
+                  {role}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <p className="text-sm text-muted">Awak AI Labs · 1 orang, dibantu AI agent di setiap tahap</p>
+            <p className="rounded-card bg-accent px-6 py-3 font-display text-lg font-bold text-white shadow-[0_0_32px_rgba(19,144,251,0.35)]">
+              Senior engineer
+            </p>
+          </div>
+          <p className="md:pb-1 font-display text-2xl font-bold leading-snug tracking-[-0.02em] text-strong md:text-3xl">
+            1 Senior engineer menjalankan AI agent untuk mengerjakan semuanya, dari desain sampai pengujian.
+          </p>
+        </div>
       </Section>
 
       <ClosingCta
