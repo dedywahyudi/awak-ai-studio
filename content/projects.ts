@@ -409,6 +409,41 @@ const projectList: Project[] = [
     ],
     video: { src: '/video/showcase-harvest.mp4', poster: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/video-poster.jpg', alt: 'Video demo aplikasi mobile panen kelapa sawit: masuk, menu kerja, dan peta TPH', portrait: true },
   },
+  {
+    slug: 'pemberitahuan-lalu-lintas-dan-acara',
+    title: 'Pemberitahuan lalu lintas dan acara dengan poster dan kode QR',
+    period: '2026',
+    beta: true,
+    summary:
+      'Rencana penutupan dan pengalihan jalan digambar di peta, lalu jadi poster A4 dengan kode QR yang membuka halaman peta langsung di ponsel.',
+    tags: ['Peta', 'Poster', 'Kode QR'],
+    industry: 'Lalu lintas, acara, dan pemerintahan daerah',
+    aiUsed: { label: 'Tanpa AI', detail: 'Proyek ini belum memakai AI.', none: true },
+    platform: 'Aplikasi web',
+    intro:
+      'Alat untuk menyampaikan perubahan arus jalan kepada warga: gambar rencana di peta, isi waktu dan arahan, terbitkan, lalu cetak posternya dan bagikan halaman langsungnya.',
+    points: [
+      'Editor peta untuk penutupan jalan, jalur pengalihan, zona, jalan satu arah, area, teks, dan penanda seperti parkir, petugas, dan barikade.',
+      'Dua skenario dalam satu rencana, normal dan acara, dengan pratinjau poster saat Anda mengisi teks.',
+      'Poster A4 siap cetak (PDF dan PNG) dengan kode QR, plus format lain untuk media sosial.',
+      'Halaman langsung di ponsel dengan peta, arahan pengalihan, dan tautan rute ke Google Maps.',
+      'Teks pengumuman dalam Bahasa Indonesia atau English, dengan waktu dalam WIB, WITA, atau WIT.',
+      'Masuk dengan tautan email, anggota tim dengan peran editor dan pemirsa.',
+    ],
+    process: [
+      { icon: 'map-pin', title: 'Buat rencana', body: 'Beri nama rencana dan cari lokasinya di peta.' },
+      { icon: 'route', title: 'Gambar rute', body: 'Gambar penutupan, pengalihan, dan penanda langsung di peta.' },
+      { icon: 'file', title: 'Isi pengumuman', body: 'Tulis waktu, lokasi, dan arahan untuk pengendara. Poster berubah sambil Anda mengetik.' },
+      { icon: 'check', title: 'Terbitkan', body: 'Versi yang terbit dibekukan, lalu poster dan halaman langsung dibuat.' },
+      { icon: 'scan', title: 'Cetak dan bagikan', body: 'Poster A4 dicetak, dan kode QR-nya membuka peta langsung di ponsel.' },
+    ],
+    stack: ['Aplikasi web', 'Peta', 'Poster PDF', 'Kode QR'],
+    gallery: [
+      { src: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/01.jpg', alt: 'Editor: mengisi teks pengumuman dengan pratinjau poster A4', width: 1400, height: 788 },
+      { src: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/02.jpg', alt: 'Pratinjau poster A4 dengan peta rute dan kode QR', width: 1400, height: 788 },
+    ],
+    video: { src: '/video/showcase-arus-lalin.mp4', poster: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/video-poster.jpg', alt: 'Video demo pemberitahuan lalu lintas: membuat rencana, menggambar penutupan dan pengalihan di peta, mengisi pengumuman, poster A4 dengan kode QR, dan halaman langsung di ponsel' },
+  },
 ];
 
 /** Latest year in a period such as "2025 – 2026" (or a single year). */
