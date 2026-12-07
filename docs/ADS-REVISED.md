@@ -13,7 +13,7 @@ Status: DRAFT, nothing is live. **Replaces the ad copy, keywords and creative** 
 | Prices hidden, but every paid service has a **monthly fee after setup** (`priceDisclaimer`) | "Prices hidden, keep out of ads" | Same, plus: never write "gratis" next to anything except the audit; ads say "estimasi tertulis sebelum bayar", which the site backs |
 | Audit page: one session, written summary in 3 working days, "termasuk bila belum perlu AI", written estimate before paying | Same | Used as the main offer in every ad |
 | Trust strip: "15+ tahun pengalaman", "Langsung ke engineer senior", "AI-native, bukan template" | "Ditangani Engineer Senior" only | Safe to use "engineer senior" and "bukan template" (on site). Skip "15+ tahun" in ad text for now (see Before launch) |
-| Dark starry theme, blue accent, 3D studio machine hero | Logo on flat light background | Ad image matches the dark theme (below) |
+| Dark starry theme, blue accent, 3D labs machine hero | Logo on flat light background | Ad image matches the dark theme (below) |
 
 ## Before launch (new or changed items)
 
@@ -39,7 +39,7 @@ Headlines (max 30):
 - WhatsApp, Web, atau Aplikasi
 - Diteruskan ke Tim Bila Ragu
 - Audit Gratis Sebelum Bayar
-- Studio AI di Medan
+- AI Labs di Medan
 - Ditangani Engineer Senior
 
 Descriptions (max 90):
@@ -78,7 +78,7 @@ Headlines:
 - Kami Cari Masalahnya Dulu
 - Estimasi Tertulis di Awal
 - Dirilis Bertahap per Milestone
-- Studio Aplikasi di Medan
+- Labs Aplikasi di Medan
 
 Descriptions:
 - Kami audit dulu apa yang sebenarnya Anda butuhkan, termasuk bila belum perlu AI.
@@ -161,8 +161,8 @@ Scores 1 (worst) to 5 (best) are judgment calls from the site content, not data.
 ## 1. Generic free audit
 
 Offer: the audit itself.
-- Keywords: "audit kebutuhan bisnis", "konsultasi ai untuk bisnis", "konsultasi digitalisasi umkm", "studio ai medan", "konsultasi otomatisasi bisnis"
-- Headlines: Audit Gratis untuk Bisnis Anda / Ketahui Dulu Kebutuhan Anda / Hasil Tertulis dalam 3 Hari / Tanpa Kewajiban / Studio AI di Medan / Konsultasi via WhatsApp / Ditangani Engineer Senior
+- Keywords: "audit kebutuhan bisnis", "konsultasi ai untuk bisnis", "konsultasi digitalisasi umkm", "ai labs medan", "konsultasi otomatisasi bisnis"
+- Headlines: Audit Gratis untuk Bisnis Anda / Ketahui Dulu Kebutuhan Anda / Hasil Tertulis dalam 3 Hari / Tanpa Kewajiban / AI Labs di Medan / Konsultasi via WhatsApp / Ditangani Engineer Senior
 - Descriptions: Satu sesi konsultasi dan ringkasan tertulis dalam 3 hari kerja. Gratis, tanpa kewajiban. / Kami pelajari alur kerja bisnis Anda dan sarankan layanan yang paling masuk akal.
 - Link: `kebutuhan=audit`, `utm_campaign=audit-umum`
 - ChatGPT: "Awak AI: Audit Kebutuhan Gratis" / "Satu sesi + ringkasan tertulis dalam 3 hari kerja. Gratis, tanpa kewajiban."; hints: apakah bisnis saya butuh AI; cara mulai pakai AI untuk bisnis kecil
@@ -186,7 +186,7 @@ Offer: follow-up that runs by itself, approved by the owner.
 
 Offer: AI Chat with the optional "Booking dan pengingat" module, for klinik, salon, bengkel, kursus.
 - Keywords: "chatbot klinik", "reminder janji temu whatsapp", "aplikasi booking salon medan", "sistem booking bengkel", "booking online kursus"
-- Headlines: Booking & Pengingat Otomatis / Untuk Klinik, Salon, Bengkel / Asisten AI Jawab 24 Jam / Pengingat Janji Temu Otomatis / Pelanggan Booking via Chat / Audit Gratis Sebelum Bayar / Studio AI di Medan
+- Headlines: Booking & Pengingat Otomatis / Untuk Klinik, Salon, Bengkel / Asisten AI Jawab 24 Jam / Pengingat Janji Temu Otomatis / Pelanggan Booking via Chat / Audit Gratis Sebelum Bayar / AI Labs di Medan
 - Descriptions: Pelanggan booking dan dapat pengingat lewat chat. Diteruskan ke tim bila bot ragu. / Dijawab dari data bisnis Anda, 24 jam. Audit gratis dulu, estimasi tertulis sebelum bayar.
 - Link: `kebutuhan=ai-chat`, `utm_campaign=vertikal-booking`
 - ChatGPT: "Awak AI: Booking dan Pengingat Otomatis" / "Untuk klinik, salon, bengkel, kursus. Audit gratis dulu, tanpa kewajiban."; hints: cara membuat booking online untuk salon; pengingat janji temu otomatis untuk klinik; chatbot untuk bengkel
@@ -223,6 +223,6 @@ Run Option A. Check search terms on days 3, 6, 9, 12. Apply the kill rules above
 
 You send these yourself. Automation must never message a lead. Target: 20 klinik, salon, bengkel, kursus in Medan, one message each, no copy-paste blasts.
 
-> Halo [nama], saya Dedy dari Awak AI Studio di Medan. Saya lihat [nama usaha] menerima booking lewat [WhatsApp/Instagram]. Kami membantu usaha seperti Anda menjawab pelanggan dan mengirim pengingat janji temu secara otomatis. Kami tawarkan audit gratis: satu sesi, lalu ringkasan tertulis dalam 3 hari kerja, termasuk bila Anda belum perlu AI. Apakah boleh kami kirim detailnya?
+> Halo [nama], saya Dedy dari Awak AI Labs di Medan. Saya lihat [nama usaha] menerima booking lewat [WhatsApp/Instagram]. Kami membantu usaha seperti Anda menjawab pelanggan dan mengirim pengingat janji temu secara otomatis. Kami tawarkan audit gratis: satu sesi, lalu ringkasan tertulis dalam 3 hari kerja, termasuk bila Anda belum perlu AI. Apakah boleh kami kirim detailnya?
 
 Track replies in a sheet with the business type. If outreach beats ads in replies per hour, shift effort there.

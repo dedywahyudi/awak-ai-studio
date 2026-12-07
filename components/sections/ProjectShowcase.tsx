@@ -22,8 +22,8 @@ export function Watermark({ className, logoClass = 'h-[12%]' }: { className?: st
         className,
       )}
     >
-      <Image src="/images/logo-mark.png" alt="" width={600} height={594} className={cn(logoClass, 'w-auto brightness-0 invert')} />
-      <Image src="/images/logo-wordmark.png" alt="" width={900} height={308} className={cn(logoClass, 'w-auto brightness-0 invert')} />
+      <Image src="/images/logo-mark.png" alt="" width={600} height={608} className={cn(logoClass, 'w-auto brightness-0 invert')} />
+      <Image src="/images/logo-wordmark.png" alt="" width={900} height={298} className={cn(logoClass, 'w-auto brightness-0 invert')} />
     </span>
   );
 }

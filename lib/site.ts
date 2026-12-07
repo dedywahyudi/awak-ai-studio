@@ -3,11 +3,11 @@
  * Brand name is not final in the brief: rename it here and it propagates everywhere.
  */
 export const site = {
-  name: 'Awak AI Studio',
+  name: 'Awak AI Labs',
   shortName: 'Awak',
   tagline: 'Bangun. Otomatisasi. Lepas Landas.',
   description:
-    'Studio AI di Medan. Asisten AI yang menjawab 24 jam di kanal mana pun, otomatisasi kerja admin, dan solusi custom. Ditangani langsung engineer senior.',
+    'AI Labs di Medan. Asisten AI yang menjawab 24 jam di kanal mana pun, otomatisasi kerja admin, dan solusi custom. Ditangani langsung engineer senior.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   locale: 'id_ID',
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
@@ -32,7 +32,6 @@ export const nav = [
   { href: '/layanan', label: 'Layanan' },
   { href: '/proyek', label: 'Proyek' },
   { href: '/audit-gratis', label: 'Audit Gratis' },
-  { href: '/blog', label: 'Blog' },
   { href: '/tentang', label: 'Tentang' },
 ] as const;
 
@@ -46,6 +45,5 @@ export const footerLinks = {
   perusahaan: [
     { href: '/tentang', label: 'Tentang' },
     { href: '/proyek', label: 'Proyek' },
-    { href: '/blog', label: 'Blog' },
   ],
 } as const;

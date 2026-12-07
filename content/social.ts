@@ -22,7 +22,7 @@ export interface SocialConfig {
 }
 
 export const socialConfig: SocialConfig = {
-  baseHashtags: ['#AwakAIStudio', '#AIuntukBisnis'],
+  baseHashtags: ['#AwakAILabs', '#AIuntukBisnis'],
   categoryHashtags: {
     'AI untuk UMKM': ['#AIChat', '#BisnisDigital'],
     'Proyek': ['#Proyek', '#TransformasiDigital'],

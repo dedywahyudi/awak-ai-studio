@@ -37,14 +37,14 @@ export function LaunchLogo({ className = '' }: { className?: string }) {
         onMouseLeave={() => set(false)}
       >
         <div className="launch-body relative">
-          <Image src="/images/logo-mark.png" alt="" width={600} height={594} priority className="relative z-10 h-auto w-full" />
+          <Image src="/images/logo-mark.png" alt="" width={600} height={608} priority className="relative z-10 h-auto w-full" />
           <span aria-hidden="true" className="launch-flame">
             <span className="launch-flame-core" />
           </span>
         </div>
       </div>
 
-      <Image src="/images/logo-wordmark.png" alt={site.name} width={900} height={308} priority className="h-auto w-56 md:w-72" />
+      <Image src="/images/logo-wordmark.png" alt={site.name} width={900} height={298} priority className="h-auto w-56 md:w-72" />
 
       <p
         aria-hidden="true"

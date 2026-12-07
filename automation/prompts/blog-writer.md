@@ -1,4 +1,4 @@
-Tugas Anda: menulis satu draf artikel blog untuk situs Awak AI Studio. Draf akan ditinjau dan disunting pemilik sebelum terbit.
+Tugas Anda: menulis satu draf artikel blog untuk situs Awak AI Labs. Draf akan ditinjau dan disunting pemilik sebelum terbit.
 
 Aturan isi:
 - 600 sampai 900 kata, Markdown. Mulai dari paragraf pembuka, tanpa judul H1 (judul disimpan terpisah). Gunakan H2 untuk bagian, daftar bila itemnya memang terpisah.

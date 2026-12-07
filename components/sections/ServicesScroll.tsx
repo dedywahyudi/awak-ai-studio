@@ -9,7 +9,7 @@ import DimensionalWorkflowHero, { type ScrollExperienceContent } from '@/compone
  */
 function buildContent(eyebrow: string, seeAllHref: string): ScrollExperienceContent {
   return {
-  ariaLabel: 'Tiga layanan Awak AI Studio',
+  ariaLabel: 'Tiga layanan Awak AI Labs',
   skip: { label: 'Lewati demonstrasi animasi', target: '#layanan-selesai' },
   intro: {
     eyebrow,

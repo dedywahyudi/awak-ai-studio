@@ -27,7 +27,7 @@ Headlines (max 30):
 C-H01: Aplikasi Custom Bukan Template
 C-H02: Audit Gratis Sebelum Bayar
 C-H03: Tidak Semua Butuh AI
-C-H04: Studio Aplikasi di Medan
+C-H04: Labs Aplikasi di Medan
 C-H05: Kami Cari Masalahnya Dulu
 C-H06: Estimasi Tertulis di Awal
 C-H07: Dikerjakan Engineer Senior

@@ -59,7 +59,7 @@ Skip generic "jasa website medan": crowded, low intent for your offer.
 
 G-H01: Chatbot WhatsApp untuk Bisnis
 G-H02: Asisten AI Jawab 24 Jam
-G-H03: Studio AI di Medan
+G-H03: AI Labs di Medan
 G-H04: Audit Gratis untuk Bisnis Anda
 G-H05: Ditangani Engineer Senior
 G-H06: Otomatisasi Kerja Admin
@@ -71,7 +71,7 @@ G-H10: Konsultasi via WhatsApp
 G-D01: Asisten AI menjawab pelanggan dari data bisnis Anda, di WhatsApp, website, atau aplikasi.
 G-D02: Ikuti audit gratis: satu sesi dan ringkasan tertulis dalam 3 hari kerja. Tanpa kewajiban.
 G-D03: Follow-up lead, penawaran, dan pengingat berjalan otomatis. Anda setujui sebelum terkirim.
-G-D04: Studio AI di Medan. Dikerjakan langsung engineer senior, bukan dioper ke tim junior.
+G-D04: AI Labs di Medan. Dikerjakan langsung engineer senior, bukan dioper ke tim junior.
 
 Pin G-H03 to position 2 only if you want the Medan angle fixed; otherwise leave unpinned.
 
