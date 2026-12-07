@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Lightbulb, MessageCircle, Play, Sparkles, type LucideIcon } from 'lucide-react';
-import type { Project } from '@/content/projects';
+import { projectCover, type Project } from '@/content/projects';
 import { Badge } from '@/components/ui/Badge';
 import { Watermark } from '@/components/sections/ProjectShowcase';
 import { processIcons } from '@/components/sections/ProcessFlow';
@@ -9,22 +9,38 @@ import { categoryLabel, type Post } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
 
 export function ProjectCard({ project }: { project: Project }) {
-  const cover = project.gallery[project.coverIndex ?? 0];
+  const cover = projectCover(project);
+  const phone = !!cover && cover.width <= 600 && cover.height > cover.width;
   return (
     <Link
       href={`/proyek/${project.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent-ring"
     >
       {cover && (
-        <span className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-section">
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            width={cover.width}
-            height={cover.height}
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw"
-            className="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
-          />
+        <span className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-line bg-section">
+          {phone ? (
+            // Phone project: the whole first screen in a device frame, not a cropped slice.
+            <span className="block aspect-[9/19] h-[88%] rounded-[18px] border border-line-strong bg-black p-1">
+              <span className="relative block size-full overflow-hidden rounded-[14px] bg-section">
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  fill
+                  sizes="160px"
+                  className="object-cover object-top"
+                />
+              </span>
+            </span>
+          ) : (
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw"
+              className="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+            />
+          )}
           <Watermark logoClass="h-[10%]" />
           {project.video && (
             <span

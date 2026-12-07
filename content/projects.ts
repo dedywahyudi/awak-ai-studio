@@ -424,3 +424,19 @@ export const projects: Project[] = [...projectList].sort(
 );
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug) ?? null;
+
+/**
+ * Thumbnail for cards and the slider: the video's title screen when the project has a video,
+ * otherwise the first gallery image.
+ */
+export function projectCover(project: Project): ProjectImage | undefined {
+  const first = project.gallery[project.coverIndex ?? 0];
+  if (!project.video) return first;
+  const portrait = project.gallery.length > 0 && project.gallery.every((s) => s.width <= 600 && s.height > s.width);
+  return {
+    src: `/images/projects/${project.slug}/title.jpg`,
+    alt: project.title,
+    width: portrait ? 540 : 1400,
+    height: portrait ? 1200 : 788,
+  };
+}
