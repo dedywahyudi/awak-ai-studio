@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 
 const steps = [
   { title: 'Sesi konsultasi', when: 'Hari 0' },
-  { title: 'Ringkasan tertulis', when: `Hari kerja ke-${auditProduct.turnaroundDays}` },
+  { title: 'Ringkasan tertulis', when: `1 - ${auditProduct.turnaroundDays} hari kerja` },
   { title: 'Estimasi biaya', when: 'Bila Anda lanjut' },
 ];
 
@@ -44,7 +44,7 @@ export default function AuditGratisPage() {
           <div className="rounded-card border border-line bg-card p-5">
             <p className="text-sm text-muted">Ringkasan tertulis dalam</p>
             <p className="mt-1 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-strong">
-              {auditProduct.turnaroundDays} <Hl>hari kerja</Hl>
+              1 - {auditProduct.turnaroundDays} <Hl>hari kerja</Hl>
             </p>
             <ol className="mt-5 grid grid-cols-3">
               {steps.map((step, i) => (
