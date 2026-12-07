@@ -108,7 +108,7 @@ export default function TentangPage() {
           </>
         }
       >
-        <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-10">
+        <div className="grid items-end gap-8 md:grid-cols-3 md:gap-10">
           <div>
             <p className="mb-3 text-sm text-muted">Tim pada umumnya · {teamRoles.length} orang</p>
             <ul className="flex flex-col gap-2">
@@ -119,9 +119,9 @@ export default function TentangPage() {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex w-full flex-col items-start gap-2">
             <p className="text-sm text-muted">Awak AI Labs · 1 orang, dibantu AI agent di setiap tahap</p>
-            <p className="rounded-card bg-accent px-6 py-3 font-display text-lg font-bold text-white shadow-[0_0_32px_rgba(19,144,251,0.35)]">
+            <p className="w-full rounded-card border border-accent bg-accent px-4 py-2.5 text-sm font-medium text-white">
               Senior engineer
             </p>
           </div>
