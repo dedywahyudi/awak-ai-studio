@@ -48,16 +48,6 @@ export function ProjectDetail({
             </video>
             <Watermark logoClass={project.video.portrait ? 'h-[5%]' : undefined} />
           </div>
-          {project.videoCuts && (
-            <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line-strong px-4 py-3 text-sm text-body">
-              <span>Versi untuk media sosial:</span>
-              {project.videoCuts.map((cut) => (
-                <a key={cut.src} href={cut.src} download className="font-semibold text-link underline-offset-2 hover:underline">
-                  {cut.label}
-                </a>
-              ))}
-            </figcaption>
-          )}
         </figure>
       ) : (
         <ProjectShowcase gallery={project.gallery} />
