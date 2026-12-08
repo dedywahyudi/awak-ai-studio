@@ -4,7 +4,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { waConsultMessage, waLink } from '@/lib/whatsapp';
 
 export function ClosingCta({
-  title = 'Mulai dengan satu percakapan.',
+  title = 'Mulai dengan satu chat.',
   description = 'Ceritakan bisnis Anda. Kami bantu pilih layanan yang paling masuk akal.',
   topic,
 }: {
