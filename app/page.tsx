@@ -128,7 +128,7 @@ export default function HomePage() {
               <div className="pointer-events-auto flex flex-col gap-4 lg:max-w-[42%] xl:max-w-[46%]">
                 <Eyebrow>{`${site.city} — AI Labs untuk bisnis`}</Eyebrow>
                 <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-strong md:text-[56px]">
-                  Tiga cara AI <Hl>bekerja untuk bisnis</Hl> Anda.
+                  Maksimalkan potensi AI <Hl>untuk bisnis</Hl> Anda.
                 </h1>
                 <p className="max-w-2xl text-lg leading-relaxed text-body">
                   AI Chat, Otomatisasi, dan Solusi Custom, dibangun di atas data dan alur kerja bisnis Anda sendiri, dengan
@@ -181,7 +181,7 @@ export default function HomePage() {
         eyebrow="01 — Layanan"
         title={
           <>
-            Mulai dari audit gratis, <Hl>lanjut saat siap</Hl>.
+            Mulai dari audit gratis, <Hl>lanjut jika Anda setuju</Hl>.
           </>
         }
         description="Biaya bulanan menjaga sistem Anda tetap diperbarui dan dipantau oleh engineer yang membangunnya."
@@ -212,7 +212,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-5">
             <Reveal>
               <h3 className="font-display text-sm font-bold uppercase tracking-widest text-link">
-                Intip proyek nyata untuk perusahaan dan organisasi
+                Intip proyek yang kami kerjakan untuk perusahaan dan organisasi
               </h3>
             </Reveal>
             <RandomProjects />

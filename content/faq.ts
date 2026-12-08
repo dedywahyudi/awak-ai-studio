@@ -8,6 +8,30 @@ export const pricingFaq: FaqItem[] = [
     a: `Ya, gratis dan tanpa kewajiban. Kami mengobrol tentang bisnis, alur kerja, dan masalah Anda, lalu mengirim ringkasan tertulis dalam ${auditProduct.turnaroundDays} hari kerja: apa yang Anda butuhkan dan layanan mana yang paling masuk akal. Bila Anda ingin lanjut, kami tulis estimasi biaya sebelum Anda membayar apa pun.`,
   },
   {
+    q: 'Layanan apa saja yang tersedia, dan mana yang cocok untuk bisnis saya?',
+    a: 'Ada tiga: AI Chat untuk menjawab pelanggan atau tim berdasarkan data Anda, Otomatisasi untuk pekerjaan berulang seperti follow-up lead, penawaran, dan pengingat, serta Solusi Custom untuk website atau aplikasi sesuai kebutuhan khusus. Bila Anda belum yakin, mulai dari Audit Kebutuhan Gratis: kami bantu memilih yang paling masuk akal, termasuk bila jawabannya belum perlu AI.',
+  },
+  {
+    q: 'Di kanal apa saja AI Chat bisa dipasang?',
+    a: 'WhatsApp, website, aplikasi Anda, Instagram, Telegram, atau email. AI Chat terhubung ke data online maupun offline seperti dokumen PDF, spreadsheet, database, atau arsip, dan jawabannya berasal dari data Anda, bukan karangan model. Bila bot tidak yakin, percakapan diteruskan ke tim Anda.',
+  },
+  {
+    q: 'Pekerjaan apa saja yang bisa diotomatisasi?',
+    a: 'Pekerjaan berulang seperti salin-tempel data, membuat invoice, menyusun laporan, dan memindahkan data antar sistem. Contohnya follow-up lead yang tidak dibalas, penawaran dan invoice otomatis dari data, serta pengingat janji temu atau pembayaran lalu permintaan ulasan. Satu setup mencakup hingga 5 alur kerja, dimulai dari yang paling mendesak.',
+  },
+  {
+    q: 'Apakah otomatisasi mengirim penawaran atau pesan tanpa persetujuan saya?',
+    a: 'Tidak untuk hal penting. Penawaran dan invoice dibuat dari data lalu terkirim setelah Anda setujui. Kami merancang persetujuan manusia di titik-titik penting, supaya AI mempercepat pekerjaan tetapi keputusan tetap di tangan Anda.',
+  },
+  {
+    q: 'Bisakah terhubung ke sistem yang sudah kami pakai?',
+    a: 'Bisa. Otomatisasi dan Solusi Custom dapat terhubung ke WhatsApp, email, form, spreadsheet, CRM, kalender, API, serta sistem kasir, akuntansi, atau ERP yang sudah Anda pakai. Kami cek kecocokannya bersama Anda sebelum membangun.',
+  },
+  {
+    q: 'Apa yang bisa dibuat lewat Solusi Custom?',
+    a: 'Website, web app, aplikasi mobile, atau keduanya, dari company profile sampai sistem internal. Bisa juga ditambah integrasi perangkat IoT seperti CCTV, sensor, GPS, dan meter pintar, atau fitur AI khusus seperti booking, inventori, prakiraan, dan asisten proses internal. Dirilis bertahap dengan milestone yang jelas dan maintenance bulanan.',
+  },
+  {
     q: 'Apakah ada batas jumlah percakapan?',
     a: 'Paket AI Chat sudah termasuk pemakaian wajar. Bila volume percakapan Anda jauh di atas itu, kami sampaikan di proposal dan menyepakati batas serta biaya tambahannya sebelum mulai. Tidak ada tagihan kejutan.',
   },

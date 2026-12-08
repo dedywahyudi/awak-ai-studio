@@ -126,7 +126,7 @@ export function HeroSlider({ slides, heading, label, prevLabel, nextLabel, ctaLa
                 aria-label={`${i + 1} dari ${count}`}
                 aria-hidden={active ? undefined : true}
                 className={cn(
-                  'absolute inset-0 bottom-5 grid grid-rows-[295px_minmax(0,1fr)] gap-5 md:grid-rows-[368px_minmax(0,1fr)] transition-[opacity,visibility,transform] duration-500 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-1 lg:gap-12',
+                  'absolute inset-0 bottom-5 grid grid-rows-[auto_minmax(0,1fr)] gap-5 md:grid-rows-[368px_minmax(0,1fr)] transition-[opacity,visibility,transform] duration-500 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-1 lg:gap-12',
                   active ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0',
                 )}
               >
@@ -145,7 +145,7 @@ export function HeroSlider({ slides, heading, label, prevLabel, nextLabel, ctaLa
                   <h2 className="line-clamp-3 pb-1 font-display text-[26px] font-extrabold !leading-[1.2] tracking-[-0.03em] text-strong sm:text-[32px] md:text-4xl lg:line-clamp-4 lg:text-[40px] xl:text-[44px]">
                     {slide.title}
                   </h2>
-                  <p className="line-clamp-2 text-base leading-relaxed text-body md:line-clamp-3 md:text-lg">{slide.summary}</p>
+                  <p className="hidden text-base leading-relaxed text-body md:line-clamp-3 md:block md:text-lg">{slide.summary}</p>
                   {slide.meta && (
                     <p className="flex items-center gap-1.5 text-sm font-medium text-body">
                       {slide.metaIcon === 'time' ? (
