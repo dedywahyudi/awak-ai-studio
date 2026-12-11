@@ -407,7 +407,7 @@ const projectList: Project[] = [
     gallery: [
       { src: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/video-poster.jpg', alt: 'Menu kerja mandor di aplikasi panen', width: 540, height: 1200 },
     ],
-    video: { src: '/video/showcase-harvest.mp4', poster: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/video-poster.jpg', alt: 'Video demo aplikasi mobile panen kelapa sawit: masuk, menu kerja, dan peta TPH', portrait: true },
+    video: { src: '/video/showcase-harvest.mp4', poster: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/video-poster.jpg', alt: 'Video demo aplikasi mobile panen kelapa sawit: masuk, menu kerja, peta TPH, rekam potong buah, riwayat dokumen kerja, dan debug logs', portrait: true },
   },
   {
     slug: 'pemberitahuan-lalu-lintas-dan-acara',
