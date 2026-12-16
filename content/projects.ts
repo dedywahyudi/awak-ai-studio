@@ -55,7 +55,7 @@ const projectList: Project[] = [
   {
     slug: 'aplikasi-web-ai-bidang-medis',
     title: 'Aplikasi web AI untuk bidang medis',
-    period: '2025 – 2026',
+    period: '2025',
     beta: true,
     summary:
       'Aplikasi web yang menganalisis pola aliran darah dan memprediksi hasil pascaprosedur. Kami mengerjakan frontend dan backend-nya.',
@@ -91,7 +91,7 @@ const projectList: Project[] = [
   {
     slug: 'platform-personalisasi-kondisi-diri',
     title: 'Platform personalisasi kondisi diri dan performa',
-    period: '2025 – 2026',
+    period: '2025',
     beta: true,
     summary:
       'Platform yang memilih dan menyusun sesi latihan sesuai momen pengguna, lalu mengukur perubahannya untuk personalisasi berikutnya.',
@@ -126,7 +126,7 @@ const projectList: Project[] = [
   {
     slug: 'dashboard-command-center',
     title: 'Dashboard command center',
-    period: '2023 – 2025',
+    period: '2024',
     summary:
       'Sistem geospasial dengan peta 2D dan 3D untuk manajemen acara: pemantauan lalu lintas, animasi rute, serta prediksi kepadatan dan saran jalur alternatif saat jalan ditutup.',
     tags: ['React', 'Mapbox', 'Prediksi lalu lintas'],
@@ -452,12 +452,12 @@ const projectList: Project[] = [
 const endYear = (period: string) => Math.max(...(period.match(/\d{4}/g) ?? ['0']).map(Number));
 const startYear = (period: string) => Math.min(...(period.match(/\d{4}/g) ?? ['0']).map(Number));
 
-/** Beta projects first, then newest year first (end year, then start year). Ties keep the order written above. */
+/** Newest year first (end year, then start year), Beta first within a year. Ties keep the order written above. */
 export const projects: Project[] = [...projectList].sort(
   (a, b) =>
-    Number(Boolean(b.beta)) - Number(Boolean(a.beta)) ||
     endYear(b.period) - endYear(a.period) ||
-    startYear(b.period) - startYear(a.period),
+    startYear(b.period) - startYear(a.period) ||
+    Number(Boolean(b.beta)) - Number(Boolean(a.beta)),
 );
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug) ?? null;
