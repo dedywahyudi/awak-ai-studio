@@ -14,13 +14,24 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/proyek/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent-ring"
+      className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent-ring"
     >
+      {/* Year and Beta float over the top corners of the frame. */}
+      <span className="pointer-events-none absolute inset-x-2 top-2 z-10 flex items-center justify-between gap-2">
+        <span className="rounded-full border border-line-strong bg-card px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.1em] text-eyebrow shadow-lg">
+          {project.period}
+        </span>
+        {project.beta && (
+          <span className="rounded-full bg-card shadow-lg">
+            <Badge size="sm">Beta</Badge>
+          </span>
+        )}
+      </span>
       {cover && (
-        <span className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-line bg-section">
+        <span className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-line bg-section">
           {phone ? (
             // Phone project: the whole first screen in a device frame, not a cropped slice.
-            <span className="block aspect-[9/19] h-[88%] rounded-[18px] border border-line-strong bg-black p-1">
+            <span className="absolute bottom-3 left-1/2 top-11 block aspect-[9/19] -translate-x-1/2 rounded-[18px] border border-line-strong bg-black p-1">
               <span className="relative block size-full overflow-hidden rounded-[14px] bg-section">
                 <Image
                   src={cover.src}
@@ -33,7 +44,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </span>
           ) : (
             // Desktop project: the screen in a browser window, as on /proyek.
-            <span className="absolute inset-3 flex flex-col overflow-hidden rounded-xl border border-line-strong bg-card">
+            <span className="absolute inset-x-3 bottom-3 top-11 flex flex-col overflow-hidden rounded-xl border border-line-strong bg-card">
               <span className="flex shrink-0 items-center gap-2 border-b border-line bg-section px-2.5 py-1.5">
                 <span className="flex gap-1">
                   <span className="size-1.5 rounded-full bg-line-strong" />
@@ -49,7 +60,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   src={cover.src}
                   alt={cover.alt}
                   fill
-                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 40vw, 80vw"
+                  sizes="(min-width: 1024px) 440px, 90vw"
                   className="object-cover"
                 />
                 <Watermark logoClass="h-[12%]" />
@@ -62,7 +73,7 @@ export function ProjectCard({ project }: { project: Project }) {
               aria-hidden="true"
               className={cn(
                 'absolute left-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_rgba(19,144,251,.5)] ring-4 ring-[rgba(19,144,251,.3)]',
-                phone ? 'top-1/2' : 'top-[calc(50%+14px)]',
+                phone ? 'top-[calc(50%+16px)]' : 'top-[calc(50%+28px)]',
               )}
             >
               <Play size={16} fill="currentColor" className="ml-0.5" />
@@ -73,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
       {!cover && (
         <span
           aria-hidden="true"
-          className="flex aspect-[16/10] w-full items-center justify-center border-b border-line bg-section text-link"
+          className="flex aspect-[4/3] w-full items-center justify-center border-b border-line bg-section text-link"
         >
           {(() => {
             const Icon = processIcons[project.process[0]?.icon ?? 'file'];
@@ -86,13 +97,9 @@ export function ProjectCard({ project }: { project: Project }) {
         </span>
       )}
       <span className="flex flex-1 flex-col gap-4 p-6">
-        <span className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-eyebrow">{project.period}</span>
-          {project.beta && <Badge size="sm">Beta</Badge>}
-        </span>
         <span className="flex flex-col gap-2">
           <h3 className="font-display text-lg font-bold leading-snug text-strong">{project.title}</h3>
-          <span className="text-sm leading-relaxed text-muted">{project.summary}</span>
+          <span className="line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</span>
         </span>
         {!project.aiUsed.none && (
           <span className="flex items-center gap-1.5 text-xs font-medium text-body">
