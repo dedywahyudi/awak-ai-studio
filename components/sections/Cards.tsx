@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Watermark } from '@/components/sections/ProjectShowcase';
 import { processIcons } from '@/components/sections/ProcessFlow';
 import { categoryLabel, type Post } from '@/lib/types';
-import { formatDate } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 
 export function ProjectCard({ project }: { project: Project }) {
   const cover = projectCover(project);
@@ -32,20 +32,38 @@ export function ProjectCard({ project }: { project: Project }) {
               </span>
             </span>
           ) : (
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              width={cover.width}
-              height={cover.height}
-              sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw"
-              className="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
-            />
+            // Desktop project: the screen in a browser window, as on /proyek.
+            <span className="absolute inset-3 flex flex-col overflow-hidden rounded-xl border border-line-strong bg-card">
+              <span className="flex shrink-0 items-center gap-2 border-b border-line bg-section px-2.5 py-1.5">
+                <span className="flex gap-1">
+                  <span className="size-1.5 rounded-full bg-line-strong" />
+                  <span className="size-1.5 rounded-full bg-line-strong" />
+                  <span className="size-1.5 rounded-full bg-line-strong" />
+                </span>
+                <span aria-hidden="true" className="min-w-0 flex-1 truncate rounded bg-card px-2 text-center text-[10px] leading-4 text-muted">
+                  {project.title}
+                </span>
+              </span>
+              <span className="relative block min-h-0 flex-1 overflow-hidden">
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  fill
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 40vw, 80vw"
+                  className="object-cover"
+                />
+                <Watermark logoClass="h-[12%]" />
+              </span>
+            </span>
           )}
-          <Watermark logoClass="h-[10%]" />
+          {phone && <Watermark logoClass="h-[10%]" />}
           {project.video && (
             <span
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_rgba(19,144,251,.5)] ring-4 ring-[rgba(19,144,251,.3)]"
+              className={cn(
+                'absolute left-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_30px_rgba(19,144,251,.5)] ring-4 ring-[rgba(19,144,251,.3)]',
+                phone ? 'top-1/2' : 'top-[calc(50%+14px)]',
+              )}
             >
               <Play size={16} fill="currentColor" className="ml-0.5" />
             </span>
