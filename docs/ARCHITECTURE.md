@@ -22,7 +22,7 @@ Form (client) -> submitLead server action
 
 A failed email never loses a lead (it is already in the database), and a failed database write never loses a lead if the notification went out.
 
-**Blog**
+**Blog** (offline: the pages live in `app/_blog`, which Next.js does not route. To bring them back, rename the folder to `app/blog` and re-add `/blog` and the posts to `app/sitemap.ts`)
 
 ```
 /blog, /blog/[slug] -> lib/posts.ts -> Supabase (anon key, RLS: published only)
