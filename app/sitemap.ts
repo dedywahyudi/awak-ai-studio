@@ -1,24 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
 import { projects } from '@/content/projects';
-import { getAllPosts } from '@/lib/posts';
-
-export const revalidate = 3600;
 
 const staticRoutes = [
   '',
   '/layanan',
   '/proyek',
   '/tentang',
-  '/blog',
   '/audit-gratis',
   '/keamanan',
   '/kebijakan-privasi',
   '/syarat-ketentuan',
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return [
@@ -32,12 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/proyek/${c.slug}`,
       lastModified: now,
       changeFrequency: 'yearly' as const,
-      priority: 0.6,
-    })),
-    ...posts.map((p) => ({
-      url: `${site.url}/blog/${p.slug}`,
-      lastModified: new Date(p.publishedAt),
-      changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
   ];
