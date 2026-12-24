@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, ShieldCheck, Workflow } from 'lucide-react';
+import { ReceiptText, ShieldCheck, Workflow } from 'lucide-react';
 import { site } from '@/lib/site';
 import { priceDisclaimer } from '@/lib/pricing';
 import { Button } from '@/components/ui/Button';
 import { Container, Eyebrow, Hl, Section } from '@/components/ui/Section';
 import { StarfieldBackground } from '@/components/ui/StarfieldBackground';
 import { ClientLogos } from '@/components/sections/ClientLogos';
+import { StatsStrip } from '@/components/sections/StatsStrip';
 import AwakHeroVisual from '@/components/ui/awak-hero-visual';
 import { FeaturedProjects } from '@/components/sections/FeaturedProjects';
 import { PricingCards } from '@/components/sections/PricingCards';
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
 
 const trust = [
   {
-    icon: Clock,
-    title: '15+ tahun pengalaman',
-    body: 'Dari bisnis lokal sampai perusahaan global, termasuk lewat Topcoder dan Distributed.',
+    icon: ReceiptText,
+    title: 'Biaya tertulis di awal',
+    body: 'Kisaran biaya ditulis sebelum Anda membayar.',
   },
   {
     icon: ShieldCheck,
@@ -47,7 +48,10 @@ export default function HomePage() {
           <div className="pointer-events-none relative z-10 flex items-center pb-6 pt-2 lg:flex-1 lg:pb-10 lg:pt-28">
             <Container>
               <div className="pointer-events-auto flex flex-col gap-4 lg:max-w-[42%] xl:max-w-[46%]">
-                <Eyebrow>{`${site.city} — Sistem dan AI untuk operasional bisnis`}</Eyebrow>
+                <Eyebrow>
+                  <span className="block text-[12px] tracking-[0.04em] sm:text-[13px] sm:tracking-[0.1em]">Berbasis di {site.city}</span>
+                  <span className="block text-[12px] tracking-[0.04em] sm:text-[13px] sm:tracking-[0.1em]">Sistem dan AI untuk operasional bisnis</span>
+                </Eyebrow>
                 <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-strong md:text-[56px]">
                   Kurangi <Hl>pekerjaan berulang</Hl> di bisnis Anda.
                 </h1>
@@ -95,6 +99,7 @@ export default function HomePage() {
       </header>
 
       <ClientLogos />
+      <StatsStrip />
 
       <Section
         id="layanan"
@@ -137,8 +142,8 @@ export default function HomePage() {
       </Section>
 
       <ClosingCta
-        title="Ceritakan pekerjaan yang paling menyita waktu."
-        description="Kami bantu menilai apa yang perlu dibangun, dan apa yang belum perlu."
+        title="Ada pekerjaan yang menyita waktu?"
+        description="Ceritakan cara kerjanya. Kami bantu menilai apa yang perlu dibangun, dan apa yang belum perlu bantuan AI."
       />
     </>
   );

@@ -23,7 +23,7 @@ export const services: Service[] = [
       'Bisa dirancang untuk dipakai tanpa sinyal',
       'Terhubung ke sistem yang sudah ada, setelah kami cek kecocokannya',
       'Fitur AI hanya di bagian yang membutuhkannya',
-      'Diawali sesi perencanaan berbayar untuk menulis spesifikasi, lingkup, dan estimasi biaya',
+      'Diawali sesi perencanaan berbayar untuk menulis spesifikasi, lingkup, dan rincian biaya',
       'Dibayar per tahap yang disepakati, dengan perawatan bulanan setelah rilis',
     ],
   },

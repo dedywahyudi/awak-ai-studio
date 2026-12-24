@@ -31,7 +31,7 @@ export function LogoRows() {
   return (
     <div className="flex flex-col gap-5">
       <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-eyebrow">
-        Klien lokal dan seluruh dunia
+        Klien lokal dan mancanegara
       </p>
       <Marquee label="Klien dan proyek">
         {clients.map((c) => (

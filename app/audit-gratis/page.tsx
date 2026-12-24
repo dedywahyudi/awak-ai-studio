@@ -15,9 +15,9 @@ export const metadata = pageMeta({
 });
 
 const steps = [
-  { title: 'Sesi konsultasi', when: 'Hari 0' },
+  { title: 'Sesi konsultasi', when: 'Hari pertama' },
   { title: 'Ringkasan tertulis', when: `1 - ${auditProduct.turnaroundDays} hari kerja` },
-  { title: 'Estimasi biaya', when: 'Bila Anda lanjut' },
+  { title: 'Kisaran biaya', when: 'Bila Anda lanjut' },
 ];
 
 export default function AuditGratisPage({ searchParams }: { searchParams: { kebutuhan?: string | string[] } }) {

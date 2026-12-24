@@ -68,7 +68,7 @@ export default function TentangPage() {
             Dari klien lokal sampai <Hl>enterprise</Hl> global.
           </>
         }
-        description="Dari klien lokal di Sumatera Utara sampai perusahaan enterprise di berbagai negara. Klien luar negeri kami tangani lewat Topcoder dan Distributed."
+        description="Kami melayani klien lokal di Sumatera Utara, dan klien luar negeri lewat Topcoder dan Distributed."
       >
         <LogoRows />
       </Section>
@@ -79,7 +79,7 @@ export default function TentangPage() {
       >
         <ul className="grid gap-5 md:grid-cols-3">
           {[
-            ['Estimasi tertulis di awal', 'Lingkup dan biaya ditulis sebelum Anda membayar.'],
+            ['Biaya tertulis di awal', 'Kisaran biaya ditulis sebelum Anda membayar.'],
             ['Hal penting tetap Anda putuskan', 'Anda menentukan apa yang boleh berjalan sendiri dan apa yang perlu persetujuan.'],
             ['Data tetap milik Anda', 'Akun, data, dan akses tetap atas nama Anda, termasuk bila Anda berhenti.'],
           ].map(([title, body]) => (
@@ -93,7 +93,7 @@ export default function TentangPage() {
 
       <Section
         tone="section"
-        eyebrow="Tim"
+        eyebrow="Penanggung jawab"
         title={
           <>
             Satu penanggung jawab <Hl>dari awal sampai akhir</Hl>.

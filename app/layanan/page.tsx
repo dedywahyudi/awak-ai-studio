@@ -17,7 +17,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 export const metadata = pageMeta({
   title: 'Layanan',
   description:
-    'Aplikasi custom, otomatisasi admin, dan asisten AI untuk bisnis. Lingkup dan estimasi biaya ditulis sebelum Anda membayar.',
+    'Aplikasi custom, otomatisasi admin, dan asisten AI untuk bisnis. Kisaran biaya ditulis sebelum Anda membayar.',
   path: '/layanan',
 });
 

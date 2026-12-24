@@ -8,8 +8,15 @@ export const stats = [
   { value: '15+', label: 'tahun pengalaman sebagai engineer' },
   { value: '329+', label: 'proyek global untuk klien enterprise' },
   { value: '95%+', label: 'tingkat keberhasilan proyek' },
-  { value: '82+', label: 'kemenangan kompetisi UI/UX dan frontend' },
+  { value: '82+', label: 'kemenangan kompetisi UI/UX dan programming' },
 ] as const;
+
+/** The three numbers on the home page. Values come from the list above, so they can't drift apart. */
+export const homeStats = [
+  { value: stats[0].value, label: 'tahun pengalaman engineer kami' },
+  { value: stats[1].value, label: 'proyek dikerjakan untuk klien global' },
+  { value: stats[3].value, label: 'kemenangan kompetisi UI/UX dan programming' },
+];
 
 export interface Client {
   name: string;

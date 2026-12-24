@@ -7,7 +7,7 @@ export const site = {
   shortName: 'Awak',
   tagline: 'Bangun. Otomatisasi. Lepas Landas.',
   description:
-    'Aplikasi custom, otomatisasi kerja admin, dan asisten AI untuk bisnis di Medan dan sekitarnya. Mulai dari audit gratis, ditangani langsung engineer senior.',
+    'Aplikasi custom, otomatisasi kerja admin, dan asisten AI untuk bisnis di Medan dan seluruh Indonesia. Mulai dari audit gratis, ditangani langsung engineer senior.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   locale: 'id_ID',
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),

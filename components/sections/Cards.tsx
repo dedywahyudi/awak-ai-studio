@@ -115,7 +115,7 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
         <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-link transition group-hover:text-white">
-          Baca selengkapnya
+          Baca Selengkapnya
           <ArrowRight size={16} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </span>
