@@ -19,7 +19,7 @@ const sections = [
     title: 'Di mana data Anda disimpan',
     body: [
       'Data yang dipakai asisten AI, seperti harga, stok, jam buka, dan dokumen, disimpan di database milik Anda. Akun dan data tetap milik Anda, termasuk bila Anda berhenti berlangganan.',
-      'Data yang Anda kirim lewat formulir di situs ini disimpan di Supabase. Kunci akses server tidak pernah dikirim ke browser.',
+      'Data yang Anda kirim lewat formulir di situs ini dikirim ke email kami lewat Resend. Kunci akses server tidak pernah dikirim ke browser.',
     ],
   },
   {
@@ -32,7 +32,7 @@ const sections = [
   {
     title: 'Manusia tetap memutuskan',
     body: [
-      'Tidak ada konten dari AI yang terbit tanpa ditinjau dan disetujui manusia. Tulisan blog dan postingan media sosial berstatus draf sampai disetujui dan dijadwalkan.',
+      'Tidak ada konten dari AI yang terbit tanpa ditinjau dan disetujui manusia. Postingan media sosial berstatus draf sampai disetujui dan dijadwalkan.',
       'Follow-up dan pengingat berjalan otomatis sesuai aturan yang Anda tetapkan. Penawaran dan invoice menunggu persetujuan Anda.',
       'Untuk data sensitif seperti bidang medis, AI diposisikan sebagai pendukung keputusan, dan ahli yang memutuskan.',
     ],

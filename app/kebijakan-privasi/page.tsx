@@ -15,14 +15,14 @@ export const metadata = pageMeta({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Kebijakan Privasi" description="Terakhir diperbarui: Oktober 2026." />
+      <PageHeader eyebrow="Legal" title="Kebijakan Privasi" description="Terakhir diperbarui: Desember 2026." />
       <section className="bg-page pb-16 pt-0 md:pb-28">
         <Container className="max-w-3xl">
           <div className="prose-awak text-base leading-relaxed">
             <h2>Data yang kami kumpulkan</h2>
             <p>
               Saat Anda mengisi formulir, kami menerima nama, nama bisnis, nomor WhatsApp atau email, jenis
-              kebutuhan, perkiraan budget (opsional), dan deskripsi yang Anda tulis. Kami juga mencatat
+              kebutuhan, alamat (opsional), dan deskripsi yang Anda tulis. Kami juga mencatat
               halaman asal formulir.
             </p>
             <h2>Untuk apa data dipakai</h2>
@@ -32,8 +32,7 @@ export default function PrivacyPage() {
             </p>
             <h2>Siapa yang memprosesnya</h2>
             <p>
-              Data disimpan di Supabase, notifikasi dikirim lewat Resend dan sistem otomatisasi kami, dan
-              situs berjalan di Vercel. Analitik memakai Vercel Analytics tanpa cookie pelacak lintas situs.
+              Data dikirim ke email kami lewat Resend, dan situs berjalan di Vercel. Analitik memakai Vercel Analytics tanpa cookie pelacak lintas situs.
             </p>
             <h2>Berapa lama disimpan</h2>
             <p>

@@ -38,7 +38,7 @@ export function Navbar() {
           : 'border-transparent bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between gap-3 px-5 sm:gap-6 md:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-container items-center justify-between gap-2 px-5 sm:gap-6 md:px-8">
         <Link href="/" aria-label={`${site.name}, beranda`} className="flex shrink-0 items-center gap-2">
           <Image
             src="/images/logo-mark.png"
@@ -64,9 +64,10 @@ export function Navbar() {
           <NavTabs tabs={nav} />
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button variant="whatsapp" href={wa} className="min-h-10 px-4">
-            <span className="sm:hidden">WhatsApp</span>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Button variant="whatsapp" href={wa} className="min-h-10 px-4 max-[379px]:gap-1.5 max-[379px]:px-2.5">
+            {/* Very small screens show the icon only; the label stays for screen readers. */}
+            <span className="max-[359px]:sr-only sm:hidden">WhatsApp</span>
             <span className="hidden sm:inline">Chat WhatsApp</span>
           </Button>
           <button
@@ -75,7 +76,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-lg text-strong hover:bg-[rgba(255,255,255,.06)] lg:hidden"
+            className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-lg text-strong hover:bg-[rgba(255,255,255,.06)] lg:hidden"
           >
             {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>

@@ -5,11 +5,11 @@ import { auditProduct, discoveryRange, showPrices } from '@/lib/pricing';
 export const pricingFaq: FaqItem[] = [
   {
     q: 'Apa isi Audit Kebutuhan Gratis, dan apakah benar-benar gratis?',
-    a: `Ya, gratis dan tanpa kewajiban. Kami mengobrol tentang bisnis, alur kerja, dan masalah Anda, lalu mengirim ringkasan tertulis dalam ${auditProduct.turnaroundDays} hari kerja: apa yang Anda butuhkan dan layanan mana yang paling masuk akal. Bila Anda ingin lanjut, kami tulis estimasi biaya sebelum Anda membayar apa pun.`,
+    a: `Ya, gratis dan tanpa kewajiban. Kami mengobrol tentang bisnis, alur kerja, dan masalah Anda, lalu mengirim ringkasan tertulis dalam ${auditProduct.turnaroundDays} hari kerja: apa yang Anda butuhkan dan layanan mana yang paling cocok. Bila Anda ingin lanjut, kami tulis kisaran biayanya sebelum Anda membayar apa pun.`,
   },
   {
     q: 'Layanan apa saja yang tersedia, dan mana yang cocok untuk bisnis saya?',
-    a: 'Ada tiga: Aplikasi Custom untuk web atau aplikasi mobile sesuai cara kerja Anda, Otomatisasi Admin untuk pekerjaan berulang seperti follow-up, penawaran, dan pengingat, serta Asisten AI untuk menjawab pelanggan atau tim berdasarkan data Anda. Bila Anda belum yakin, mulai dari Audit Kebutuhan Gratis: kami bantu memilih yang paling masuk akal, termasuk bila jawabannya belum perlu AI.',
+    a: 'Ada tiga: Aplikasi Custom untuk web atau aplikasi mobile sesuai cara kerja Anda, Otomatisasi Admin untuk pekerjaan berulang seperti follow-up, penawaran, dan pengingat, serta Asisten AI untuk menjawab pelanggan atau tim berdasarkan data Anda. Bila Anda belum yakin, mulai dari Audit Kebutuhan Gratis: kami bantu memilih yang paling cocok, termasuk bila jawabannya belum perlu AI.',
   },
   {
     q: 'Di kanal apa saja Asisten AI bisa dipasang?',
@@ -25,11 +25,11 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Bisakah terhubung ke sistem yang sudah kami pakai?',
-    a: 'Bisa. Otomatisasi Admin dan Aplikasi Custom dapat terhubung ke WhatsApp, email, form, spreadsheet, CRM, kalender, API, serta sistem kasir, akuntansi, atau ERP yang sudah Anda pakai. Kami cek kecocokannya bersama Anda sebelum membangun.',
+    a: 'Bisa. Otomatisasi Admin dan Aplikasi Custom dapat terhubung ke WhatsApp, email, formulir, spreadsheet, CRM, kalender, API, serta sistem kasir, akuntansi, atau ERP yang sudah Anda pakai. Kami cek kecocokannya bersama Anda sebelum membangun.',
   },
   {
     q: 'Apa yang bisa dibuat lewat Aplikasi Custom?',
-    a: 'Website, web app, aplikasi mobile, atau keduanya, dari company profile sampai sistem internal. Fitur AI ditambahkan hanya di bagian yang membutuhkannya. Aplikasi dirilis bertahap, dengan perawatan bulanan setelahnya.',
+    a: 'Website, web app, aplikasi mobile, atau gabungannya, dari company profile sampai sistem internal. Fitur AI ditambahkan hanya di bagian yang membutuhkannya. Aplikasi dirilis bertahap, dengan perawatan bulanan setelahnya.',
   },
   {
     q: 'Apakah ada batas jumlah percakapan?',
@@ -37,7 +37,7 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Kenapa ada biaya bulanan?',
-    a: 'Sistem AI perlu dipantau, diperbarui, dan diperbaiki saat ada yang berubah: harga baru, produk baru, atau alur yang gagal. Biaya bulanan membayar hosting, pemakaian model AI sampai batas wajar, pembaruan data, dan peninjauan rutin oleh engineer yang membangunnya.',
+    a: 'Sistem yang sudah berjalan perlu dipantau, diperbarui, dan diperbaiki saat ada yang berubah: harga baru, produk baru, atau alur yang gagal. Biaya bulanan membayar hosting, pemakaian model AI (bila ada) sampai batas wajar, pembaruan data, dan peninjauan rutin oleh engineer yang membangunnya.',
   },
   {
     q: 'Apakah data bisnis saya aman?',
@@ -57,12 +57,12 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Apa itu sesi perencanaan pada Aplikasi Custom?',
-    a: `Sebelum membangun, kami menyusun spesifikasi, estimasi, dan lingkup tertulis bersama Anda. ${showPrices ? `Biayanya sekitar ${discoveryRange} tergantung lingkup.` : 'Biayanya disesuaikan dengan lingkup dan kami sampaikan lebih dulu.'} Dengan ini Anda mendapat harga yang jelas sebelum memutuskan untuk membangun.`,
+    a: `Sebelum membangun, kami menyusun spesifikasi, lingkup, dan rincian biaya tertulis bersama Anda. ${showPrices ? `Biayanya sekitar ${discoveryRange} tergantung lingkup.` : 'Biayanya disesuaikan dengan lingkup dan kami sampaikan lebih dulu.'} Dengan ini Anda mendapat harga yang jelas sebelum memutuskan untuk membangun.`,
   },
   {
     q: 'Apakah harga bisa berubah setelah konsultasi?',
     a: showPrices
       ? 'Ya. Harga di halaman ini adalah titik awal. Angka final bergantung pada lingkup yang kita sepakati, dan kami menuliskannya sebelum Anda membayar apa pun.'
-      : 'Harga disesuaikan dengan lingkup yang kita sepakati. Kami menuliskannya sebelum Anda membayar apa pun, dan semua layanan berbayar punya biaya bulanan setelah setup selesai.',
+      : 'Harga disesuaikan dengan lingkup yang kita sepakati. Kisarannya kami tulis sebelum Anda membayar apa pun, dan semua layanan berbayar punya biaya bulanan setelah setup selesai.',
   },
 ];

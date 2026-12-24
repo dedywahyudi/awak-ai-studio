@@ -24,13 +24,13 @@ const sections = [
   {
     title: 'Konsultasi dan Audit Gratis',
     body: [
-      'Audit Kebutuhan Gratis tidak mewajibkan Anda membeli apa pun. Hasilnya berupa ringkasan tertulis tentang kebutuhan Anda dan layanan yang paling masuk akal.',
+      'Audit Kebutuhan Gratis tidak mewajibkan Anda membeli apa pun. Hasilnya berupa ringkasan tertulis tentang kebutuhan Anda dan layanan yang paling cocok.',
     ],
   },
   {
     title: 'Harga dan pembayaran',
     body: [
-      'Harga disesuaikan dengan kebutuhan dan dikirim tertulis setelah konsultasi, sebelum Anda membayar apa pun. Tidak ada biaya kejutan.',
+      'Harga disesuaikan dengan kebutuhan. Kisaran biaya dikirim tertulis setelah konsultasi, sebelum Anda membayar apa pun. Tidak ada biaya kejutan.',
       'Layanan berbayar terdiri dari biaya setup (atau biaya build untuk Aplikasi Custom) dan biaya bulanan setelah setup selesai. Biaya bulanan mencakup hosting, pemakaian model AI sampai batas wajar, pembaruan data, dan peninjauan rutin.',
       'Aplikasi Custom diawali sesi perencanaan berbayar, dengan pembayaran per tahap sesuai proposal. Biaya pihak ketiga, seperti WhatsApp Business API, dibayar langsung oleh Anda ke penyedianya.',
     ],
@@ -71,7 +71,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Syarat dan Ketentuan" description="Terakhir diperbarui: Oktober 2026." />
+      <PageHeader eyebrow="Legal" title="Syarat dan Ketentuan" description="Terakhir diperbarui: Desember 2026." />
       <section className="bg-page pb-16 pt-0 md:pb-28">
         <Container className="max-w-3xl">
           <div className="prose-awak text-base leading-relaxed">

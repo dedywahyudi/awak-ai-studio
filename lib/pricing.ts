@@ -125,8 +125,8 @@ export const getProduct = (id: ProductId) => products.find((p) => p.id === id) a
 /** Small label above the big price. */
 export const priceLabel = showPrices ? 'Mulai dari' : 'Harga';
 
-/** Big line on a card: the first thing the buyer pays, or "Estimasi setelah audit". */
-export const headlinePrice = (p: Product) => (showPrices ? shortIdr(p.setup ?? p.monthly) : 'Estimasi setelah audit');
+/** Big line on a card: the first thing the buyer pays, or "Kisaran setelah audit". */
+export const headlinePrice = (p: Product) => (showPrices ? shortIdr(p.setup ?? p.monthly) : 'Kisaran setelah audit');
 
 /** Small line under the big price. Always says there is a monthly fee. */
 export const priceNote = (p: Product) => {
@@ -143,7 +143,7 @@ export const priceNote = (p: Product) => {
 /** Sentence under the price section: how the number is reached. */
 export const priceDisclaimer = showPrices
   ? 'Harga di atas adalah titik awal; angka final kami tulis setelah konsultasi.'
-  : 'Estimasi ditulis sebelum Anda membayar. Setelah sistem berjalan, ada biaya bulanan untuk perawatan dan pemantauan.';
+  : 'Kisaran biaya ditulis sebelum Anda membayar. Setelah sistem berjalan, ada biaya bulanan untuk perawatan dan pemantauan.';
 
 /** Used in the discovery FAQ. Edit if you change the discovery fee. */
 export const discoveryRange = 'Rp 2–5 jt';
@@ -158,8 +158,8 @@ export const auditProduct = {
   tagline: 'Ceritakan pekerjaan yang paling menyita waktu. Kami bantu menilai solusinya, termasuk bila jawabannya belum perlu AI.',
   features: [
     'Satu sesi konsultasi tentang cara kerja dan masalah bisnis Anda',
-    'Ringkasan tertulis berisi kebutuhan Anda dan layanan yang paling masuk akal',
-    'Estimasi biaya bila Anda ingin lanjut, sebelum membayar apa pun',
+    'Ringkasan tertulis berisi kebutuhan Anda dan layanan yang paling cocok',
+    'Kisaran biaya bila Anda ingin lanjut, sebelum membayar apa pun',
   ],
   ctaLabel: 'Minta Audit Gratis',
   href: '/audit-gratis',

@@ -63,7 +63,10 @@ export function localBusinessJsonLd() {
       addressRegion: site.region,
       addressCountry: site.country,
     },
-    areaServed: { '@type': 'City', name: site.city },
+    areaServed: [
+      { '@type': 'City', name: site.city },
+      { '@type': 'Country', name: 'Indonesia' },
+    ],
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

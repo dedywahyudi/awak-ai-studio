@@ -22,7 +22,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 28, color: '#1390FB', letterSpacing: 4 }}>
-          {site.city.toUpperCase()} — AI UNTUK BISNIS
+          {`BERBASIS DI ${site.city.toUpperCase()} · SISTEM DAN AI UNTUK BISNIS`}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ display: 'flex', fontSize: 84, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3 }}>

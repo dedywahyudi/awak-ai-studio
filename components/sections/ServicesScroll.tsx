@@ -46,14 +46,14 @@ function buildContent(eyebrow: string, seeAllHref: string): ScrollExperienceCont
         'Follow-up dan pengingat berjalan otomatis sesuai aturan Anda. Penawaran dan invoice menunggu persetujuan Anda.',
       color: '#1390fb',
       steps: [
-        { title: 'Permintaan masuk', body: 'Dari form, chat, atau email.' },
+        { title: 'Permintaan masuk', body: 'Dari formulir, chat, atau email.' },
         { title: 'Periksa data', body: 'Memeriksa kelengkapan dan aturan persetujuan.' },
         { title: 'Jalankan tindakan', body: 'Memperbarui data Anda dan memberi tahu tim.' },
       ],
       status: 'Aturan persetujuan aktif',
       diagram: {
         nodes: [
-          { icon: 'mail', label: 'Permintaan baru', caption: 'FORM / EMAIL', x: 5, y: 19, step: 0, color: '#5aa2ff' },
+          { icon: 'mail', label: 'Permintaan baru', caption: 'FORMULIR / EMAIL', x: 5, y: 19, step: 0, color: '#5aa2ff' },
           { icon: 'shield-check', label: 'Periksa data', caption: 'ATURAN & PERSETUJUAN', x: 35, y: 19, step: 1, color: '#47cffb' },
           { icon: 'database', label: 'Perbarui data', caption: 'TERSINKRON', x: 72, y: 19, step: 2, color: '#55e2a0' },
           { icon: 'bell', label: 'Beri tahu tim', caption: 'PEMILIK DIKABARI', x: 35, y: 65, step: 2, color: '#ffc66c' },
@@ -85,7 +85,7 @@ function buildContent(eyebrow: string, seeAllHref: string): ScrollExperienceCont
           { icon: 'message-square', label: 'Pelanggan bertanya', caption: 'WHATSAPP / WEBSITE', x: 5, y: 34, step: 0, color: '#5aa2ff' },
           { icon: 'bot', label: 'Asisten AI', caption: 'DATA ANDA', x: 35, y: 34, step: 1, color: '#47cffb' },
           { icon: 'check', label: 'Kirim jawaban', caption: 'JAWABAN DITEMUKAN', x: 74, y: 17, step: 2, color: '#55e2a0' },
-          { icon: 'user-round', label: 'Serahkan ke tim', caption: 'BUTUH TIM ANDA', x: 74, y: 57, step: 2, color: '#ffc66c' },
+          { icon: 'user-round', label: 'Serahkan ke tim', caption: 'PERLU DITANGANI TIM', x: 74, y: 57, step: 2, color: '#ffc66c' },
         ],
         edges: [
           { from: 0, to: 1 },
@@ -103,7 +103,7 @@ function buildContent(eyebrow: string, seeAllHref: string): ScrollExperienceCont
     cta: { label: 'Minta Audit Gratis', href: '/audit-gratis' },
   },
   navLabel: 'Pilih layanan',
-  footer: { disclaimer: 'ALUR ILUSTRATIF · BUKAN DASHBOARD LIVE', scrollHint: 'GULIR UNTUK MELIHAT' },
+  footer: { disclaimer: 'ALUR ILUSTRATIF · BUKAN DATA LANGSUNG', scrollHint: 'GULIR UNTUK MELIHAT' },
   };
 }
 
