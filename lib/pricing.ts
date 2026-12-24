@@ -63,59 +63,57 @@ export interface Product {
   badge?: string;
 }
 
-/** Optional add-on for AI Chat: appointment booking and WhatsApp reminders. Monthly range, IDR. */
+/** Optional add-on for Asisten AI: appointment booking and WhatsApp reminders. Monthly range, IDR. */
 export const bookingModule = { name: 'Booking dan pengingat', from: 500_000, to: 1_000_000 } as const;
 
 export const products: Product[] = [
   {
-    id: 'ai-chat',
-    categoryId: 'layani-pelanggan',
-    name: 'AI Chat',
-    tagline: 'Asisten yang menjawab dari data bisnis Anda, 24 jam, di kanal mana pun yang Anda pakai.',
-    setup: 10_000_000,
-    monthly: 2_000_000,
+    id: 'custom',
+    categoryId: 'bangun',
+    name: 'Aplikasi Custom',
+    tagline: 'Web dan aplikasi mobile yang mengikuti cara kerja bisnis Anda.',
+    setup: 25_000_000,
+    monthly: 3_000_000,
     features: [
-      'Menjawab dari data Anda, online maupun offline',
-      'Dipasang di WhatsApp, website, aplikasi, atau kanal lain',
-      'Diteruskan ke tim Anda saat bot tidak yakin',
-      'Data tetap di database Anda, tidak melatih model',
-      'Laporan pertanyaan yang belum terjawab tiap bulan',
+      'Web, aplikasi mobile, atau keduanya',
+      'Terhubung ke sistem yang sudah ada, setelah kami cek kecocokannya',
+      'Fitur AI hanya di bagian yang membutuhkannya',
+      'Diawali sesi perencanaan berbayar untuk menetapkan lingkup',
+      'Dibayar per tahap, dengan perawatan bulanan setelah rilis',
     ],
-    ctaLabel: 'Hubungi Kami',
+    ctaLabel: 'Tanya via WhatsApp',
     featured: true,
-    badge: 'Mulai dari sini',
   },
   {
     id: 'otomatisasi',
     categoryId: 'operasional',
-    name: 'Otomatisasi',
-    tagline: 'Pekerjaan berulang jalan sendiri, dari kanal atau sistem apa pun: form, chat, email, spreadsheet, API, dan lainnya.',
+    name: 'Otomatisasi Admin',
+    tagline: 'Pekerjaan admin yang berulang berjalan sendiri.',
     setup: 15_000_000,
     monthly: 2_500_000,
     features: [
-      'Hingga 5 alur kerja, mulai dari satu paket awal',
-      'Terhubung ke WhatsApp, email, form, spreadsheet, CRM, dan API',
-      'Penawaran dan invoice dibuat otomatis, Anda setujui dulu',
-      'Dipantau dan diperbaiki bila alur gagal',
-      'Akun dan data tetap milik Anda',
+      'Hingga 5 alur kerja, dimulai dari yang paling mendesak',
+      'Follow-up dan pengingat berjalan otomatis sesuai aturan Anda',
+      'Penawaran dan invoice menunggu persetujuan Anda',
+      'Terhubung ke WhatsApp, email, formulir, dan spreadsheet',
+      'Dipantau dan diperbaiki bila ada alur yang gagal',
     ],
-    ctaLabel: 'Hubungi Kami',
+    ctaLabel: 'Tanya via WhatsApp',
   },
   {
-    id: 'custom',
-    categoryId: 'bangun',
-    name: 'Solusi Custom',
-    tagline: 'Dari ide sampai rilis: web app, aplikasi mobile, atau integrasi sistem.',
-    setup: 25_000_000,
-    monthly: 3_000_000,
+    id: 'ai-chat',
+    categoryId: 'layani-pelanggan',
+    name: 'Asisten AI',
+    tagline: 'Menjawab pertanyaan berulang dari data bisnis Anda, 24 jam.',
+    setup: 10_000_000,
+    monthly: 2_000_000,
     features: [
-      'Web app, aplikasi mobile, atau keduanya, sesuai kebutuhan',
-      'Otomatisasi alur kerja dan integrasi IoT seperti CCTV dan sensor',
-      'Diawali sesi discovery berbayar untuk menetapkan lingkup',
-      'Pembayaran bertahap per milestone yang disepakati',
-      'Dikerjakan langsung engineer senior, dengan maintenance bulanan',
+      'Dipasang di WhatsApp, website, atau aplikasi Anda',
+      'Menjawab berdasarkan dokumen dan data yang Anda setujui',
+      'Diteruskan ke tim saat tidak yakin',
+      'Laporan bulanan berisi pertanyaan yang belum terjawab',
     ],
-    ctaLabel: 'Hubungi Kami',
+    ctaLabel: 'Tanya via WhatsApp',
   },
 ];
 
@@ -127,15 +125,15 @@ export const getProduct = (id: ProductId) => products.find((p) => p.id === id) a
 /** Small label above the big price. */
 export const priceLabel = showPrices ? 'Mulai dari' : 'Harga';
 
-/** Big line on a card: the first thing the buyer pays, or "Hubungi untuk penawaran". */
-export const headlinePrice = (p: Product) => (showPrices ? shortIdr(p.setup ?? p.monthly) : 'Hubungi untuk penawaran');
+/** Big line on a card: the first thing the buyer pays, or "Estimasi setelah audit". */
+export const headlinePrice = (p: Product) => (showPrices ? shortIdr(p.setup ?? p.monthly) : 'Estimasi setelah audit');
 
 /** Small line under the big price. Always says there is a monthly fee. */
 export const priceNote = (p: Product) => {
   if (!showPrices) {
     return p.setup === null
       ? 'Biaya bulanan, tanpa biaya setup'
-      : `${p.id === 'custom' ? 'Biaya build' : 'Biaya setup'} sekali, lalu biaya bulanan`;
+      : 'Biaya awal sekali, lalu biaya bulanan';
   }
   return p.setup === null
     ? '/ bulan, tanpa biaya setup'
@@ -145,7 +143,7 @@ export const priceNote = (p: Product) => {
 /** Sentence under the price section: how the number is reached. */
 export const priceDisclaimer = showPrices
   ? 'Harga di atas adalah titik awal; angka final kami tulis setelah konsultasi.'
-  : 'Harga disesuaikan dengan kebutuhan dan dikirim tertulis setelah konsultasi, sebelum Anda membayar. Semua layanan berbayar punya biaya bulanan setelah setup selesai.';
+  : 'Estimasi ditulis sebelum Anda membayar. Setelah sistem berjalan, ada biaya bulanan untuk perawatan dan pemantauan.';
 
 /** Used in the discovery FAQ. Edit if you change the discovery fee. */
 export const discoveryRange = 'Rp 2–5 jt';
@@ -157,11 +155,11 @@ export const discoveryRange = 'Rp 2–5 jt';
 export const auditProduct = {
   name: 'Audit Kebutuhan Gratis',
   turnaroundDays: 3,
-  tagline: 'Sebelum mulai, kami audit apa yang sebenarnya dibutuhkan bisnis Anda. Gratis dan tanpa kewajiban.',
+  tagline: 'Ceritakan pekerjaan yang paling menyita waktu. Kami bantu menilai solusinya, termasuk bila jawabannya belum perlu AI.',
   features: [
-    'Satu sesi konsultasi: kami pelajari bisnis, alur kerja, dan masalah yang ingin Anda selesaikan',
-    'Ringkasan tertulis berisi kebutuhan Anda dan layanan yang paling masuk akal, termasuk bila jawabannya belum perlu AI',
-    'Bila Anda mau lanjut, kami tulis estimasi biaya sebelum Anda membayar apa pun',
+    'Satu sesi konsultasi tentang cara kerja dan masalah bisnis Anda',
+    'Ringkasan tertulis berisi kebutuhan Anda dan layanan yang paling masuk akal',
+    'Estimasi biaya bila Anda ingin lanjut, sebelum membayar apa pun',
   ],
   ctaLabel: 'Minta Audit Gratis',
   href: '/audit-gratis',

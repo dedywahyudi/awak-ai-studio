@@ -8,7 +8,7 @@ import { ClosingCta } from '@/components/sections/ClosingCta';
 
 export const metadata = pageMeta({
   title: 'Blog',
-  description: 'Catatan praktis dari proyek AI nyata: AI Chat, otomatisasi, analisis data, dan sistem berbasis AI untuk bisnis dari skala kecil sampai besar.',
+  description: 'Catatan praktis dari proyek AI nyata: Asisten AI, otomatisasi, analisis data, dan sistem berbasis AI untuk bisnis dari skala kecil sampai besar.',
   path: '/blog',
 });
 
@@ -47,7 +47,7 @@ export default async function BlogPage() {
               Panduan AI dari <Hl>proyek nyata</Hl>.
             </>
           }
-          description="Catatan praktis dari membangun AI Chat, otomatisasi, analisis data, dan sistem berbasis AI. Bahasa sehari-hari, tanpa istilah yang bikin pusing."
+          description="Catatan praktis dari membangun Asisten AI, otomatisasi, analisis data, dan sistem berbasis AI. Bahasa sehari-hari, tanpa istilah yang bikin pusing."
         />
       )}
       <ClosingCta

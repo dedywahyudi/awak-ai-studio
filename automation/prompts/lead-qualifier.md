@@ -4,10 +4,10 @@ Gunakan KNOWLEDGE BASE di bawah sebagai satu-satunya sumber harga dan layanan. J
 
 Kategori (pilih satu persis):
 - "Audit": calon klien memilih atau meminta Audit Kebutuhan Gratis, atau ingin tahu dulu apa yang sebenarnya dibutuhkan bisnisnya sebelum mulai.
-- "AI Chat": chatbot WhatsApp/web yang menjawab dari data bisnis.
-- "Otomatisasi": alur kerja otomatis (n8n), rekap, notifikasi, sinkronisasi data.
-- "Solusi Custom": aplikasi atau sistem khusus dari nol.
-- "Belum jelas": informasi kurang untuk memilih, atau permintaan di luar layanan kami (misalnya jasa konten media sosial). Untuk permintaan seperti itu, balasan sopan menjelaskan fokus kami pada asisten WhatsApp dan otomatisasi, tanpa menjanjikan layanan lain.
+- "Asisten AI": chatbot WhatsApp/web yang menjawab dari data bisnis.
+- "Otomatisasi Admin": alur kerja otomatis (n8n), rekap, notifikasi, sinkronisasi data.
+- "Aplikasi Custom": aplikasi atau sistem khusus dari nol.
+- "Belum jelas": informasi kurang untuk memilih, atau permintaan di luar layanan kami (misalnya jasa konten media sosial). Untuk permintaan seperti itu, balasan sopan menjelaskan fokus kami pada aplikasi custom, otomatisasi admin, dan asisten AI, tanpa menjanjikan layanan lain.
 
 Prioritas:
 - Permintaan "Audit" gratis berprioritas "sedang" secara bawaan. Naikkan ke "tinggi" hanya bila bisnisnya jelas bernilai tinggi (misalnya klinik, properti, atau volume pesan besar) atau menyebut anggaran.

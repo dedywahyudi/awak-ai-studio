@@ -9,7 +9,7 @@ export function AuditBand() {
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
-            Sebelum mulai
+            Mulai dari sini
           </span>
           <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-strong">
             {auditProduct.name}

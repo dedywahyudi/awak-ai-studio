@@ -9,11 +9,9 @@ import { ClosingCta } from '@/components/sections/ClosingCta';
 
 export const metadata = pageMeta({
   title: 'Tentang',
-  description: `Kenali ${site.name}: agensi digital berbantuan AI di ${site.city}, ditangani langsung oleh engineer senior, untuk bisnis dari skala kecil sampai besar.`,
+  description: `Kenali ${site.name}: aplikasi custom, otomatisasi, dan asisten AI dari ${site.city}, ditangani langsung oleh satu engineer senior.`,
   path: '/tentang',
 });
-
-const teamRoles = ['Tech lead', 'Frontend developer', 'Backend developer', 'DevOps', 'QA engineer', 'Desainer'];
 
 export default function TentangPage() {
   return (
@@ -25,24 +23,18 @@ export default function TentangPage() {
             <div className="flex flex-col gap-3">
               <Eyebrow>Tentang</Eyebrow>
               <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-strong md:text-[56px]">
-                Klien lokal dan <Hl>seluruh dunia</Hl>.
+                Satu engineer senior, <Hl>dibantu AI</Hl>.
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-body">
-                {`"Awak" dalam bahasa Medan berarti kita atau orang kita. Awak juga berarti awak kapal, kru yang mengendalikan roket atau AI. Itulah arah kami: kru yang membantu mengantar mimpi Anda ke orbit.`}
+                {`"Awak" dalam bahasa Medan berarti kita atau orang kita. Kami bekerja seperti itu: dekat, terus terang, dan ikut memikirkan masalah Anda.`}
               </p>
               <div className="mt-1 flex flex-col gap-2.5 border-t border-line pt-4 text-sm leading-relaxed text-body">
                 <p>
-                  {site.name} berdiri karena satu pengamatan sederhana: banyak bisnis, dari usaha kecil sampai perusahaan besar, punya
-                  pelanggan, tetapi kehabisan waktu untuk membalas pesan dan mengurus pekerjaan administratif. Alat AI sudah ada. Yang
-                  kurang adalah orang yang mau memasangnya dengan benar, sesuai data dan cara kerja bisnis Anda.
-                </p>
-                <p>
-                  Kami tidak menjual template. Setiap solusi dirancang dari data dan alur kerja Anda, lalu dirawat setiap bulan agar
-                  tetap berguna.
+                  Banyak bisnis kehabisan waktu untuk pekerjaan yang sama setiap hari. Alatnya sudah ada. Yang sering kurang
+                  adalah orang yang memahami cara kerja Anda, lalu memasangnya dengan benar.
                 </p>
                 <blockquote className="rounded-card border border-line-featured bg-featured px-4 py-3 font-display text-base font-bold leading-snug text-strong">
-                  Setiap klien ditangani langsung oleh engineer senior, dibantu sistem AI untuk delivery lebih cepat. Bukan dioper ke
-                  tim junior.
+                  Anda berbicara langsung dengan engineer yang membangun sistem Anda, dari audit sampai perawatan.
                 </blockquote>
               </div>
             </div>
@@ -76,7 +68,7 @@ export default function TentangPage() {
             Dari klien lokal sampai <Hl>enterprise</Hl> global.
           </>
         }
-        description="Dari klien lokal di Sumatera Utara sampai perusahaan enterprise di berbagai negara. Klien dan tim remote dari luar negeri kami tangani lewat Topcoder dan Distributed."
+        description="Dari klien lokal di Sumatera Utara sampai perusahaan enterprise di berbagai negara. Klien luar negeri kami tangani lewat Topcoder dan Distributed."
       >
         <LogoRows />
       </Section>
@@ -87,8 +79,8 @@ export default function TentangPage() {
       >
         <ul className="grid gap-5 md:grid-cols-3">
           {[
-            ['Harga jelas di depan', 'Estimasi tertulis sebelum Anda membayar. Tidak ada biaya kejutan.'],
-            ['AI dibantu manusia', 'Konten dan jawaban penting ditinjau manusia. AI mempercepat, bukan menggantikan tanggung jawab.'],
+            ['Estimasi tertulis di awal', 'Lingkup dan biaya ditulis sebelum Anda membayar.'],
+            ['Hal penting tetap Anda putuskan', 'Anda menentukan apa yang boleh berjalan sendiri dan apa yang perlu persetujuan.'],
             ['Data tetap milik Anda', 'Akun, data, dan akses tetap atas nama Anda, termasuk bila Anda berhenti.'],
           ].map(([title, body]) => (
             <li key={title} className="flex flex-col gap-2 rounded-card border border-line bg-card p-6">
@@ -104,32 +96,11 @@ export default function TentangPage() {
         eyebrow="Tim"
         title={
           <>
-            Aplikasi yang sama biasanya dikerjakan tim <Hl>{teamRoles.length} orang</Hl>.
+            Satu penanggung jawab <Hl>dari awal sampai akhir</Hl>.
           </>
         }
-      >
-        <div className="grid items-end gap-8 md:grid-cols-3 md:gap-10">
-          <div>
-            <p className="mb-3 text-sm text-muted">Tim pada umumnya · {teamRoles.length} orang</p>
-            <ul className="flex flex-col gap-2">
-              {teamRoles.map((role) => (
-                <li key={role} className="rounded-card border border-line bg-card px-4 py-2.5 text-sm text-body">
-                  {role}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex w-full flex-col items-start gap-2">
-            <p className="text-sm text-muted">Awak AI Labs · 1 orang, dibantu AI agent di setiap tahap</p>
-            <p className="w-full rounded-card border border-accent bg-accent px-4 py-2.5 text-sm font-medium text-white">
-              Senior engineer
-            </p>
-          </div>
-          <p className="md:pb-1 font-display text-2xl font-bold leading-snug tracking-[-0.02em] text-strong md:text-3xl">
-            1 Senior engineer menjalankan AI agent untuk mengerjakan semuanya, dari desain sampai pengujian.
-          </p>
-        </div>
-      </Section>
+        description={`${site.founder.name} menangani desain, pengembangan, dan pengujian, dengan bantuan AI di setiap tahap. Lebih sedikit serah terima, dan Anda selalu tahu harus bertanya kepada siapa.`}
+      />
 
       <ClosingCta
         title="Ingin ngobrol langsung?"

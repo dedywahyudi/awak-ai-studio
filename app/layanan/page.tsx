@@ -15,7 +15,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 export const metadata = pageMeta({
   title: 'Layanan',
   description:
-    'AI Chat, Otomatisasi, dan Solusi Custom untuk bisnis dari skala kecil sampai besar, dengan lingkup dan biaya yang jelas. Dibangun khusus, bukan template.',
+    'Aplikasi custom, otomatisasi admin, dan asisten AI untuk bisnis. Lingkup dan estimasi biaya ditulis sebelum Anda membayar.',
   path: '/layanan',
 });
 
@@ -39,7 +39,7 @@ export default function LayananPage() {
                   key={s.id}
                   id={s.id}
                   className={`flex flex-col gap-5 rounded-pricing border p-7 lg:row-span-4 lg:grid lg:gap-y-5 lg:[grid-template-rows:subgrid] ${
-                    s.id === 'ai-chat' ? 'border-line-featured bg-featured shadow-featured' : 'border-line bg-card'
+                    s.id === 'custom' ? 'border-line-featured bg-featured shadow-featured' : 'border-line bg-card'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -76,7 +76,7 @@ export default function LayananPage() {
                       <span>{priceNote(product)}</span>
                     </p>
                     <Button
-                      variant={s.id === 'ai-chat' ? 'primary' : 'secondary'}
+                      variant={s.id === 'custom' ? 'primary' : 'secondary'}
                       href={waLink(waConsultMessage(product.name))}
                       arrow
                       fullWidth
