@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { Check, Star } from 'lucide-react';
 import { headlinePrice, priceLabel, priceNote, products, type Product } from '@/lib/pricing';
+import { auditHref } from '@/lib/lead-options';
 import { waConsultMessage, waLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/Badge';
@@ -59,6 +61,12 @@ function PricingCard({ product }: { product: Product }) {
         >
           {product.ctaLabel}
         </Button>
+        <Link
+          href={auditHref(product.id)}
+          className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-link hover:text-white"
+        >
+          Isi Formulir<span className="sr-only"> untuk {product.name}</span>
+        </Link>
       </div>
     </article>
   );

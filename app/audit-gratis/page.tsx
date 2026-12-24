@@ -20,7 +20,8 @@ const steps = [
   { title: 'Estimasi biaya', when: 'Bila Anda lanjut' },
 ];
 
-export default function AuditGratisPage() {
+export default function AuditGratisPage({ searchParams }: { searchParams: { kebutuhan?: string | string[] } }) {
+  const need = needFromQuery(searchParams.kebutuhan);
   return (
     <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden bg-page pb-12 pt-28 md:pb-10">
       <StarfieldBackground />
@@ -68,7 +69,7 @@ export default function AuditGratisPage() {
           </Button>
         </div>
         <div className="rounded-pricing border border-line bg-card p-6 md:p-8">
-          <LeadForm defaultNeed={needFromQuery.audit} />
+          <LeadForm key={need} defaultNeed={need} />
         </div>
       </Container>
     </section>
