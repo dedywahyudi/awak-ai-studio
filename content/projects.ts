@@ -36,6 +36,8 @@ export interface Project {
   /** Which AI the project uses: short label for the card, one line for the detail page. `none` = no AI. */
   aiUsed: { label: string; detail: string; none?: boolean };
   platform: string;
+  /** What we did on the project, when known. */
+  role?: string;
   intro: string;
   /** Key features. */
   points: string[];
@@ -43,31 +45,32 @@ export interface Project {
   process: ProcessStep[];
   /** How AI is used. Only where it is evident; otherwise omitted. */
   ai?: { title: string; body: string }[];
+  /** Real technologies only. Empty hides the section. */
   stack: string[];
   gallery: ProjectImage[];
   /** Showcase video. When set, the detail page plays it instead of the gallery (the gallery then only feeds the card cover). */
   video?: { src: string; poster: string; alt: string; /** Phone recording: shown in a narrow device frame. */ portrait?: boolean };
-  /** Index of the gallery image used on the list card (defaults to the first). */
-  coverIndex?: number;
+  /** Product screen for the thumbnail. Without it, the first gallery image is used. */
+  cover?: ProjectImage;
 }
 
 const projectList: Project[] = [
   {
     slug: 'aplikasi-web-ai-bidang-medis',
-    title: 'Aplikasi web AI untuk bidang medis',
+    title: 'Aplikasi analisis citra stroke',
     period: '2025',
     beta: true,
     summary:
-      'Aplikasi web yang menganalisis pola aliran darah dan memprediksi hasil pascaprosedur. Kami mengerjakan frontend dan backend-nya.',
+      'Aplikasi web yang membantu tenaga ahli menilai aliran darah pada citra angiografi kasus stroke iskemik.',
     tags: ['React', 'PostgreSQL', 'AI'],
     industry: 'Kesehatan',
     aiUsed: { label: 'Computer vision', detail: 'Computer vision untuk citra medis (DICOM): analisis angiografi dan probabilitas skor mTICI.' },
     platform: 'Aplikasi web',
+    role: 'Mengembangkan dan memelihara frontend dan backend',
     intro:
-      'Aplikasi web berbasis AI untuk menilai reperfusi pada kasus stroke iskemik (skor mTICI), dengan menganalisis citra angiografi dan pola aliran darah.',
+      'Tenaga ahli memilih citra angiografi, lalu melihat perkiraan skor aliran darah (mTICI) dan peta pendukungnya.',
     points: [
-      'Mengembangkan dan memelihara frontend dan backend aplikasi.',
-      'Alur analisis empat langkah: pilih berkas DICOM, lokalisasi titik masuk, pilih fase kapiler, analisis.',
+      'Analisis dalam empat langkah: pilih berkas DICOM, tandai titik masuk, pilih fase kapiler, lalu analisis.',
       'Menampilkan probabilitas skor mTICI serta peta peak height dan AUC.',
       'Hasil menjadi masukan bagi tenaga ahli, bukan keputusan akhir.',
     ],
@@ -76,7 +79,7 @@ const projectList: Project[] = [
       { icon: 'scan', title: 'Lokalisasi titik masuk', body: 'Titik masuk pembuluh darah (inlet) ditandai pada citra.' },
       { icon: 'layers', title: 'Pilih fase kapiler', body: 'Fase kapiler yang akan dianalisis dipilih.' },
       { icon: 'chart', title: 'Analisis hasil', body: 'Sistem menampilkan probabilitas skor mTICI untuk kondisi awal.' },
-      { icon: 'map', title: 'Baca peta detail', body: 'Peta peak height dan AUC membantu membaca pola aliran darah.' },
+      { icon: 'map', title: 'Baca hasilnya', body: 'Peta peak height dan AUC membantu membaca pola aliran darah.' },
     ],
     ai: [
       { title: 'Analisis citra angiografi', body: 'Citra DICOM dari dua sudut pandang diproses menjadi probabilitas skor mTICI serta peta peak height dan area di bawah kurva (AUC).' },
@@ -86,21 +89,21 @@ const projectList: Project[] = [
     gallery: [
       { src: '/images/projects/aplikasi-web-ai-bidang-medis/01.jpg', alt: 'Memilih berkas DICOM tampak lateral dan frontal', width: 1400, height: 995 },
     ],
-    video: { src: '/video/showcase-qas.mp4', poster: '/images/projects/aplikasi-web-ai-bidang-medis/video-poster.jpg', alt: 'Video demo aplikasi web AI untuk bidang medis: mengunggah citra DICOM, lokalisasi titik masuk, dan skor mTICI beserta peta PH, AUC, dan TTP' },
+    video: { src: '/video/showcase-qas.mp4', poster: '/images/projects/aplikasi-web-ai-bidang-medis/video-poster.jpg', alt: 'Video demo aplikasi analisis citra stroke: mengunggah citra DICOM, lokalisasi titik masuk, dan skor mTICI beserta peta PH, AUC, dan TTP' },
   },
   {
     slug: 'platform-personalisasi-kondisi-diri',
-    title: 'Platform personalisasi kondisi diri dan performa',
+    title: 'Pendamping persiapan dan pemulihan diri',
     period: '2025',
     beta: true,
     summary:
-      'Platform yang memilih dan menyusun sesi latihan sesuai momen pengguna, lalu mengukur perubahannya untuk personalisasi berikutnya.',
-    tags: ['Personalisasi', 'Rekomendasi sesi', 'Beta'],
+      'Pengguna menceritakan momen yang dihadapi lewat chat, lalu mendapat rangkaian sesi latihan yang sesuai.',
+    tags: ['Personalisasi', 'Rekomendasi sesi'],
     industry: 'Kesehatan dan performa',
     aiUsed: { label: 'AI percakapan', detail: 'AI percakapan (large language model) untuk memahami kebutuhan pengguna dan menyusun sesi.' },
     platform: 'Aplikasi web',
     intro:
-      'Platform beta yang membantu pengguna bersiap menghadapi momen penting atau pulih setelahnya, lewat sesi yang disusun sesuai kebutuhan mereka.',
+      'Pengguna menjelaskan situasinya lewat chat, memilih kondisi yang diinginkan, lalu menjalankan sesi yang disusun untuknya.',
     points: [
       'Pengguna menceritakan momen yang sedang dihadapi lewat chat.',
       'Pengguna memilih kondisi yang diinginkan, misalnya tenang atau fokus.',
@@ -117,26 +120,26 @@ const projectList: Project[] = [
       { title: 'Obrolan berbasis AI', body: 'Pengguna menceritakan momen dan kondisi yang diinginkan lewat percakapan, bukan formulir panjang.' },
       { title: 'Penyusunan sesi', body: 'Sistem memilih dan menyusun segmen sesi yang sesuai, lalu belajar dari perubahan yang dicatat pengguna.' },
     ],
-    stack: ['Personalisasi', 'Rekomendasi sesi'],
+    stack: [],
     gallery: [
       { src: '/images/projects/platform-personalisasi-kondisi-diri/video-poster.jpg', alt: 'Obrolan untuk menceritakan momen dan kondisi yang diinginkan', width: 1400, height: 788 },
     ],
-    video: { src: '/video/showcase-soul-sanctuary.mp4', poster: '/images/projects/platform-personalisasi-kondisi-diri/video-poster.jpg', alt: 'Video demo platform personalisasi kondisi diri dan performa: check-in singkat, obrolan dengan AI, memilih segmen sesi, menjalankan sesi, dan memantau perkembangan' },
+    video: { src: '/video/showcase-soul-sanctuary.mp4', poster: '/images/projects/platform-personalisasi-kondisi-diri/video-poster.jpg', alt: 'Video demo pendamping persiapan dan pemulihan diri: check-in singkat, obrolan dengan AI, memilih segmen sesi, menjalankan sesi, dan memantau perkembangan' },
   },
   {
     slug: 'dashboard-command-center',
-    title: 'Dashboard command center',
+    title: 'Peta perencanaan acara dan lalu lintas',
     period: '2024',
     summary:
-      'Sistem geospasial dengan peta 2D dan 3D untuk manajemen acara: pemantauan lalu lintas, animasi rute, serta prediksi kepadatan dan saran jalur alternatif saat jalan ditutup.',
+      'Rencanakan acara besar di peta 2D dan 3D, simulasikan lalu lintas, lalu bagikan rencananya sebagai PDF.',
     tags: ['React', 'Mapbox', 'Prediksi lalu lintas'],
     industry: 'Manajemen acara dan lalu lintas',
     aiUsed: { label: 'Prediksi lalu lintas', detail: 'Prediksi lalu lintas: kepadatan jalan saat penutupan, saran jalur alternatif, dan estimasi waktu tiba.' },
     platform: 'Aplikasi web',
+    role: 'Memimpin desain dan pengembangan',
     intro:
-      'Sistem geospasial untuk merencanakan dan memantau acara besar di peta 2D dan 3D, lengkap dengan simulasi lalu lintas.',
+      'Tim menyusun rute dan titik penting di peta, lalu menyimulasikan lalu lintas sebelum acara berlangsung.',
     points: [
-      'Memimpin desain dan pengembangan sistem geospasial dengan Mapbox.',
       'Pemetaan 3D dan 2D untuk visualisasi real-time.',
       'Pemantauan lalu lintas, animasi rute, dan pelacakan dinamis.',
       'Simulasi lalu lintas dan ekspor rencana ke PDF.',
@@ -158,30 +161,31 @@ const projectList: Project[] = [
       { title: 'Saran jalur alternatif', body: 'Menyarankan rute pengganti ketika jalan ditutup.' },
       { title: 'Estimasi waktu tiba', body: 'Memperkirakan waktu tiba dengan memperhitungkan kemacetan.' },
     ],
-    stack: ['React', 'Mapbox', 'PostgreSQL', 'Prediksi lalu lintas'],
+    stack: ['React', 'Mapbox', 'PostgreSQL'],
+    cover: { src: '/images/projects/dashboard-command-center/07.jpg', alt: 'Simulasi lalu lintas', width: 1400, height: 787 },
     gallery: [
       { src: '/images/projects/dashboard-command-center/04.jpg', alt: 'Perencanaan rute dan titik di peta', width: 1400, height: 787 },
       { src: '/images/projects/dashboard-command-center/05.jpg', alt: 'Rute dan elemen taktis di peta', width: 1400, height: 787 },
       { src: '/images/projects/dashboard-command-center/06.jpg', alt: 'Rincian penugasan di peta', width: 1400, height: 787 },
       { src: '/images/projects/dashboard-command-center/07.jpg', alt: 'Simulasi lalu lintas', width: 1400, height: 787 },
     ],
-    video: { src: '/video/showcase-command-center.mp4', poster: '/images/projects/dashboard-command-center/video-poster.jpg', alt: 'Video demo dashboard command center: masuk, memilih proyek dan simulasi, peta 2D dengan rute dan area pengawasan, lalu simulasi lalu lintas di peta 3D' },
+    video: { src: '/video/showcase-command-center.mp4', poster: '/images/projects/dashboard-command-center/video-poster.jpg', alt: 'Video demo peta perencanaan acara dan lalu lintas: masuk, memilih proyek dan simulasi, peta 2D dengan rute dan area pengawasan, lalu simulasi lalu lintas di peta 3D' },
   },
   {
     slug: 'platform-ics-koperasi-sawit',
-    title: 'Konsol web sistem kendali internal koperasi sawit',
+    title: 'Dasbor pemeriksaan kebun koperasi sawit',
     period: '2026',
     beta: true,
     summary:
-      'Konsol web untuk sistem kendali internal (ICS) koperasi petani sawit swadaya: data anggota, kebun, dan periode, peninjauan hasil pemeriksaan lapangan, serta laporan kegiatan kebun.',
-    tags: ['ICS', 'Perkebunan', 'Konsol web'],
+      'Admin koperasi meninjau hasil pemeriksaan kebun, mengelola data anggota, dan mengunduh laporan Excel.',
+    tags: ['Perkebunan', 'Koperasi', 'Dasbor'],
     industry: 'Perkebunan (koperasi petani swadaya)',
     aiUsed: { label: 'Tanpa AI', detail: 'Proyek ini tidak memakai AI.', none: true },
     platform: 'Aplikasi web',
     intro:
-      'Konsol web untuk admin koperasi petani sawit swadaya. Pemeriksaan lapangan direkam di aplikasi mobile; konsol ini dipakai untuk mengelola data induk, meninjau hasil pemeriksaan per kebun, dan menyusun laporan kegiatan kebun.',
+      'Admin koperasi mengelola data anggota dan lahan, meninjau hasil pemeriksaan, dan menyusun laporan kebun.',
     points: [
-      'Data induk: anggota, kelompok, persil, periode, dan kredit RSPO.',
+      'Data induk: anggota, kelompok, persil (bidang lahan), periode, dan kredit RSPO.',
       'Kolom bertingkat: pilih kelompok, anggota, lalu persil, dan rincian pemeriksaan tampil di sebelahnya.',
       'Peninjauan hasil pemeriksaan per bagian: batas kebun, kondisi tanaman, hama dan penyakit, dan seterusnya.',
       'Laporan Rekap Kegiatan Kebun dalam tabel lebar yang bisa diatur kolomnya dan diunduh ke Excel.',
@@ -189,13 +193,14 @@ const projectList: Project[] = [
       'Akses dibatasi menurut peran, diperiksa oleh server.',
     ],
     process: [
-      { icon: 'log-in', title: 'Masuk sebagai admin', body: 'Hanya Admin dan Super Admin yang bisa masuk ke konsol web.' },
+      { icon: 'log-in', title: 'Masuk sebagai admin', body: 'Hanya Admin dan Super Admin yang bisa masuk ke dasbor.' },
       { icon: 'map', title: 'Lihat peta dan pilih persil', body: 'Peta menampilkan status pemeriksaan tiap persil; memilih satu persil membuka rincian singkatnya.' },
       { icon: 'check', title: 'Tinjau pemeriksaan', body: 'Hasil pemeriksaan lapangan ditinjau per bagian, lengkap dengan status selesai.' },
       { icon: 'list', title: 'Kelola data induk', body: 'Anggota, persil, periode, dan kredit RSPO dikelola di satu tempat.' },
       { icon: 'file', title: 'Susun laporan', body: 'Rekap Kegiatan Kebun disaring, diatur kolomnya, dan diunduh ke Excel.' },
     ],
     stack: ['React', 'TypeScript', 'Ant Design', 'Google Maps'],
+    cover: { src: '/images/projects/platform-ics-koperasi-sawit/cover.jpg', alt: 'Peta status pemeriksaan kebun', width: 1144, height: 644 },
     gallery: [
       { src: '/images/projects/platform-ics-koperasi-sawit/01.jpg', alt: 'Beranda: peta status pemeriksaan dan ringkasan periode', width: 1400, height: 788 },
       { src: '/images/projects/platform-ics-koperasi-sawit/02.jpg', alt: 'Persil terpilih di peta dengan rincian singkat', width: 1400, height: 788 },
@@ -206,32 +211,28 @@ const projectList: Project[] = [
       { src: '/images/projects/platform-ics-koperasi-sawit/07.jpg', alt: 'Masa periode', width: 1400, height: 788 },
       { src: '/images/projects/platform-ics-koperasi-sawit/08.jpg', alt: 'Laporan Rekap Kegiatan Kebun', width: 1400, height: 788 },
     ],
-    video: { src: '/video/showcase-rumpun-dashboard.mp4', poster: '/images/projects/platform-ics-koperasi-sawit/video-poster.jpg', alt: 'Video demo konsol web sistem kendali internal koperasi sawit: masuk, peta status pemeriksaan, memilih persil, meninjau hasil pemeriksaan, data induk, dan laporan' },
+    video: { src: '/video/showcase-rumpun-dashboard.mp4', poster: '/images/projects/platform-ics-koperasi-sawit/cover.jpg', alt: 'Video demo dasbor pemeriksaan kebun koperasi sawit: masuk, peta status pemeriksaan, memilih persil, meninjau hasil pemeriksaan, data induk, dan laporan' },
   },
   {
     slug: 'aplikasi-mobile-inspeksi-kebun-rumpun',
-    title: 'Aplikasi mobile inspeksi kebun untuk koperasi sawit',
+    title: 'Aplikasi pemeriksaan kebun sawit',
     period: '2026',
     beta: true,
     summary:
-      'Aplikasi Android bagi Ketua Kelompok untuk memeriksa kebun setiap anggota lewat 12 bagian daftar periksa, tetap bisa dipakai tanpa sinyal, lalu mengirim hasilnya ke server koperasi.',
-    tags: ['Mobile', 'Offline', 'Inspeksi kebun'],
+      'Ketua Kelompok memeriksa kebun anggota lewat ponsel, juga tanpa sinyal, lalu mengirim hasilnya ke koperasi.',
+    tags: ['Mobile', 'Tanpa sinyal', 'Pemeriksaan kebun'],
     industry: 'Perkebunan sawit rakyat (koperasi)',
     aiUsed: { label: 'Tanpa AI', detail: 'Proyek ini tidak memakai AI.', none: true },
     platform: 'Aplikasi mobile (Android)',
     intro:
-      'Aplikasi lapangan bernama Rumpun untuk Ketua Kelompok sebuah koperasi petani sawit. Aplikasi ini membantu menjalankan pemeriksaan kebun berkala (Periksa Kebun) pada setiap persil anggota, dengan data yang tetap aman di perangkat saat sinyal hilang.',
+      'Ketua Kelompok memeriksa lahan setiap anggota lewat 12 bagian daftar periksa, juga saat tidak ada sinyal.',
     points: [
-      'Masuk dengan nomor HP atau surel; akses dibatasi untuk Ketua Kelompok.',
-      'Dokumen kerja per periode dan kelompok: jumlah anggota, persil, luas lahan, produksi, dan status dokumen dalam satu layar.',
-      'Daftar anggota dengan pencarian dan penanda status pemeriksaan tiap persil.',
-      'Rincian anggota, persil (data legal, data tanam, titik koordinat), dan koperasi lengkap dengan sertifikasi RSPO.',
+      'Daftar anggota dengan status pemeriksaan tiap persil (bidang lahan).',
       'Peta persil yang menampilkan batas lahan dan posisinya.',
-      'Formulir Periksa Kebun 12 bagian: batas kebun, kondisi tanaman, hama dan penyakit, catatan panen, perawatan, pupuk dan racun, alat pelindung diri, kecelakaan kerja, serta catatan dan foto.',
-      'Penanda bagian yang belum lengkap dan lompat cepat antarbagian.',
+      'Formulir 12 bagian, dari batas kebun dan kondisi tanaman sampai pupuk dan keselamatan kerja, dengan penanda bagian yang belum lengkap.',
       'Foto dokumentasi dengan lokasi yang dicetak pada gambar.',
-      'Mode offline: draf tersimpan di perangkat, login dan data tetap tersedia tanpa sinyal.',
-      'Pengiriman dengan konfirmasi dan kunci anti-ganda, sehingga satu pemeriksaan tidak terkirim dua kali.',
+      'Draf tersimpan di perangkat dan data tetap tersedia tanpa sinyal.',
+      'Satu pemeriksaan tidak terkirim dua kali.',
     ],
     process: [
       { icon: 'log-in', title: 'Masuk sebagai Ketua Kelompok', body: 'Ketua masuk dengan akun dari pengurus koperasi, dan data kelompoknya dimuat.' },
@@ -243,7 +244,8 @@ const projectList: Project[] = [
       { icon: 'refresh', title: 'Simpan sebagai draf', body: 'Isian tersimpan di perangkat dan berstatus menunggu kirim, jadi pekerjaan tidak hilang saat sinyal putus.' },
       { icon: 'shield', title: 'Kirim dan kunci', body: 'Setelah dikonfirmasi, pemeriksaan terkirim satu kali saja dan menjadi hanya-baca.' },
     ],
-    stack: ['Aplikasi mobile', 'React Native', 'Mode offline', 'Peta persil', 'Go', 'PostgreSQL'],
+    stack: ['React Native', 'Go', 'PostgreSQL'],
+    cover: { src: '/images/projects/aplikasi-mobile-inspeksi-kebun-rumpun/cover.jpg', alt: 'Formulir pemeriksaan kebun di aplikasi Rumpun', width: 540, height: 1200 },
     gallery: [
       { src: '/images/projects/aplikasi-mobile-inspeksi-kebun-rumpun/video-poster.jpg', alt: 'Dokumen kerja Ketua Kelompok di aplikasi Rumpun', width: 540, height: 1200 },
     ],
@@ -251,17 +253,17 @@ const projectList: Project[] = [
   },
   {
     slug: 'platform-erp-enterprise',
-    title: 'Platform ERP untuk grup perusahaan',
+    title: 'Sistem ERP untuk grup perusahaan',
     period: '2026',
     beta: true,
     summary:
-      'ERP satu pintu dari penjualan sampai dasbor direksi, dengan AI untuk prakiraan anggaran dan penjualan, tanya-jawab data, dan ringkasan otomatis.',
+      'Penjualan, proyek, anggaran, pengadaan, layanan purnajual, dan SDM dalam satu sistem.',
     tags: ['ERP', 'Enterprise', 'Prakiraan AI'],
     industry: 'Grup perusahaan (enterprise)',
     aiUsed: { label: 'Prakiraan dan asisten data', detail: 'Prakiraan anggaran dan penjualan, tanya-jawab bahasa biasa atas data ERP, dan ringkasan otomatis untuk direksi.' },
     platform: 'Aplikasi web',
     intro:
-      'Platform manajemen bisnis enterprise yang menyatukan penjualan, proyek, anggaran, pengadaan, layanan purnajual, dan SDM dalam satu sistem.',
+      'Satu sistem untuk mengikuti proyek dari peluang penjualan, kontrak, dan anggaran sampai penagihan.',
     points: [
       'Dasbor direksi, anggaran eksekutif, dan pipeline penjualan.',
       'Model proyek dari kontrak sampai penagihan.',
@@ -285,24 +287,25 @@ const projectList: Project[] = [
       { title: 'Tanya-jawab atas data ERP', body: 'Pengguna bertanya dalam bahasa biasa, misalnya penjualan bulan ini, dan dijawab dari data ERP.' },
       { title: 'Ringkasan untuk direksi', body: 'Ringkasan otomatis tentang apa yang berubah dan perlu perhatian. AI membantu, keputusan tetap pada manusia.' },
     ],
-    stack: ['ERP', 'Aplikasi web', 'Dasbor', 'Prakiraan AI'],
+    stack: [],
+    cover: { src: '/images/projects/platform-erp-enterprise/cover.jpg', alt: 'Dasbor direksi', width: 1174, height: 662 },
     gallery: [
       { src: '/images/projects/platform-erp-enterprise/01.jpg', alt: 'Dasbor direksi', width: 1400, height: 938 },
     ],
-    video: { src: '/video/showcase-erp.mp4', poster: '/images/projects/platform-erp-enterprise/video-poster.jpg', alt: 'Video demo platform ERP: anggaran RKA dari draft sampai terkunci, Management Summary, dan arus kas' },
+    video: { src: '/video/showcase-erp.mp4', poster: '/images/projects/platform-erp-enterprise/cover.jpg', alt: 'Video demo platform ERP: anggaran RKA dari draft sampai terkunci, Management Summary, dan arus kas' },
   },
   {
     slug: 'platform-komunitas-liga-beyblade',
-    title: 'Platform komunitas dan liga Beyblade X',
+    title: 'Sistem liga dan komunitas Beyblade X',
     period: '2026',
     summary:
-      'Pendaftaran anggota, kartu cetak, jadwal turnamen, hasil, dan peringkat poin, dikelola panitia lewat satu panel admin.',
+      'Panitia mengelola pendaftaran, kartu anggota, turnamen, dan peringkat lewat satu panel.',
     tags: ['Komunitas', 'Liga', 'Panel admin'],
     industry: 'Komunitas hobi dan esports',
     aiUsed: { label: 'Prediksi dan tanya-jawab', detail: 'Prediksi performa anggota, ringkasan turnamen otomatis, dan tanya-jawab atas data liga.' },
     platform: 'Aplikasi web',
     intro:
-      'Pendaftaran anggota, kartu cetak, jadwal turnamen, hasil, dan peringkat poin, dikelola panitia lewat satu panel admin.',
+      'Dari pendaftaran dan kartu anggota sampai hasil turnamen dan poin, semuanya dikelola di satu tempat.',
     points: [
       'Pendaftaran anggota dan kartu dengan QR.',
       'Peringkat poin dan riwayat tiap anggota.',
@@ -323,24 +326,24 @@ const projectList: Project[] = [
       { title: 'Tanya-jawab data liga', body: 'Anggota bertanya dalam bahasa biasa, misalnya "siapa juara terbanyak bulan ini", dan dijawab dari data liga.' },
       { title: 'Rekomendasi combo', body: 'Menyarankan combo dari pola combo pemenang sebelumnya.' },
     ],
-    stack: ['Aplikasi web', 'Next.js', 'Supabase', 'Dasbor admin'],
+    stack: ['Next.js', 'Supabase'],
     gallery: [
       { src: '/images/projects/platform-komunitas-liga-beyblade/video-poster.jpg', alt: 'Beranda komunitas Beyblade of Medan', width: 1400, height: 788 },
     ],
-    video: { src: '/video/showcase-bom-flow.mp4', poster: '/images/projects/platform-komunitas-liga-beyblade/video-poster.jpg', alt: 'Video demo platform komunitas dan liga Beyblade X: situs publik, peringkat, dan panel admin' },
+    video: { src: '/video/showcase-bom-flow.mp4', poster: '/images/projects/platform-komunitas-liga-beyblade/video-poster.jpg', alt: 'Video demo sistem liga dan komunitas Beyblade X: situs publik, peringkat, dan panel admin' },
   },
   {
     slug: 'marketplace-bisnis-skala-kecil',
-    title: 'Marketplace jual beli bisnis skala kecil',
+    title: 'Marketplace jual beli bisnis manufaktur',
     period: '2023',
     summary:
-      'Marketplace untuk mencari, menilai, dan memulai transaksi jual beli bisnis manufaktur skala kecil, dengan estimasi valuasi berbasis AI.',
+      'Calon pembeli mencari bisnis manufaktur kecil, dan pemilik mendapat perkiraan nilai bisnisnya.',
     tags: ['Marketplace', 'Valuasi', 'Web app'],
     industry: 'Jual beli bisnis manufaktur',
     aiUsed: { label: 'Estimasi valuasi', detail: 'AI menghitung estimasi valuasi perusahaan berdasarkan data publik perusahaan.' },
     platform: 'Aplikasi web',
     intro:
-      'Marketplace yang mempertemukan pemilik dan calon pembeli bisnis manufaktur skala kecil, dilengkapi alat untuk menilai nilai bisnis.',
+      'Calon pembeli mencari perusahaan, sementara pemilik memverifikasi diri dan menilai bisnisnya.',
     points: [
       'Pencarian perusahaan dan halaman profil yang lengkap.',
       'Verifikasi identitas pemilik dengan kode yang dikirim ke email.',
@@ -356,35 +359,36 @@ const projectList: Project[] = [
     ai: [
       { title: 'Estimasi valuasi perusahaan', body: 'AI menghitung estimasi valuasi perusahaan berdasarkan data publik perusahaan.' },
     ],
-    stack: ['Marketplace', 'Valuasi', 'AI', 'Aplikasi web'],
+    stack: [],
+    cover: { src: '/images/projects/marketplace-bisnis-skala-kecil/cover.jpg', alt: 'Hasil perkiraan nilai bisnis', width: 1400, height: 788 },
     gallery: [
       { src: '/images/projects/marketplace-bisnis-skala-kecil/04.jpg', alt: 'Profil perusahaan setelah masuk', width: 1400, height: 1993 },
       { src: '/images/projects/marketplace-bisnis-skala-kecil/05.jpg', alt: 'Formulir penilaian bisnis', width: 1400, height: 2457 },
       { src: '/images/projects/marketplace-bisnis-skala-kecil/06.jpg', alt: 'Riwayat valuasi dengan grafik radar', width: 1400, height: 1579 },
     ],
-    video: { src: '/video/showcase-marketplace.mp4', poster: '/images/projects/marketplace-bisnis-skala-kecil/video-poster.jpg', alt: 'Video demo marketplace jual beli bisnis skala kecil: mencari perusahaan, membuka profil, verifikasi pemilik, dan menilai bisnis sampai hasil valuasi' },
+    video: { src: '/video/showcase-marketplace.mp4', poster: '/images/projects/marketplace-bisnis-skala-kecil/cover.jpg', alt: 'Video demo marketplace jual beli bisnis manufaktur: mencari perusahaan, membuka profil, verifikasi pemilik, dan menilai bisnis sampai hasil valuasi' },
   },
   {
     slug: 'aplikasi-mobile-panen-kelapa-sawit',
-    title: 'Aplikasi mobile panen kelapa sawit',
+    title: 'Aplikasi pencatatan panen sawit',
     period: '2022',
     summary:
-      'Aplikasi mobile untuk merekam hasil panen di kebun, bisa dipakai offline, dengan AI yang menghitung janjang, membaca plat truk, dan memprediksi panen per bulan.',
+      'Mandor mencatat kehadiran, lokasi, dan hasil panen langsung di kebun, juga saat tidak ada sinyal.',
     tags: ['Mobile', 'Peta GPS', 'Prediksi panen'],
     industry: 'Perkebunan',
     aiUsed: { label: 'Computer vision dan prediksi', detail: 'Computer vision untuk menghitung janjang dan membaca plat truk, serta prediksi jumlah panen per bulan.' },
     platform: 'Aplikasi mobile',
     intro:
-      'Aplikasi mobile untuk mandor panen yang merekam hasil panen langsung di kebun, dengan lokasi dari peta GPS, deteksi janjang dan plat truk berbasis AI, serta prediksi panen.',
+      'Mandor mencatat kehadiran, lokasi, jumlah janjang (tandan buah), dan mutu buah di kebun. Data dikirim saat perangkat kembali online.',
     points: [
-      'Akses multi-peran: setiap pengguna masuk dengan perannya, dan menu serta fitur menyesuaikan hak akses.',
+      'Menu dan fitur menyesuaikan peran setiap pengguna.',
       'Pilih lokasi panen dari peta satelit dengan GPS.',
       'Catat kehadiran pekerja panen.',
       'Rekam jumlah janjang dan mutu buah, lalu konfirmasi dokumen.',
       'Deteksi jumlah janjang sawit.',
       'Deteksi otomatis plat nomor truk pengangkut.',
       'Prediksi jumlah panen dan peta prediksi panen per bulan.',
-      'Dukungan offline: data tetap bisa dicatat di kebun tanpa sinyal.',
+      'Data tetap bisa dicatat di kebun tanpa sinyal.',
       'Sinkronisasi data ke sistem pusat saat perangkat kembali online.',
     ],
     process: [
@@ -394,7 +398,7 @@ const projectList: Project[] = [
       { icon: 'map-pin', title: 'Pilih lokasi di peta', body: 'Blok dan titik panen dipilih dari peta satelit dengan GPS.' },
       { icon: 'leaf', title: 'Rekam hasil panen', body: 'Jumlah janjang dan mutu buah dicatat per pekerja.' },
       { icon: 'scan', title: 'Deteksi janjang dan plat truk', body: 'AI mendeteksi jumlah janjang sawit dan membaca plat nomor truk pengangkut.' },
-      { icon: 'check', title: 'Konfirmasi dokumen', body: 'Dokumen potong buah dikonfirmasi dan disimpan di perangkat, termasuk saat offline.' },
+      { icon: 'check', title: 'Konfirmasi dokumen', body: 'Dokumen potong buah dikonfirmasi dan disimpan di perangkat, termasuk saat tidak ada sinyal.' },
       { icon: 'trending', title: 'Prediksi dan peta panen', body: 'Data panen dipakai untuk memprediksi hasil per bulan, lalu ditampilkan di peta.' },
     ],
     ai: [
@@ -403,7 +407,8 @@ const projectList: Project[] = [
       { title: 'Prediksi jumlah panen', body: 'Data panen dipakai untuk memperkirakan jumlah panen berikutnya.' },
       { title: 'Peta prediksi per bulan', body: 'Prediksi panen ditampilkan di peta untuk setiap bulan, untuk membantu perencanaan.' },
     ],
-    stack: ['Aplikasi mobile', 'Peta GPS', 'Computer vision', 'Prediksi', 'Multi-peran', 'Mode offline'],
+    stack: [],
+    cover: { src: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/cover.jpg', alt: 'Peta tempat pengumpulan hasil panen', width: 540, height: 1200 },
     gallery: [
       { src: '/images/projects/aplikasi-mobile-panen-kelapa-sawit/video-poster.jpg', alt: 'Menu kerja mandor di aplikasi panen', width: 540, height: 1200 },
     ],
@@ -411,23 +416,23 @@ const projectList: Project[] = [
   },
   {
     slug: 'pemberitahuan-lalu-lintas-dan-acara',
-    title: 'Pemberitahuan lalu lintas dan acara: poster, kode QR, dan peta sematan',
+    title: 'Pengumuman penutupan jalan',
     period: '2026',
     beta: true,
     summary:
-      'Rencana penutupan dan pengalihan jalan digambar di peta, lalu jadi poster A4 dengan kode QR, halaman peta langsung di ponsel, dan peta yang bisa dipasang di situs web lain.',
-    tags: ['Peta', 'Poster', 'Kode QR', 'Sematan'],
+      'Gambar pengalihan jalan di peta sekali, lalu terbitkan sebagai poster, halaman ponsel, dan peta untuk situs web.',
+    tags: ['Peta', 'Poster', 'Kode QR'],
     industry: 'Lalu lintas, acara, dan pemerintahan daerah',
     aiUsed: { label: 'Tanpa AI', detail: 'Proyek ini belum memakai AI.', none: true },
     platform: 'Aplikasi web',
     intro:
-      'Alat untuk menyampaikan perubahan arus jalan kepada warga: gambar rencana di peta, isi waktu dan arahan, terbitkan, lalu cetak posternya, bagikan ke media sosial, atau pasang petanya di situs web.',
+      'Satu rencana di peta menjadi poster berkode QR, halaman untuk ponsel, dan peta untuk situs web lain.',
     points: [
       'Editor peta untuk penutupan jalan, jalur pengalihan, zona, jalan satu arah, area, teks, dan penanda seperti parkir, petugas, dan barikade.',
       'Dua skenario dalam satu rencana, normal dan acara, dengan pratinjau poster saat Anda mengisi teks.',
       'Poster A4 siap cetak (PDF dan PNG) dengan kode QR, plus format lain untuk media sosial.',
       'Panel Bagikan setelah terbit: unduh poster, salin tautan halaman dan gambar, serta salin kode untuk memasang gambar atau peta langsung di situs web.',
-      'Peta sematan yang selalu menampilkan versi terbitan terbaru, lengkap dengan arahan dan tautan rute ke Google Maps.',
+      'Peta untuk situs web lain yang selalu menampilkan versi terbitan terbaru, lengkap dengan arahan dan tautan rute ke Google Maps.',
       'Halaman langsung di ponsel dengan peta, arahan pengalihan, dan tautan rute ke Google Maps.',
       'Teks pengumuman dalam Bahasa Indonesia atau English, dengan waktu dalam WIB, WITA, atau WIT.',
       'Masuk dengan tautan email, anggota tim dengan peran editor dan pemirsa.',
@@ -439,12 +444,12 @@ const projectList: Project[] = [
       { icon: 'check', title: 'Terbitkan', body: 'Versi yang terbit dibekukan, lalu poster dan halaman langsung dibuat.' },
       { icon: 'scan', title: 'Cetak dan bagikan', body: 'Poster A4 dicetak, kode QR-nya membuka peta langsung di ponsel, dan peta bisa dipasang di situs web lain.' },
     ],
-    stack: ['Aplikasi web', 'Peta', 'Poster PDF', 'Kode QR', 'Sematan (iframe)'],
+    stack: [],
     gallery: [
       { src: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/01.jpg', alt: 'Editor: mengisi teks pengumuman dengan pratinjau poster A4', width: 1400, height: 788 },
       { src: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/02.jpg', alt: 'Pratinjau poster A4 dengan peta rute dan kode QR', width: 1400, height: 788 },
     ],
-    video: { src: '/video/showcase-arus-lalin.mp4', poster: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/video-poster.jpg', alt: 'Video demo pemberitahuan lalu lintas: membuat rencana, menggambar penutupan dan pengalihan di peta, mengisi pengumuman, poster A4 dengan kode QR, panel bagikan dan kode sematan, peta yang dipasang di situs lain, dan halaman langsung di ponsel' },
+    video: { src: '/video/showcase-arus-lalin.mp4', poster: '/images/projects/pemberitahuan-lalu-lintas-dan-acara/video-poster.jpg', alt: 'Video demo pengumuman penutupan jalan: membuat rencana, menggambar penutupan dan pengalihan di peta, mengisi pengumuman, poster A4 dengan kode QR, panel bagikan dan kode untuk situs web, peta yang dipasang di situs lain, dan halaman langsung di ponsel' },
   },
 ];
 
@@ -462,18 +467,7 @@ export const projects: Project[] = [...projectList].sort(
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug) ?? null;
 
-/**
- * Thumbnail for cards and the slider: the video's title screen when the project has a video,
- * otherwise the first gallery image.
- */
+/** Thumbnail for cards and the slider: a real product screen, never a title slide, so it stays right when a title changes. */
 export function projectCover(project: Project): ProjectImage | undefined {
-  const first = project.gallery[project.coverIndex ?? 0];
-  if (!project.video) return first;
-  const portrait = project.gallery.length > 0 && project.gallery.every((s) => s.width <= 600 && s.height > s.width);
-  return {
-    src: `/images/projects/${project.slug}/title.jpg`,
-    alt: project.title,
-    width: portrait ? 540 : 1400,
-    height: portrait ? 1200 : 788,
-  };
+  return project.cover ?? project.gallery[0];
 }

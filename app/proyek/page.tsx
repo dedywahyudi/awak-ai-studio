@@ -55,7 +55,7 @@ export default function StudiKasusPage() {
         label="Proyek pilihan"
         prevLabel="Proyek sebelumnya"
         nextLabel="Proyek berikutnya"
-        note="Hanya menampilkan proyek terbaru dan pilihan."
+        note="Proyek pilihan, dari yang terbaru."
       />
 
       <ClosingCta

@@ -47,7 +47,7 @@ curl -s -X POST -H "x-automation-secret: $AUTOMATION_SECRET" $SITE_URL/api/reval
 # 01: fake lead (use the production URL once the workflow is Active)
 curl -X POST https://$N8N_HOST/webhook/lead-created \
   -H "content-type: application/json" -H "x-webhook-secret: $LEAD_WEBHOOK_SECRET" \
-  -d '{"event":"lead.created","leadId":null,"lead":{"nama":"Budi","namaBisnis":"Kopi Medan","kontak":"081234567890","jenisKebutuhan":"AI Chat","budgetRange":"","deskripsi":"Banyak yang tanya harga lewat WA tiap malam.","sourcePage":"/kontak"}}'
+  -d '{"event":"lead.created","leadId":null,"lead":{"nama":"Budi","namaBisnis":"Kopi Medan","kontak":"081234567890","jenisKebutuhan":"Asisten AI","budgetRange":"","deskripsi":"Banyak yang tanya harga lewat WA tiap malam.","sourcePage":"/kontak"}}'
 
 # 02: draft a post on demand
 curl -X POST https://$N8N_HOST/webhook/blog-draft \

@@ -79,7 +79,7 @@ export function ProjectDetail({
         </section>
       )}
 
-      <div className="grid gap-8 md:grid-cols-[1.5fr_1fr]">
+      <div className={project.stack.length > 0 ? 'grid gap-8 md:grid-cols-[1.5fr_1fr]' : 'grid gap-8'}>
         <section aria-labelledby={id('fitur')} className="flex flex-col gap-3">
           <Sub id={id('fitur')} className={sectionTitle}>
             Fitur <Hl>utama</Hl>
@@ -94,20 +94,22 @@ export function ProjectDetail({
           </ul>
         </section>
 
-        <section aria-labelledby={id('teknologi')} className="flex flex-col gap-3">
-          <Sub id={id('teknologi')} className={sectionTitle}>
-            <Hl>Teknologi</Hl>
-          </Sub>
-          <ul className="flex flex-wrap content-start gap-2">
-            {project.stack.map((s) => (
-              <li key={s}>
-                <Badge tone="neutral" size="sm">
-                  {s}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {project.stack.length > 0 && (
+          <section aria-labelledby={id('teknologi')} className="flex flex-col gap-3">
+            <Sub id={id('teknologi')} className={sectionTitle}>
+              <Hl>Teknologi</Hl>
+            </Sub>
+            <ul className="flex flex-wrap content-start gap-2">
+              {project.stack.map((s) => (
+                <li key={s}>
+                  <Badge tone="neutral" size="sm">
+                    {s}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   );

@@ -4,7 +4,7 @@ import { createContext, useContext, useState } from 'react';
 import { Globe, MessageCircle, Workflow } from 'lucide-react';
 import { FlipWords } from '@/components/ui/FlipWords';
 
-/** Which of the three services the hero headline is showing: 0 AI Chat, 1 Otomatisasi, 2 Solusi Custom. */
+/** Which of the three services the hero headline is showing: 0 Asisten AI, 1 Otomatisasi, 2 Aplikasi Custom. */
 const ActiveServiceContext = createContext<number>(0);
 const SetActiveServiceContext = createContext<(index: number) => void>(() => {});
 
@@ -24,7 +24,7 @@ export function HeroServiceFlip() {
   const setActive = useContext(SetActiveServiceContext);
   return (
     <FlipWords
-      words={['AI Chat', 'Otomatisasi', 'Solusi Custom']}
+      words={['Asisten AI', 'Otomatisasi Admin', 'Aplikasi Custom']}
       icons={[MessageCircle, Workflow, Globe]}
       onIndexChange={setActive}
     />

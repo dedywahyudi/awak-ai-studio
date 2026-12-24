@@ -7,7 +7,7 @@ export const site = {
   shortName: 'Awak',
   tagline: 'Bangun. Otomatisasi. Lepas Landas.',
   description:
-    'AI Labs di Medan. Asisten AI yang menjawab 24 jam di kanal mana pun, otomatisasi kerja admin, dan solusi custom. Ditangani langsung engineer senior.',
+    'Aplikasi custom, otomatisasi kerja admin, dan asisten AI untuk bisnis di Medan dan sekitarnya. Mulai dari audit gratis, ditangani langsung engineer senior.',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   locale: 'id_ID',
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
@@ -38,9 +38,9 @@ export const nav = [
 export const footerLinks = {
   layanan: [
     { href: '/audit-gratis', label: 'Audit Gratis' },
-    { href: '/layanan#ai-chat', label: 'AI Chat' },
-    { href: '/layanan#otomatisasi', label: 'Otomatisasi' },
-    { href: '/layanan#custom', label: 'Solusi Custom' },
+    { href: '/layanan#custom', label: 'Aplikasi Custom' },
+    { href: '/layanan#otomatisasi', label: 'Otomatisasi Admin' },
+    { href: '/layanan#ai-chat', label: 'Asisten AI' },
   ],
   perusahaan: [
     { href: '/tentang', label: 'Tentang' },

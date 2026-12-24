@@ -33,7 +33,7 @@ const sections = [
     title: 'Manusia tetap memutuskan',
     body: [
       'Tidak ada konten dari AI yang terbit tanpa ditinjau dan disetujui manusia. Tulisan blog dan postingan media sosial berstatus draf sampai disetujui dan dijadwalkan.',
-      'Sistem otomatisasi kami tidak mengirim pesan ke calon klien atas namanya sendiri. Penawaran dan invoice disetujui Anda sebelum terkirim.',
+      'Follow-up dan pengingat berjalan otomatis sesuai aturan yang Anda tetapkan. Penawaran dan invoice menunggu persetujuan Anda.',
       'Untuk data sensitif seperti bidang medis, AI diposisikan sebagai pendukung keputusan, dan ahli yang memutuskan.',
     ],
   },

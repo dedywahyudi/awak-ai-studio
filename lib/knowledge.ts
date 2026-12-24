@@ -49,8 +49,8 @@ export function buildKnowledgeBase(): string {
   out.push('');
   out.push(
     showPrices
-      ? `### Modul tambahan AI Chat: ${bookingModule.name}, ${shortIdr(bookingModule.from)} sampai ${shortIdr(bookingModule.to)} per bulan`
-      : `### Modul tambahan AI Chat: ${bookingModule.name}, biaya bulanan tambahan (harga sesuai permintaan)`,
+      ? `### Modul tambahan Asisten AI: ${bookingModule.name}, ${shortIdr(bookingModule.from)} sampai ${shortIdr(bookingModule.to)} per bulan`
+      : `### Modul tambahan Asisten AI: ${bookingModule.name}, biaya bulanan tambahan (harga sesuai permintaan)`,
   );
   out.push('Pemesanan janji temu lewat WhatsApp dan pengingat otomatis. Cocok untuk klinik, salon, bengkel, kursus.');
   out.push('');

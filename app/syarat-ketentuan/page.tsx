@@ -18,7 +18,7 @@ const sections = [
   {
     title: 'Cakupan',
     body: [
-      `Syarat ini berlaku untuk penggunaan situs dan layanan ${site.name}: AI Chat, Otomatisasi, dan Solusi Custom. Proposal atau kontrak tertulis untuk proyek Anda lebih utama bila berbeda dengan halaman ini.`,
+      `Syarat ini berlaku untuk penggunaan situs dan layanan ${site.name}: Asisten AI, Otomatisasi Admin, dan Aplikasi Custom. Proposal atau kontrak tertulis untuk proyek Anda lebih utama bila berbeda dengan halaman ini.`,
     ],
   },
   {
@@ -31,15 +31,15 @@ const sections = [
     title: 'Harga dan pembayaran',
     body: [
       'Harga disesuaikan dengan kebutuhan dan dikirim tertulis setelah konsultasi, sebelum Anda membayar apa pun. Tidak ada biaya kejutan.',
-      'Layanan berbayar terdiri dari biaya setup (atau biaya build untuk Solusi Custom) dan biaya bulanan setelah setup selesai. Biaya bulanan mencakup hosting, pemakaian model AI sampai batas wajar, pembaruan data, dan peninjauan rutin.',
-      'Solusi Custom diawali sesi discovery berbayar, dengan pembayaran bertahap per milestone sesuai proposal. Biaya pihak ketiga, seperti WhatsApp Business API, dibayar langsung oleh Anda ke penyedianya.',
+      'Layanan berbayar terdiri dari biaya setup (atau biaya build untuk Aplikasi Custom) dan biaya bulanan setelah setup selesai. Biaya bulanan mencakup hosting, pemakaian model AI sampai batas wajar, pembaruan data, dan peninjauan rutin.',
+      'Aplikasi Custom diawali sesi perencanaan berbayar, dengan pembayaran per tahap sesuai proposal. Biaya pihak ketiga, seperti WhatsApp Business API, dibayar langsung oleh Anda ke penyedianya.',
     ],
   },
   {
     title: 'Data dan hasil kerja',
     body: [
       'Data dan akun Anda tetap milik Anda, termasuk bila Anda berhenti berlangganan. Penanganan data dijelaskan di Kebijakan Privasi dan halaman Keamanan, serta dicantumkan dalam kontrak.',
-      'Kepemilikan kode dan hasil kerja untuk Solusi Custom, serta hak pakai atas materi yang kami buat, ditulis dalam kontrak proyek.',
+      'Kepemilikan kode dan hasil kerja untuk Aplikasi Custom, serta hak pakai atas materi yang kami buat, ditulis dalam kontrak proyek.',
     ],
   },
   {

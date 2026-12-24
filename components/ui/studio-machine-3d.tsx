@@ -13,8 +13,8 @@ import { services } from '@/content/services'
  * Studio scene: how the studio works, as a small 3D studio room with its team at five desks.
  *
  * A customer message travels across five stations on a metal plate:
- * Kanal (message in) -> AI Chat (answer from business data) -> Otomatisasi (draft prepared)
- * -> Solusi Custom (recorded in the business system) -> Persetujuan (a human approves, then it is sent).
+ * Kanal (message in) -> Asisten AI (answer from business data) -> Otomatisasi (draft prepared)
+ * -> Aplikasi Custom (recorded in the business system) -> Persetujuan (a human approves, then it is sent).
  * Procedural three.js: no models, no images. Colours come from the tokens in app/globals.css.
  *
  * Adapted from "Agentic Factory 3D" (agentic-factory-3d.vercel.app, eugeneshilow/agentic-3d-templates):
@@ -92,7 +92,7 @@ export default function StudioMachine3D({
       <div
         id="scene"
         role="img"
-        aria-label="Animasi 3D labs kecil dengan lima meja kerja dan karyawannya: Kanal, AI Chat, Otomatisasi, Solusi Custom, dan Persetujuan. Pesan pelanggan masuk, dijawab AI dari data bisnis, disiapkan sebagai draf, tercatat di sistem, lalu disetujui manusia sebelum terkirim."
+        aria-label="Animasi 3D labs kecil dengan lima meja kerja dan karyawannya: Kanal, Asisten AI, Otomatisasi, Aplikasi Custom, dan Persetujuan. Pesan pelanggan masuk, dijawab AI dari data bisnis, disiapkan sebagai draf, tercatat di sistem, lalu disetujui manusia sebelum terkirim."
       />
       <div className="vignette" />
       <header className="topbar debug-ui">
@@ -243,9 +243,9 @@ const serviceTitle = (id: string, fallback: string) =>
 /** The five phases in flow order. Service names come from content/services.ts. */
 const PHASES: Array<{ id: StationId; step: number; name: string }> = [
   { id: 'channel', step: 1, name: 'Kanal' },
-  { id: 'chat', step: 2, name: serviceTitle('ai-chat', 'AI Chat') },
-  { id: 'automation', step: 3, name: serviceTitle('otomatisasi', 'Otomatisasi') },
-  { id: 'custom', step: 4, name: serviceTitle('custom', 'Solusi Custom') },
+  { id: 'chat', step: 2, name: serviceTitle('ai-chat', 'Asisten AI') },
+  { id: 'automation', step: 3, name: serviceTitle('otomatisasi', 'Otomatisasi Admin') },
+  { id: 'custom', step: 4, name: serviceTitle('custom', 'Aplikasi Custom') },
   { id: 'approval', step: 5, name: 'Persetujuan' },
 ]
 const phaseName = (id: StationId) => PHASES.find((p) => p.id === id)!.name
@@ -885,7 +885,7 @@ function initMachineScene(
       })
     })
 
-    // --- AI Chat: a desk with the conversation on a tall display, next to the business data. ---
+    // --- Asisten AI: a desk with the conversation on a tall display, next to the business data. ---
     const chat = stations[0]!.group
     const chatTexture = canvasTexture(384, 640, () => {})
     const chatLines: Array<[string, boolean]> = [
@@ -907,7 +907,7 @@ function initMachineScene(
       c.arc(46, 39, 20, 0, TAU)
       c.fill()
       print(c, 'AI', 34, 47, 19, '#ffffff', 700)
-      print(c, serviceTitle('ai-chat', 'AI Chat'), 80, 36, 22, C.text, 650)
+      print(c, serviceTitle('ai-chat', 'Asisten AI'), 80, 36, 22, C.text, 650)
       print(c, 'Dari data bisnis Anda', 80, 61, 15, C.muted, 500)
       const shown = 1 + (Math.floor(t * 0.6) % chatLines.length)
       chatLines.forEach(([txt, fromAi], i) => {
@@ -964,7 +964,7 @@ function initMachineScene(
     cyl(automation, 0.05, 0.05, 0.5, DESK + 0.025, -0.5, M.indicator)
     person(automation, 0.62, 0.2, 0, 0.45)
 
-    // --- Solusi Custom: a large display with the business's own system. ---
+    // --- Aplikasi Custom: a large display with the business's own system. ---
     const custom = stations[2]!.group
     box(custom, 1.35, 0.18, 0.88, 0, 0.44, 0, S.ivory, 0.045)
     cyl(custom, 0.095, 1.04, 0, 0.93, -0.31, M.chrome)

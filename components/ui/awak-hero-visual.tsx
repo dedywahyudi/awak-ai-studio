@@ -2,7 +2,7 @@
 
 /**
  * Hero visual: the Awak AI Labs "core". Three stacked slabs with the logo on top that, on hover (or tap),
- * part into five plates, one per step: Kanal, Data Bisnis, AI Chat, Otomatisasi, Persetujuan. Cards beside each plate
+ * part into five plates, one per step: Kanal, Data Bisnis, Asisten AI, Otomatisasi, Persetujuan. Cards beside each plate
  * explain the step. Adapted from the Syntra core hero: no page background of its own (the site starfield shows
  * through), colours from the site's dark theme (blue accent), Indonesian copy, Lucide icons only.
  */
@@ -53,9 +53,9 @@ type Stage = {
 /** Bottom to top: a customer message enters at the bottom plate and leaves approved at the top. */
 const STAGES: Stage[] = [
   { title: 'Kanal', items: ['Pesan', 'Pertanyaan', 'Formulir'], icon: Inbox, side: 'right' },
-  { title: 'AI Chat', items: ['Memahami', 'Menjawab', 'Dari data Anda'], icon: MessagesSquare, side: 'left' },
-  { title: 'Otomatisasi', items: ['Menyiapkan draf', 'Pencatatan', 'Pengingat'], icon: Workflow, side: 'right', main: true },
-  { title: 'Solusi Custom', items: ['Alur khusus', 'Terhubung', 'Tercatat'], icon: Puzzle, side: 'left' },
+  { title: 'Asisten AI', items: ['Memahami', 'Menjawab', 'Dari data Anda'], icon: MessagesSquare, side: 'left' },
+  { title: 'Otomatisasi Admin', items: ['Menyiapkan draf', 'Pencatatan', 'Pengingat'], icon: Workflow, side: 'right', main: true },
+  { title: 'Aplikasi Custom', items: ['Alur khusus', 'Terhubung', 'Tercatat'], icon: Puzzle, side: 'left' },
   { title: 'Persetujuan', items: ['Ditinjau', 'Disetujui', 'Terkirim'], icon: UserCheck, side: 'right' },
 ];
 

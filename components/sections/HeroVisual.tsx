@@ -64,18 +64,18 @@ function FlowCard({
   );
 }
 
-/** Hero visual: one picture for all three services (AI Chat, Otomatisasi, Solusi Custom), as three equal cards. */
+/** Hero visual: one picture for all three services (Asisten AI, Otomatisasi, Aplikasi Custom), as three equal cards. */
 export function HeroVisual() {
   const active = useActiveService();
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
-      <FlowCard icon={MessageCircle} title="AI Chat" steps={chatFlow} tone="grey" active={active === 0} />
-      <FlowCard icon={Workflow} title="Otomatisasi" steps={flow} active={active === 1} />
+      <FlowCard icon={MessageCircle} title="Asisten AI" steps={chatFlow} tone="grey" active={active === 0} />
+      <FlowCard icon={Workflow} title="Otomatisasi Admin" steps={flow} active={active === 1} />
 
       <div className={cardClass(active === 2)}>
         <div className="flex items-center gap-2 text-sm font-bold text-strong">
           <Globe size={18} className="text-link" aria-hidden="true" />
-          <span className="font-display">Solusi Custom</span>
+          <span className="font-display">Aplikasi Custom</span>
         </div>
         <ul className="flex flex-wrap gap-2">
           {customTypes.map(({ icon: Icon, label }) => (

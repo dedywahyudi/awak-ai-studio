@@ -1,8 +1,8 @@
 export const jenisKebutuhanGeneral = [
   'Audit Kebutuhan Gratis',
-  'AI Chat',
-  'Otomatisasi',
-  'Solusi Custom',
+  'Aplikasi Custom',
+  'Otomatisasi Admin',
+  'Asisten AI',
   'Belum tahu, mau konsultasi dulu',
 ] as const;
 
@@ -23,6 +23,6 @@ export const budgetOptions = [
 /** ?kebutuhan= values on /audit-gratis mapped to the option label they preselect. */
 export const needFromQuery: Record<string, (typeof jenisKebutuhanGeneral)[number]> = {
   audit: 'Audit Kebutuhan Gratis',
-  'ai-chat': 'AI Chat',
-  otomatisasi: 'Otomatisasi',
+  'ai-chat': 'Asisten AI',
+  otomatisasi: 'Otomatisasi Admin',
 };

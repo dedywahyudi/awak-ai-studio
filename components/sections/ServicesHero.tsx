@@ -5,7 +5,7 @@ import { HeroServiceFlip, ServiceProvider } from '@/components/sections/ActiveSe
 import { HeroVisual } from '@/components/sections/HeroVisual';
 
 /**
- * Hero that shows the three services: a headline that flips through AI Chat, Otomatisasi and Solusi Custom,
+ * Hero that shows the three services: a headline that flips through Asisten AI, Otomatisasi and Aplikasi Custom,
  * with the matching card lighting up in the visual beside it. Same size and spacing as the page heroes.
  */
 export function ServicesHero({ eyebrow, secondaryHref, secondaryLabel }: { eyebrow: string; secondaryHref: string; secondaryLabel: string }) {
@@ -17,7 +17,7 @@ export function ServicesHero({ eyebrow, secondaryHref, secondaryLabel }: { eyebr
           <div className="flex flex-col gap-8">
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-strong sm:text-5xl md:text-[56px]">
-              <span className="sr-only">AI Chat, Otomatisasi, dan Solusi Custom untuk Bisnis Anda.</span>
+              <span className="sr-only">Asisten AI, Otomatisasi Admin, dan Aplikasi Custom untuk Bisnis Anda.</span>
               <span aria-hidden="true" className="flex flex-col items-start gap-3">
                 <HeroServiceFlip />
                 <span>untuk Bisnis Anda.</span>
