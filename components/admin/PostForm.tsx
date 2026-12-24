@@ -1,39 +1,15 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormState } from 'react-dom';
 import { CalendarClock, FileEdit, Save, Wand2 } from 'lucide-react';
 import { draftCaption, savePost } from '@/app/admin/actions';
 import type { AdminFormState, AdminPost } from '@/lib/admin';
 import { toWibInput } from '@/lib/admin';
 import { postCategories, categoryLabel } from '@/lib/types';
 import { Badge } from '@/components/ui/Badge';
+import { btn, field, Field, Submit } from '@/components/admin/fields';
 import { cn } from '@/lib/utils';
-
-const field =
-  'w-full rounded-[10px] border border-line-strong bg-field px-4 py-3 text-base text-strong placeholder:text-subtle focus:border-accent-ring focus:outline-none focus:ring-[3px] focus:ring-[rgba(19,144,251,.45)]';
-const btn =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 font-display text-[15px] font-bold transition disabled:cursor-not-allowed disabled:opacity-60';
-
-function Submit({ intent, children, className }: { intent: string; children: React.ReactNode; className: string }) {
-  const { pending } = useFormStatus();
-  return (
-    <button type="submit" name="intent" value={intent} disabled={pending} className={cn(btn, className)}>
-      {children}
-    </button>
-  );
-}
-
-function Field({ label, error, hint, children }: { label: string; error?: string; hint?: string; children: React.ReactNode }) {
-  return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium text-strong">
-      {label}
-      {children}
-      {hint && !error && <span className="text-xs font-normal text-muted">{hint}</span>}
-      {error && <span className="text-xs font-normal text-danger">{error}</span>}
-    </label>
-  );
-}
 
 export function PostForm({ post }: { post: AdminPost | null }) {
   const [state, action] = useFormState<AdminFormState, FormData>(savePost.bind(null, post?.id ?? null), null);

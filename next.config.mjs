@@ -22,6 +22,8 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Social post images are uploaded through a server action (resized to JPEG in the browser first).
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: supabaseHost

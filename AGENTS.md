@@ -17,14 +17,14 @@ Read `README.md` and `docs/ARCHITECTURE.md` first.
 ## Before finishing a change
 
 ```bash
-npm run lint && npm run typecheck && npm run build
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
 ## Automation rules
 
 - Prices and services live only in `lib/pricing.ts`, `content/services.ts`, `content/faq.ts`. `/api/knowledge` reads them; never paste prices into prompts.
 - Change workflows by editing `automation/build.mjs` or `automation/prompts/*.md`, then run `npm run automation:build`. Do not hand-edit `automation/workflows/*.json`.
-- Automation must never publish, post, or message a lead on its own. Drafts only.
+- Automation must never publish, post, or message a lead on its own. Drafts only. Two owner-approved exceptions, both set up by hand in `/admin`: WhatsApp payment reminders to clients with recorded consent, and social posts the owner approved and scheduled.
 - Automation routes (`/api/*`) must call `checkAutomationAuth`.
 
 ## SEO checklist for new pages

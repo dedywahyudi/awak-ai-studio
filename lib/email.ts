@@ -30,3 +30,19 @@ export async function sendLeadEmail(lead: LeadInput): Promise<boolean> {
   if (error) throw new Error(error.message);
   return true;
 }
+
+/** Plain-text alert to the owner (LEAD_NOTIFY_EMAIL). Never throws: an alert must not break the job that sends it. */
+export async function sendOwnerEmail(subject: string, text: string): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM;
+  const to = process.env.LEAD_NOTIFY_EMAIL;
+  if (!apiKey || !from || !to) return false;
+  try {
+    const { error } = await new Resend(apiKey).emails.send({ from, to, subject, text });
+    if (error) console.error('Owner email failed:', error.message);
+    return !error;
+  } catch {
+    console.error('Owner email failed.');
+    return false;
+  }
+}
