@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { Globe, MessageCircle, Workflow, Check } from 'lucide-react';
 import { pageMeta, faqJsonLd } from '@/lib/seo';
 import { services } from '@/content/services';
 import { pricingFaq } from '@/content/faq';
 import { categories, getProduct, headlinePrice, priceLabel, priceNote } from '@/lib/pricing';
+import { auditHref } from '@/lib/lead-options';
 import { waConsultMessage, waLink } from '@/lib/whatsapp';
 import { Button } from '@/components/ui/Button';
 import { Container, Section } from '@/components/ui/Section';
@@ -83,6 +85,12 @@ export default function LayananPage() {
                     >
                       {product.ctaLabel}
                     </Button>
+                    <Link
+                      href={auditHref(s.id)}
+                      className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-link hover:text-white"
+                    >
+                      Isi Formulir<span className="sr-only"> untuk {s.title}</span>
+                    </Link>
                   </div>
                 </article>
               );
