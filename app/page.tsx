@@ -142,8 +142,8 @@ export default function HomePage() {
       </Section>
 
       <ClosingCta
-        title="Ceritakan pekerjaan yang paling menyita waktu."
-        description="Kami bantu menilai apa yang perlu dibangun, dan apa yang belum perlu."
+        title="Ada pekerjaan yang menyita waktu?"
+        description="Ceritakan cara kerjanya. Kami bantu menilai apa yang perlu dibangun, dan apa yang belum perlu bantuan AI."
       />
     </>
   );
