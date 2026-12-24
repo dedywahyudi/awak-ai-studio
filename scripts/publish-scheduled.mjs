@@ -19,7 +19,7 @@ const AUTOMATION_SECRET = env('AUTOMATION_SECRET');
 const IG_USER_ID = env('IG_USER_ID');
 const IG_TOKEN = env('IG_ACCESS_TOKEN');
 const DRY_RUN = env('DRY_RUN') === '1' || env('DRY_RUN') === 'true';
-const GRAPH = 'https://graph.facebook.com/v21.0';
+const GRAPH = 'https://graph.facebook.com/v26.0';
 
 if (!SUPABASE_URL || !SERVICE_KEY || !SITE_URL) {
   console.error('Missing SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY or SITE_URL.');
