@@ -1,15 +1,16 @@
 # Automation (n8n + Claude)
 
-Four workflows that run next to the website. Everything that reaches the public needs your approval: nothing auto-publishes, nothing auto-messages a lead, backlinks are never inserted automatically.
+Three workflows that run next to the website. Everything that reaches the public needs your approval: nothing auto-publishes, nothing auto-messages a lead, backlinks are never inserted automatically.
 
 | # | Workflow | Trigger | What it does | You do |
 |---|---|---|---|---|
-| 01 | Lead qualifier | Website form (webhook) | Claude classifies the lead, scores priority, drafts a WhatsApp reply, saves it on the `leads` row, emails you. Reminds you after 24h if status is still `new`. | Tap the `wa.me` link, edit the draft, send. |
-| 02 | Blog draft | Monday 08:00, or manual webhook | Takes the next topic from `content_topics`, writes a draft with Claude, saves it as `status='draft'`, emails the full text. | Fact-check, then set `status='published'` in Supabase. |
+| 01 | Lead qualifier | Website form (webhook) | Claude classifies the lead, scores priority, drafts a WhatsApp reply, saves it on the `leads` row, emails you. Reminds you after 24h if status is still `new`. | Tap the `wa.me` link or open `/admin/lead`, edit the draft, send, then mark the lead Dihubungi. |
+| 02 | Blog draft | Monday 08:00, or manual webhook | Takes the next topic from `content_topics`, writes a draft with Claude, saves it as `status='draft'`, emails the full text. | Fact-check, then set `status='published'` in Supabase. The content studio (`/admin/sosial`) shares this topic list and marks topics it used. |
 | 03 | Social captions | Supabase webhook when a post becomes published | Revalidates the site, drafts Instagram, TikTok and carousel copy into `social_drafts`, emails it. | Post it yourself. |
-| 04 | WhatsApp assistant | WhatsApp Cloud API webhook | Answers questions about your services from the live knowledge base, remembers the last 10 messages, hands off to you when needed. | Take over when you get a handoff email. |
 
-Build order: 01 and 02 first (they pay back immediately), then 03, then 04 once you have a WhatsApp Business number.
+Build order: 01 and 02 first (they pay back immediately), then 03.
+
+The former workflow 04 (WhatsApp assistant) is replaced by the inbox in the site, `/admin/pesan`. If you ever imported it, deactivate it in n8n so two assistants never answer the same chat.
 
 ## How it fits
 
@@ -17,7 +18,6 @@ Build order: 01 and 02 first (they pay back immediately), then 03, then 04 once 
 Website form -> Supabase (leads) -> webhook -> n8n 01 -> Claude -> leads row + email
 Supabase (posts, draft) --you publish--> DB webhook -> n8n 03 -> /api/revalidate + captions
 n8n 02 -> Claude -> posts (draft) -> email
-WhatsApp -> n8n 04 -> /api/knowledge + Claude -> WhatsApp reply
 ```
 
 Prices and services are never copied into prompts. n8n fetches `/api/knowledge` from the site, which is built from `lib/pricing.ts`, `content/services.ts` and `content/faq.ts`. Change a price once, and automation follows.
@@ -33,7 +33,6 @@ Prices and services are never copied into prompts. n8n fetches `/api/knowledge` 
    ```
 3. **n8n**: open `https://<N8N_HOST>`, create the owner account, then Workflows > Import from file for each JSON in `workflows/`. Open each one once, check the nodes, and toggle Active.
 4. **Supabase webhook for 03**: Database > Webhooks > create on table `posts`, events Insert and Update, URL `https://<N8N_HOST>/webhook/post-published`, add header `x-automation-secret: <AUTOMATION_SECRET>`.
-5. **WhatsApp for 04**: in Meta for Developers, set the callback URL to `https://<N8N_HOST>/webhook/whatsapp` and the verify token to `WA_VERIFY_TOKEN`, then subscribe to `messages`.
 
 Credentials are read from environment variables (`$env.X`), so nothing secret is stored inside the workflow JSON.
 
@@ -76,12 +75,10 @@ Then re-import the JSON (or paste the changed prompt into the node). `build.mjs`
 
 ## Costs (rough)
 
-VPS about Rp 80 to 150 rb per month. Claude usage for 01 to 03 is small (a few hundred rupiah per lead, a few thousand per blog draft; check current pricing). Workflow 04 costs per conversation, so set a monthly spend limit in the Anthropic console.
+VPS about Rp 80 to 150 rb per month. Claude usage for 01 to 03 is small (a few hundred rupiah per lead, a few thousand per blog draft; check current pricing). Set a monthly spend limit in the Anthropic console.
 
 ## Limits and risks
 
 - **Not yet run against live services.** The JSON is validated structurally and the Code nodes were smoke-tested with mock data, but not imported into a running n8n. Expect to adjust a node or two on first import, especially after n8n version changes. Test with the curls above before activating.
-- **WhatsApp 04 does not verify Meta's request signature** (n8n does not expose the raw body easily). The webhook path is guessable only if you leak it; treat the path as secret or put a signature check in a small proxy before going to production.
 - **WhatsApp owner alert** in 01 is disabled. Business-initiated messages need an approved template named `lead_alert` (two text variables). Email alerts work without it.
-- **WhatsApp history is personal data.** `wa_messages` holds customer messages. Mention it in the privacy policy and purge periodically: `delete from wa_messages where created_at < now() - interval '30 days';`
 - **Model output is untrusted.** Prompts treat user text as data, outputs are schema-checked, and nothing sends without you. A prompt injection in a lead can at worst produce a bad draft that you read before sending.

@@ -49,9 +49,13 @@ Step by step with exact settings: `docs/DEPLOY.md`.
 ## 4. Optional automation (n8n), only when you want it
 
 - [ ] A small VPS (1 vCPU / 2 GB), a DNS record, `automation/.env` (see `automation/.env.example`), `docker compose up -d`.
-- [ ] Anthropic API key (paid per use), then import the workflows and activate them: 01 lead qualifier, 02 blog drafts, 03 TikTok and carousel drafts, 04 WhatsApp assistant (needs a WhatsApp Business number).
+- [ ] Anthropic API key (paid per use), then import the workflows and activate them: 01 lead qualifier, 02 blog drafts, 03 TikTok and carousel drafts.
 - [ ] Supabase webhook on `posts` for workflow 03. `AUTOMATION_SECRET` must match on both sides.
-- [ ] Before using 04: hidden prices. `showPrices` is `false`, so the knowledge feed tells the assistant not to quote prices. Re-run `npm run automation:build` and re-import if you change prompts.
+- [ ] Content studio (`/admin/sosial`): run migration 0010, set `ANTHROPIC_API_KEY`, then post one test carousel to Instagram and Facebook. See `docs/BILLING-AND-SOCIAL.md`.
+- [ ] Leads (`/admin/lead`): run migration 0009, then turn a test lead into a client. See `docs/BILLING-AND-SOCIAL.md`.
+- [ ] Invoices (`/admin/tagihan`): run migration 0008, fill in the sender details, get `invoice_baru` approved, and let your accountant check one PDF. See `docs/BILLING-AND-SOCIAL.md`.
+- [ ] WhatsApp inbox (`/admin/pesan`): follow `docs/BILLING-AND-SOCIAL.md`, and start in Draf mode for two weeks.
+- [ ] Hidden prices: `showPrices` is `false`, so the knowledge feed tells the assistant not to quote prices. Re-run `npm run automation:build` and re-import if you change prompts.
 
 ## 5. Content and files only you can supply
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { billSchema, buildReminder, dueStage, nextDueDate, normalizeWa, todayWib, withinSendingHours } from '../lib/billing.ts';
+import { billRow, billSchema, buildReminder, clientExtras, clientSchema, dueStage, nextAmount, nextDueDate, normalizeWa, senderSchema, todayWib, withinSendingHours } from '../lib/billing.ts';
 import { retryReminder, runReminders } from '../lib/billing-runner.ts';
 import { MetaError } from '../lib/meta.ts';
 import { fakeDb } from './fake-db.mjs';
@@ -39,10 +39,10 @@ test('WhatsApp numbers', () => {
 });
 
 test('bill form accepts Indonesian amounts and rejects impossible dates', () => {
-  const base = { description: 'Hosting', kind: 'hosting', recurrence: 'yearly', dueDate: '2027-02-28' };
-  assert.equal(billSchema.parse({ ...base, amount: 'Rp 1.500.000' }).amount, 1_500_000);
-  assert.equal(billSchema.safeParse({ ...base, amount: '' }).success, false);
-  assert.equal(billSchema.safeParse({ ...base, amount: '5000', dueDate: '2027-02-30' }).success, false);
+  const base = { description: 'Hosting', kind: 'hosting', recurrence: 'yearly', dueDate: '2027-02-28', ppn: false };
+  assert.equal(billSchema.parse({ ...base, price: 'Rp 1.500.000' }).price, 1_500_000);
+  assert.equal(billSchema.safeParse({ ...base, price: '' }).success, false);
+  assert.equal(billSchema.safeParse({ ...base, price: '5000', dueDate: '2027-02-30' }).success, false);
 });
 
 const NOW = new Date('2027-01-10T03:00:00Z');
@@ -123,4 +123,48 @@ test('overdue bills use the overdue template', () => {
   const r = buildReminder({ description: 'Domain', amount: 1000, due_date: '2027-01-07' }, { name: 'Ani' }, { bank_name: 'BCA', account_number: '1', account_holder: 'A' }, '2027-01-10', 'Awak');
   assert.equal(r.template, 'tagihan_lewat_tempo');
   assert.doesNotMatch(r.text, /\{\{/);
+});
+
+const billInput = (o) => billSchema.parse({ description: 'Hosting', kind: 'hosting', price: '2.000.000', ppn: false, dueDate: '2027-01-10', recurrence: 'monthly', ...o });
+
+test('a bill stores what the client pays, and its price only when PPN needs it', () => {
+  const { price, ppn, amount } = billRow(billInput({ ppn: true }), null);
+  assert.deepEqual({ price, ppn, amount }, { price: 2_000_000, ppn: true, amount: 2_220_000 });
+  // Without PPN nothing from migration 0008 is written, so it also saves before that migration.
+  for (const existing of [null, { amount: 1 }, { amount: 1, price: null, ppn: false }]) {
+    assert.deepEqual(billRow(billInput(), existing), { description: 'Hosting', kind: 'hosting', amount: 2_000_000, due_date: '2027-01-10', recurrence: 'monthly' });
+  }
+  const off = billRow(billInput(), { amount: 2_220_000, price: 2_000_000, ppn: true });
+  assert.deepEqual([off.price, off.ppn, off.amount], [2_000_000, false, 2_000_000]);
+});
+
+test('the next repeating bill uses the PPN rate of that day', () => {
+  assert.equal(nextAmount({ amount: 500_000 }), null);
+  assert.equal(nextAmount({ amount: 500_000, price: 500_000, ppn: false }), null);
+  assert.equal(nextAmount({ amount: 2_240_000, price: 2_000_000, ppn: true }), 2_220_000);
+});
+
+const clientInput = (o) => clientSchema.safeParse({ name: 'Budi', businessName: '', whatsapp: '081234567890', optIn: true, paused: false, notes: '', email: '', npwp: '', ...o });
+
+test('client email and NPWP are optional but checked', () => {
+  assert.ok(clientInput({}).success);
+  assert.equal(clientInput({ npwp: '01.234.567.8-901.234' }).data.npwp, '012345678901234');
+  assert.equal(clientInput({ npwp: '0123 4567 8901 2345' }).data.npwp, '0123456789012345');
+  assert.ok(!clientInput({ npwp: '01234567890123' }).success);
+  assert.ok(!clientInput({ npwp: 'abc' }).success);
+  assert.equal(clientInput({ email: ' budi@contoh.co.id ' }).data.email, 'budi@contoh.co.id');
+  assert.ok(!clientInput({ email: 'a@b' }).success);
+  assert.deepEqual(clientExtras(clientInput({}).data, null), {});
+  assert.deepEqual(clientExtras(clientInput({}).data, { name: 'x' }), {});
+  assert.deepEqual(clientExtras(clientInput({}).data, { name: 'x', email: 'old@a.co', npwp: '' }), { email: '', npwp: '' });
+  assert.deepEqual(clientExtras(clientInput({ email: 'a@b.co' }).data, null), { email: 'a@b.co', npwp: '' });
+});
+
+test('sender details', () => {
+  const ok = { name: 'Awak', address: 'Medan', contact: 'halo@a.co', npwp: '' };
+  assert.ok(senderSchema.safeParse(ok).success);
+  for (const key of ['name', 'address', 'contact']) assert.ok(!senderSchema.safeParse({ ...ok, [key]: ' ' }).success, key);
+  assert.ok(!senderSchema.safeParse({ ...ok, npwp: '123' }).success);
+  assert.equal(senderSchema.parse({ ...ok, address: 'Jl. Contoh 1\r\nMedan' }).address, 'Jl. Contoh 1\nMedan');
+  assert.ok(!senderSchema.safeParse({ ...ok, address: Array(7).fill('a').join('\n') }).success);
 });

@@ -81,18 +81,82 @@ test('Meta requests have the documented shape; 4xx is certain, 5xx is not', asyn
   try {
     assert.equal(await sendWhatsAppTemplate('628', 'pengingat_tagihan', ['a']), 'wamid.1');
     assert.deepEqual(seen[0].slice(1), ['/ph1/messages', { messaging_product: 'whatsapp', recipient_type: 'individual', to: '628', type: 'template', template: { name: 'pengingat_tagihan', language: { code: 'id' }, components: [{ type: 'body', parameters: [{ type: 'text', text: 'a' }] }] } }, 'Bearer t1']);
-    assert.equal(await publishToChannel('instagram', 'c', 'https://x/a.jpg', 1), 'm1');
+    assert.equal(await publishToChannel('instagram', 'c', ['https://x/a.jpg'], { pollMs: 1 }), 'm1');
     assert.deepEqual(seen.slice(1).map((s) => s[1]), ['/ig/media', '/m1?fields=status_code', '/ig/media_publish']);
-    assert.equal(await publishToChannel('facebook', 'c', 'https://x/a.jpg'), 'pg_1');
-    assert.equal(await publishToChannel('facebook', 'c', null), 'm1');
+    assert.equal(await publishToChannel('facebook', 'c', ['https://x/a.jpg']), 'pg_1');
+    assert.equal(await publishToChannel('facebook', 'c', []), 'm1');
     mode = 400;
     await assert.rejects(sendWhatsAppTemplate('628', 't', []), (e) => e.uncertain === false);
     mode = 503;
     await assert.rejects(sendWhatsAppTemplate('628', 't', []), (e) => e.uncertain === true);
-    await assert.rejects(publishToChannel('instagram', 'c', 'https://x/a.jpg', 1), (e) => e.uncertain === false);
+    await assert.rejects(publishToChannel('instagram', 'c', ['https://x/a.jpg'], { pollMs: 1 }), (e) => e.uncertain === false);
   } finally {
     server.close();
   }
+});
+
+test('a carousel is prepared completely before the one request that makes it public', async () => {
+  let seen = [], reply = () => null;
+  const server = createServer((req, res) => {
+    let raw = '';
+    req.on('data', (d) => (raw += d)).on('end', () => {
+      const body = raw ? JSON.parse(raw) : null;
+      seen.push([req.url, body]);
+      res.setHeader('content-type', 'application/json');
+      const special = reply(req.url, body);
+      if (special === 'silent') return req.socket.destroy();
+      if (special === 'hang') return;
+      if (special) { res.statusCode = special; return res.end('{"error":{"message":"x","code":100}}'); }
+      if (req.url.includes('status_code')) return res.end('{"status_code":"FINISHED"}');
+      res.end(JSON.stringify({ id: body.image_url || body.url ? `c-${(body.image_url ?? body.url).slice(-5, -4)}` : body.media_type ? 'car' : 'post' }));
+    });
+  });
+  await new Promise((r) => server.listen(0, r));
+  Object.assign(process.env, { META_GRAPH_BASE: `http://localhost:${server.address().port}`, IG_USER_ID: 'ig', IG_ACCESS_TOKEN: 't2', FB_PAGE_ID: 'fb', FB_PAGE_ACCESS_TOKEN: 't3' });
+  const images = ['https://x/a.jpg', 'https://x/b.jpg', 'https://x/c.jpg'];
+  const post = (channel, r = () => null) => ((seen = []), (reply = r), publishToChannel(channel, 'Halo', images, { pollMs: 1, prepareMs: 400 }));
+  const last = (url) => seen.filter((s) => s[0] === url).length;
+  try {
+    assert.equal(await post('instagram'), 'post');
+    const media = seen.filter((s) => s[0] === '/ig/media').map((s) => s[1]);
+    assert.deepEqual(media.slice(0, 3).map((m) => m.image_url).sort(), images);
+    assert.ok(media.slice(0, 3).every((m) => m.is_carousel_item === true && !m.caption));
+    assert.deepEqual(media[3], { media_type: 'CAROUSEL', children: 'c-a,c-b,c-c', caption: 'Halo' });
+    assert.deepEqual(seen.at(-1), ['/ig/media_publish', { creation_id: 'car' }]);
+    assert.equal(last('/ig/media_publish'), 1);
+
+    assert.equal(await post('facebook'), 'post');
+    assert.ok(seen.slice(0, 3).every((s) => s[0] === '/fb/photos' && s[1].published === false));
+    assert.deepEqual(seen.slice(3), [['/fb/feed', { message: 'Halo', attached_media: [{ media_fbid: 'c-a' }, { media_fbid: 'c-b' }, { media_fbid: 'c-c' }] }]]);
+
+    for (const bad of [400, 503, 'silent', 'hang']) {
+      const third = (_, body) => ((body?.image_url ?? body?.url) === images[2] ? bad : null);
+      await assert.rejects(post('instagram', third), (e) => e.uncertain === false, `instagram ${bad}`);
+      assert.equal(last('/ig/media_publish'), 0);
+      await assert.rejects(post('facebook', third), (e) => e.uncertain === false, `facebook ${bad}`);
+      assert.equal(last('/fb/feed'), 0);
+    }
+    await assert.rejects(post('instagram', (url) => (url === '/ig/media_publish' ? 'silent' : null)), (e) => e.uncertain === true);
+    await assert.rejects(post('facebook', (url) => (url === '/fb/feed' ? 'silent' : null)), (e) => e.uncertain === true);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
+
+test('an edit made while the job picks a post up wins, and carousels carry all pictures', async () => {
+  for (const change of [{ status: 'draft' }, { updated_at: 'later', caption: 'Baru' }]) {
+    const s = setup({ updated_at: 'now' });
+    const from = s.deps.db.from;
+    // the edit lands between reading the due posts and claiming one
+    s.deps.db.from = (name) => { if (name === 'social_post_results' && s.armed) Object.assign(s.tables.social_posts[0], change); s.armed = name === 'social_posts'; return from(name); };
+    const result = await runSocialPosts(s.deps);
+    assert.deepEqual([result.posted, s.calls, s.tables.social_post_results], [0, [], []], JSON.stringify(change));
+  }
+  const sent = [];
+  const s = setup({ image_url: null, image_urls: ['1', '2'], slides: [{}, {}] }, { publish: async (c, caption, images) => (sent.push(images), 'x') });
+  await runSocialPosts(s.deps);
+  assert.deepEqual(sent, [['1', '2'], ['1', '2']]);
 });
 
 test('webhook signature', () => {

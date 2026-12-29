@@ -25,19 +25,34 @@ export default function PrivacyPage() {
               kebutuhan, alamat (opsional), dan deskripsi yang Anda tulis. Kami juga mencatat
               halaman asal formulir.
             </p>
+            <p>
+              Saat Anda mengirim pesan ke nomor WhatsApp Business kami, kami menerima nomor, nama profil, isi pesan,
+              dan waktunya. Foto dan berkas tidak kami unduh.
+            </p>
+            <p>
+              Jika Anda menjadi klien, kami juga menyimpan email, NPWP (jika Anda berikan), tagihan, dan invoice Anda.
+            </p>
             <h2>Untuk apa data dipakai</h2>
             <p>
               Hanya untuk menghubungi Anda terkait permintaan tersebut dan menyiapkan penawaran. Kami tidak
               menjual data Anda.
             </p>
+            <p>
+              Pesan WhatsApp dipakai untuk menjawab Anda. Sebagian balasan dapat disusun atau dikirim otomatis oleh asisten
+              AI. Anda dapat meminta dibalas langsung oleh pemilik kapan saja.
+            </p>
             <h2>Siapa yang memprosesnya</h2>
             <p>
               Data dikirim ke email kami lewat Resend, dan situs berjalan di Vercel. Analitik memakai Vercel Analytics tanpa cookie pelacak lintas situs.
             </p>
+            <p>
+              Data disimpan di Supabase. Invoice dikirim lewat WhatsApp (Meta) atau email (Resend). Pesan WhatsApp melewati Meta, dan isi percakapan dapat dikirim ke Anthropic, penyedia
+              model AI, untuk menyusun balasan.
+            </p>
             <h2>Berapa lama disimpan</h2>
             <p>
               Selama diperlukan untuk menindaklanjuti permintaan Anda. Anda dapat meminta data Anda dihapus
-              kapan saja.
+              kapan saja. Percakapan WhatsApp di sistem kami dihapus setelah 90 hari.
             </p>
             <h2>Hak Anda</h2>
             <p>

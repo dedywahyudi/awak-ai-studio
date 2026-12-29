@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-/** Meta Graph API calls: WhatsApp templates, Instagram and Facebook Page posts. Server only. */
+/** Meta Graph API calls: WhatsApp messages, Instagram and Facebook Page posts. Server only. */
 
 /** `uncertain` = Meta may have accepted the request (timeout, 5xx). Never retry those without a human check. */
 export class MetaError extends Error {
@@ -20,25 +20,26 @@ export const channelConfigured = (channel: 'instagram' | 'facebook') =>
     ? Boolean(env('IG_USER_ID') && env('IG_ACCESS_TOKEN'))
     : Boolean(env('FB_PAGE_ID') && env('FB_PAGE_ACCESS_TOKEN'));
 
-async function graph(path: string, token: string, body?: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function graph(path: string, token: string, body?: Record<string, unknown> | FormData): Promise<Record<string, unknown>> {
+  const json = body && !(body instanceof FormData); // fetch sets the header for a form itself
   let res: Response;
   try {
     res = await fetch(`${base()}/${path}`, {
       method: body ? 'POST' : 'GET',
-      headers: { Authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
+      headers: { Authorization: `Bearer ${token}`, ...(json ? { 'content-type': 'application/json' } : {}) },
+      body: body instanceof FormData ? body : body && JSON.stringify(body),
       signal: AbortSignal.timeout(20_000),
       cache: 'no-store',
     });
   } catch {
     throw new MetaError('Tidak ada jawaban dari Meta.', true);
   }
-  const json = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
-  if (!res.ok || !json || json.error) {
-    const detail = json?.error?.message ?? `Meta menjawab ${res.status}`;
-    throw new MetaError(`${detail}${json?.error?.code ? ` (kode ${json.error.code})` : ''}`, res.status >= 500 || (res.ok && !json));
+  const answer = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
+  if (!res.ok || !answer || answer.error) {
+    const detail = answer?.error?.message ?? `Meta menjawab ${res.status}`;
+    throw new MetaError(`${detail}${answer?.error?.code ? ` (kode ${answer.error.code})` : ''}`, res.status >= 500 || (res.ok && !answer));
   }
-  return json as Record<string, unknown>;
+  return answer as Record<string, unknown>;
 }
 
 const idOf = (value: unknown) => {
@@ -47,7 +48,24 @@ const idOf = (value: unknown) => {
 };
 
 /** Sends an approved template with positional body parameters. Returns the WhatsApp message id. */
-export async function sendWhatsAppTemplate(to: string, template: string, params: string[]): Promise<string> {
+export const sendWhatsAppTemplate = (to: string, template: string, params: string[]) => sendTemplate(to, template, params, []);
+
+/** Sends an approved template with a PDF as header. The file goes to Meta directly and never gets a public link. */
+export async function sendWhatsAppDocument(to: string, template: string, params: string[], file: { bytes: Uint8Array; filename: string }): Promise<string> {
+  const form = new FormData();
+  form.append('messaging_product', 'whatsapp');
+  form.append('type', 'application/pdf');
+  form.append('file', new Blob([new Uint8Array(file.bytes)], { type: 'application/pdf' }), file.filename);
+  // Nothing is sent until the message itself, so a failed upload is always safe to retry.
+  const id = await graph(`${env('WA_PHONE_ID')}/media`, env('WA_TOKEN'), form)
+    .then((r) => idOf(r.id))
+    .catch((e) => {
+      throw new MetaError(`PDF gagal diunggah ke WhatsApp. ${e instanceof Error ? e.message : ''}`.trim());
+    });
+  return sendTemplate(to, template, params, [{ type: 'header', parameters: [{ type: 'document', document: { id, filename: file.filename } }] }]);
+}
+
+async function sendTemplate(to: string, template: string, params: string[], header: Record<string, unknown>[]): Promise<string> {
   const json = await graph(`${env('WA_PHONE_ID')}/messages`, env('WA_TOKEN'), {
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
@@ -56,44 +74,84 @@ export async function sendWhatsAppTemplate(to: string, template: string, params:
     template: {
       name: template,
       language: { code: 'id' },
-      components: [{ type: 'body', parameters: params.map((text) => ({ type: 'text', text })) }],
+      components: [...header, { type: 'body', parameters: params.map((text) => ({ type: 'text', text })) }],
     },
+  });
+  return idOf((json.messages as { id?: string }[] | undefined)?.[0]?.id);
+}
+
+/** Sends a free-form text. WhatsApp accepts it only within 24 hours of the customer's last message. */
+export async function sendWhatsAppText(to: string, body: string): Promise<string> {
+  const json = await graph(`${env('WA_PHONE_ID')}/messages`, env('WA_TOKEN'), {
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to,
+    type: 'text',
+    text: { body },
   });
   return idOf((json.messages as { id?: string }[] | undefined)?.[0]?.id);
 }
 
 export type Channel = 'instagram' | 'facebook';
 
-async function publishInstagram(caption: string, imageUrl: string | null, pollMs: number): Promise<string> {
-  if (!imageUrl) throw new MetaError('Instagram membutuhkan gambar.');
-  const user = env('IG_USER_ID');
-  const token = env('IG_ACCESS_TOKEN');
-  // Nothing is public until media_publish, so a failure before it is always safe to retry.
-  const safe = (e: unknown) => {
-    throw new MetaError(e instanceof Error ? e.message : 'Gagal menyiapkan gambar.');
-  };
-  const container = idOf((await graph(`${user}/media`, token, { image_url: imageUrl, caption }).catch(safe)).id);
-  for (let i = 0; ; i += 1) {
-    const { status_code: status } = await graph(`${container}?fields=status_code`, token).catch(safe);
-    if (status === 'FINISHED') break;
-    if (status === 'ERROR' || status === 'EXPIRED') throw new MetaError('Instagram menolak gambar ini. Coba gambar lain.');
-    if (i >= 5) throw new MetaError('Instagram belum selesai memproses gambar. Coba lagi.');
-    await new Promise((r) => setTimeout(r, pollMs));
-  }
-  return idOf((await graph(`${user}/media_publish`, token, { creation_id: container })).id);
+/** Nothing is public until the last request, so a failure before it is always safe to retry. */
+const safe = (e: unknown): never => {
+  throw new MetaError(e instanceof Error ? e.message : 'Gagal menyiapkan gambar.');
+};
+/** Stops preparing in time for the last request to get its full 20 seconds. */
+const beforeDeadline = <T>(work: Promise<T>, ms: number): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new MetaError('Meta terlalu lama memproses gambar. Coba lagi.')), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+};
+
+interface PublishOptions {
+  pollMs?: number;
+  prepareMs?: number;
 }
 
-async function publishFacebook(caption: string, imageUrl: string | null): Promise<string> {
+async function publishInstagram(caption: string, images: string[], { pollMs = 4000, prepareMs = 25_000 }: PublishOptions): Promise<string> {
+  if (!images.length) throw new MetaError('Instagram membutuhkan gambar.');
+  const user = env('IG_USER_ID');
+  const token = env('IG_ACCESS_TOKEN');
+  const container = async (body: Record<string, unknown>) => {
+    const id = idOf((await graph(`${user}/media`, token, body)).id);
+    for (let i = 0; ; i += 1) {
+      const { status_code: status } = await graph(`${id}?fields=status_code`, token);
+      if (status === 'FINISHED') return id;
+      if (status === 'ERROR' || status === 'EXPIRED') throw new MetaError('Instagram menolak gambar ini. Coba gambar lain.');
+      if (i >= 5) throw new MetaError('Instagram belum selesai memproses gambar. Coba lagi.');
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+  };
+  const prepare = async () => {
+    if (images.length === 1) return container({ image_url: images[0], caption });
+    const children = await Promise.all(images.map((image_url) => container({ image_url, is_carousel_item: true })));
+    return container({ media_type: 'CAROUSEL', children: children.join(','), caption });
+  };
+  const ready = await (images.length === 1 ? prepare() : beforeDeadline(prepare(), prepareMs)).catch(safe);
+  return idOf((await graph(`${user}/media_publish`, token, { creation_id: ready })).id);
+}
+
+async function publishFacebook(caption: string, images: string[], { prepareMs = 25_000 }: PublishOptions): Promise<string> {
   const page = env('FB_PAGE_ID');
   const token = env('FB_PAGE_ACCESS_TOKEN');
-  const json = imageUrl
-    ? await graph(`${page}/photos`, token, { url: imageUrl, caption })
+  if (images.length > 1) {
+    const upload = Promise.all(images.map(async (url) => idOf((await graph(`${page}/photos`, token, { url, published: false })).id)));
+    const photos = await beforeDeadline(upload, prepareMs).catch(safe);
+    const post = await graph(`${page}/feed`, token, { message: caption, attached_media: photos.map((id) => ({ media_fbid: id })) });
+    return idOf(post.id);
+  }
+  const json = images.length
+    ? await graph(`${page}/photos`, token, { url: images[0], caption })
     : await graph(`${page}/feed`, token, { message: caption });
   return idOf(json.post_id ?? json.id);
 }
 
-export const publishToChannel = (channel: Channel, caption: string, imageUrl: string | null, pollMs = 4000) =>
-  channel === 'instagram' ? publishInstagram(caption, imageUrl, pollMs) : publishFacebook(caption, imageUrl);
+export const publishToChannel = (channel: Channel, caption: string, images: string[], options: PublishOptions = {}) =>
+  channel === 'instagram' ? publishInstagram(caption, images, options) : publishFacebook(caption, images, options);
 
 /** Checks X-Hub-Signature-256 (HMAC-SHA256 of the raw body with the app secret). */
 export function verifyMetaSignature(raw: string, header: string | null, appSecret: string): boolean {

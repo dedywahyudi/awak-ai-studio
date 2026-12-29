@@ -1,18 +1,15 @@
 /* eslint-disable @next/next/no-img-element -- admin-only preview of an uploaded image */
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Container } from '@/components/ui/Section';
-import { ActionButton } from '@/components/admin/fields';
 import { SocialForm } from '@/components/admin/SocialForm';
-import { retryChannel } from '@/app/admin/sosial/actions';
+import { SocialResults } from '@/components/admin/SocialResults';
 import { formatWib } from '@/lib/admin';
 import { channelConfigured } from '@/lib/meta';
-import { channels, postState, postStateLabel, type SocialPost, type SocialResult } from '@/lib/social-posts';
+import { postState, postStateLabel, type SocialPost, type SocialResult } from '@/lib/social-posts';
 import { requireAdmin } from '@/lib/supabase/auth';
 import { getServiceClient } from '@/lib/supabase/server';
-
-const resultLabel = { publishing: 'Diproses', posted: 'Terposting', failed: 'Gagal' } as const;
 
 // Retrying an Instagram post waits for the image to be processed.
 export const maxDuration = 60;
@@ -27,6 +24,7 @@ export default async function SocialPostPage({ params }: { params: { id: string 
   ]);
   if (!data) notFound();
   const post = data as SocialPost;
+  if (post.set_id) redirect(`/admin/sosial/konten/${post.set_id}`);
   const results = (resultRows ?? []) as SocialResult[];
   const state = postState(post, results);
 
@@ -47,21 +45,7 @@ export default async function SocialPostPage({ params }: { params: { id: string 
         <SocialForm post={post} connected={{ instagram: channelConfigured('instagram'), facebook: channelConfigured('facebook') }} />
       ) : (
         <>
-          <ul className="flex flex-col gap-3">
-            {results.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-card p-5 text-sm text-body">
-                <span>
-                  {channels[r.channel]}: <strong className={r.status === 'failed' ? 'text-danger' : 'text-strong'}>{resultLabel[r.status]}</strong>
-                  {r.error && <span className="text-muted"> ({r.error})</span>}
-                </span>
-                {r.status === 'failed' && (
-                  <ActionButton action={retryChannel.bind(null, r.id)} confirm={`Posting ulang ke ${channels[r.channel]} sekarang?`}>
-                    Coba Lagi
-                  </ActionButton>
-                )}
-              </li>
-            ))}
-          </ul>
+          <SocialResults results={results} />
           {post.image_url && <img src={post.image_url} alt="Gambar posting" className="max-h-96 self-start rounded-[10px] border border-line" />}
           <p className="whitespace-pre-line text-body">{post.caption}</p>
         </>

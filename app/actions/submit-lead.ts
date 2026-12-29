@@ -84,7 +84,7 @@ export async function submitLead(formData: FormData): Promise<LeadFormState> {
   }
 
   // 2) Notify (in parallel, never throws).
-  const results = await Promise.allSettled([sendLeadEmail(lead), sendLeadWebhook(lead, leadId)]);
+  const results = await Promise.allSettled([sendLeadEmail(lead, leadId), sendLeadWebhook(lead, leadId)]);
   results.forEach((r) => {
     if (r.status === 'rejected') console.error('[lead] notify failed:', r.reason);
   });

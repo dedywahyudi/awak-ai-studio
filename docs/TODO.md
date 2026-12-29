@@ -75,7 +75,9 @@ is either a placeholder or a gap found in the first-time-visitor review.
 
 - [ ] `NEXT_PUBLIC_WHATSAPP_NUMBER`, Supabase, Resend, `NEXT_PUBLIC_SITE_URL` (see README, "Before launch").
 - [ ] Email and social links in `lib/site.ts` (empty values are hidden).
-- [ ] Legal review of `/kebijakan-privasi` against UU PDP.
+- [ ] Legal review of `/kebijakan-privasi` against UU PDP, including the new parts on WhatsApp chats, AI
+      replies, 90 days, and client invoices (how long invoices must be kept is not stated yet).
+- [ ] Accountant: check one PDF invoice with PPN (wording, DPP rounded before PPN is calculated, PPh 23).
 - [ ] Supabase: the blog category value is still `AI untuk UMKM` in the database (shown to visitors as
       "AI untuk Bisnis"). Add a migration only if you want the stored value renamed too.
 - [ ] Submit `/sitemap.xml` to Google Search Console; claim the Google Business Profile.

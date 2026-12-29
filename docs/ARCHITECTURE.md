@@ -83,9 +83,17 @@ n8n (self-hosted) sits beside the site and talks to it over three narrow interfa
 
 - **Site to n8n**: the lead webhook (`LEAD_WEBHOOK_URL`, header `x-webhook-secret`), now including `leadId`.
 - **n8n to site**: `GET /api/knowledge` (services, prices and FAQ as text, built from the same files as the pages) and `POST /api/revalidate`, both guarded by `AUTOMATION_SECRET` via `x-automation-secret` (503 if unset, 401 if wrong, timing-safe compare).
-- **n8n to Supabase**: REST with the service role key, which never leaves the server. Tables: `leads` (AI columns), `posts` (drafts), `content_topics`, `social_drafts`, `wa_messages`. All have RLS on and no public policies.
+- **n8n to Supabase**: REST with the service role key, which never leaves the server. Tables: `leads` (AI columns), `posts` (drafts), `content_topics`, `social_drafts`. All have RLS on and no public policies.
 
-Rule: automation drafts, humans publish and send. Publishing is a manual `status` flip, which RLS already enforces for the public site.
+**Content studio** (`/admin/sosial/konten`): `lib/content.ts` holds the rules, `lib/content-prompt.ts` the AI instructions, `lib/content-runner.ts` the work. Postgres functions in `0010_content_studio.sql` claim a topic before the AI is asked, store its drafts together, and refuse edits once posting has started. The browser draws the slides (`lib/slide-layout.ts`, `components/admin/slide-canvas.ts`) and uploads those pictures. `/api/social/run` posts carousels and emails TikTok reminders (`lib/tiktok-runner.ts`).
+
+**Leads** (`/admin/lead`): `lib/leads.ts` holds the rules, `lib/lead-runner.ts` the database work. Postgres functions in `0009_leads.sql` create or link the client under one lock per WhatsApp number, so double presses never make two. The statuses stay `new`, `contacted`, `closed` because n8n reads them; `closed` with a `client_id` means won.
+
+**WhatsApp inbox** (`/admin/pesan`) runs in the site, not in n8n: the webhook saves a message, answers Meta, then `lib/inbox-runner.ts` asks Claude and either sends or leaves a draft. `lib/inbox.ts` holds the rules. A conditional update on `wa_conversations` decides who may send, so AI never answers after the owner took over. If the owner sends in the moment AI is already sending, both go out.
+
+**Invoices** (`/admin/tagihan`): `lib/invoices.ts` and `lib/tax.ts` hold the rules, `lib/invoice-runner.ts` stores and sends. Postgres functions in `0008_invoices.sql` give the number, freeze the content and lock the bill, so an invoice and its reminders never ask for different amounts. PDFs are in a private bucket and are served only through an admin route.
+
+Rule: automation drafts, humans publish and send. Exceptions are listed in `AGENTS.md`. Publishing is a manual `status` flip, which RLS already enforces for the public site.
 
 ## Feature roadmap
 
@@ -99,11 +107,10 @@ Ordered by impact on revenue, not by effort.
 - **Live demo chatbot on the site** (a chat widget answering about your own services). It is the strongest sales asset for an AI chat product. Build on Supabase pgvector + a model API, scoped to your own content.
 - Cloudflare Turnstile on the forms.
 - Booking embed (Cal.com) for the free consultation.
-- Content pipeline: built. See `automation/README.md` (workflows 01 to 04). It stays human-approved: drafts only, you publish.
+- Content pipeline: built. See `automation/README.md` (workflows 01 to 03). It stays human-approved: drafts only, you publish.
 - Testimonials and client logos once you have real ones.
 
 **Later**
-- `/admin` lead dashboard with Supabase Auth (status new/contacted/closed, notes, follow-up reminders). Supabase Studio is enough until you have ~20 leads a month.
 - Client portal (Supabase Auth is already planned in the brief): chatbot usage, unanswered questions report, content calendar approvals. This is also what justifies the monthly fee.
 - Payment links for retainers (Midtrans or Xendit).
 - English version for the AI-app-repair product aimed outside Medan: separate landing page, not part of the Medan site.

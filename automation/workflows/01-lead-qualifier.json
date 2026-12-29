@@ -311,7 +311,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const row = $input.first().json;\nif (!row || row.status !== 'new') return [];\nconst j = $('Parse result').first().json;\nreturn [{ json: { subject: 'Belum dibalas 24 jam: ' + j.lead.nama, text: 'Lead ini masih berstatus \"new\" setelah 24 jam.\\n\\n' + j.ai.summary + '\\nKontak: ' + j.lead.kontak + (j.waLink ? '\\nWhatsApp: ' + j.waLink : '') + '\\n\\nUbah status di tabel leads setelah dibalas agar pengingat ini berhenti.' } }];"
+        "jsCode": "const row = $input.first().json;\nif (!row || row.status !== 'new') return [];\nconst j = $('Parse result').first().json;\nreturn [{ json: { subject: 'Belum dibalas 24 jam: ' + j.lead.nama, text: 'Lead ini masih berstatus \"new\" setelah 24 jam.\\n\\n' + j.ai.summary + '\\nKontak: ' + j.lead.kontak + (j.waLink ? '\\nWhatsApp: ' + j.waLink : '') + '\\n\\nUbah status di /admin/lead setelah dibalas agar pengingat ini berhenti.' } }];"
       },
       "id": "f5dbc1e5-6278-8a1a-aca6-d8194bba66d6",
       "name": "Still new?",

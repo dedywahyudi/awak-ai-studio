@@ -1,17 +1,18 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { channels, MAX_LATE_MS, type SocialChannel, type SocialPost, type SocialResult } from './social-posts.ts';
+import { channels, MAX_LATE_MS, postImages, type SocialChannel, type SocialPost, type SocialResult } from './social-posts.ts';
 
 /** Publishes approved social posts that are due. Each channel is claimed with a unique row first, so nothing posts twice. */
 export interface SocialDeps {
   db: SupabaseClient;
   now?: Date;
   configured: (channel: SocialChannel) => boolean;
-  publish: (channel: SocialChannel, caption: string, imageUrl: string | null) => Promise<string>;
+  publish: (channel: SocialChannel, caption: string, images: string[]) => Promise<string>;
   notify: (subject: string, text: string) => Promise<boolean>;
 }
 
 const STALE_MS = 10 * 60_000;
 const BUDGET_MS = 20_000; // one Instagram post can take about 25 s more
+const CAROUSEL_BUDGET_MS = 10_000; // a carousel can take 45 s more: 25 to prepare, 20 for the last request
 export const UNCERTAIN_POST = 'Status posting tidak pasti. Periksa akun Anda sebelum mencoba lagi.';
 
 const must = <T>({ data, error }: { data: T; error: { message: string } | null }): T => {
@@ -22,7 +23,7 @@ const must = <T>({ data, error }: { data: T; error: { message: string } | null }
 async function publishOne(deps: SocialDeps, resultId: string, post: SocialPost, channel: SocialChannel) {
   let row: { status: string; external_id?: string; error: string | null };
   try {
-    row = { status: 'posted', external_id: await deps.publish(channel, post.caption, post.image_url), error: null };
+    row = { status: 'posted', external_id: await deps.publish(channel, post.caption, postImages(post)), error: null };
   } catch (e) {
     const message = e instanceof Error ? e.message : 'Gagal posting.';
     row = { status: 'failed', error: ((e as { uncertain?: boolean })?.uncertain ? `${message} ${UNCERTAIN_POST}` : message).slice(0, 500) };
@@ -60,11 +61,20 @@ export async function runSocialPosts(deps: SocialDeps) {
 
   outer: for (const post of posts) {
     for (const channel of post.channels) {
-      if (Date.now() - started > BUDGET_MS) break outer; // the next run continues
+      const elapsed = Date.now() - started;
+      if (elapsed > BUDGET_MS) break outer; // the next run continues
+      if (elapsed > CAROUSEL_BUDGET_MS && postImages(post).length > 1) continue;
       if (!deps.configured(channel)) continue; // stays scheduled; the admin page shows what is missing
       const claim = await db.from('social_post_results').insert({ post_id: post.id, channel }).select('id').single();
       if (claim.error?.code === '23505') continue;
-      const row = await publishOne(deps, (must(claim) as { id: string }).id, post, channel);
+      const claimId = (must(claim) as { id: string }).id;
+      // Post only what was approved: an edit made since this run read the post wins. Later carousel edits are refused, because the row now exists.
+      const current = must(await db.from('social_posts').select('*').eq('id', post.id).maybeSingle()) as SocialPost | null;
+      if (current?.status !== 'scheduled' || current.updated_at !== post.updated_at) {
+        must(await db.from('social_post_results').delete().eq('id', claimId).select('id'));
+        continue outer;
+      }
+      const row = await publishOne(deps, claimId, post, channel);
       if (row.status === 'posted') result.posted += 1;
       else {
         result.failed += 1;
