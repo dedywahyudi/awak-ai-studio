@@ -4,6 +4,7 @@ import { Container } from '@/components/ui/Section';
 import { DueBadge, reminderStatusLabel, SetupNotice } from '@/components/admin/BillingStatus';
 import { requireAdmin } from '@/lib/supabase/auth';
 import { getServiceClient } from '@/lib/supabase/server';
+import { needsInvoice, type Invoice } from '@/lib/invoices';
 import { formatDate, formatRupiah, recurrences, stageLabel, todayWib, type Bill, type BillingSettings, type BillReminder, type Client } from '@/lib/billing';
 
 const button = 'inline-flex min-h-11 items-center gap-2 rounded-[10px] px-5 font-display text-[15px] font-bold';
@@ -25,9 +26,13 @@ export default async function BillingHome() {
   const { data: reminderRows } = db && bills.length
     ? await db.from('bill_reminders').select('*').in('bill_id', bills.map((b) => b.id)).order('created_at', { ascending: false })
     : { data: [] };
+  // Without migration 0008 this fails, and the list is simply not shown.
+  const { data: invoiceRows } = db && bills.length ? await db.from('invoices').select('*').in('bill_id', bills.map((b) => b.id)) : { data: null };
+  const invoices = (invoiceRows ?? []) as Invoice[];
   const reminders = (reminderRows ?? []) as BillReminder[];
   const byId = new Map(clients.map((c) => [c.id, c]));
   const today = todayWib();
+  const uninvoiced = invoiceRows ? bills.filter((b) => needsInvoice(b, invoices, today)) : [];
 
   return (
     <Container className="flex max-w-5xl flex-col gap-8">
@@ -46,6 +51,26 @@ export default async function BillingHome() {
       {!db && <p className="text-danger">Supabase belum dikonfigurasi.</p>}
       {loadFailed && <p className="text-danger">Data gagal dimuat. Pastikan migrasi 0005_billing.sql sudah dijalankan.</p>}
       {db && !loadFailed && <SetupNotice settings={settingsRes?.data as BillingSettings | null} />}
+
+      {uninvoiced.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-xl font-bold text-strong">Perlu invoice</h2>
+          <ul className="flex flex-col gap-3">
+            {uninvoiced.map((b) => (
+              <li key={b.id}>
+                <Link href={`/admin/tagihan/klien/${b.client_id}`} className={card}>
+                  <span className="text-sm text-body">
+                    <strong className="text-strong">{byId.get(b.client_id)?.name ?? '-'}</strong>, {b.description}, {formatRupiah(b.amount)}
+                  </span>
+                  <span className="text-sm text-muted">
+                    {invoices.some((i) => i.bill_id === b.id && i.status === 'draft') ? 'Draf menunggu persetujuan Anda' : 'Belum dibuat'}, jatuh tempo {formatDate(b.due_date)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-xl font-bold text-strong">Belum lunas</h2>

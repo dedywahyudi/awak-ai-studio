@@ -20,25 +20,26 @@ export const channelConfigured = (channel: 'instagram' | 'facebook') =>
     ? Boolean(env('IG_USER_ID') && env('IG_ACCESS_TOKEN'))
     : Boolean(env('FB_PAGE_ID') && env('FB_PAGE_ACCESS_TOKEN'));
 
-async function graph(path: string, token: string, body?: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function graph(path: string, token: string, body?: Record<string, unknown> | FormData): Promise<Record<string, unknown>> {
+  const json = body && !(body instanceof FormData); // fetch sets the header for a form itself
   let res: Response;
   try {
     res = await fetch(`${base()}/${path}`, {
       method: body ? 'POST' : 'GET',
-      headers: { Authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
+      headers: { Authorization: `Bearer ${token}`, ...(json ? { 'content-type': 'application/json' } : {}) },
+      body: body instanceof FormData ? body : body && JSON.stringify(body),
       signal: AbortSignal.timeout(20_000),
       cache: 'no-store',
     });
   } catch {
     throw new MetaError('Tidak ada jawaban dari Meta.', true);
   }
-  const json = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
-  if (!res.ok || !json || json.error) {
-    const detail = json?.error?.message ?? `Meta menjawab ${res.status}`;
-    throw new MetaError(`${detail}${json?.error?.code ? ` (kode ${json.error.code})` : ''}`, res.status >= 500 || (res.ok && !json));
+  const answer = (await res.json().catch(() => null)) as { error?: { message?: string; code?: number } } | null;
+  if (!res.ok || !answer || answer.error) {
+    const detail = answer?.error?.message ?? `Meta menjawab ${res.status}`;
+    throw new MetaError(`${detail}${answer?.error?.code ? ` (kode ${answer.error.code})` : ''}`, res.status >= 500 || (res.ok && !answer));
   }
-  return json as Record<string, unknown>;
+  return answer as Record<string, unknown>;
 }
 
 const idOf = (value: unknown) => {
@@ -47,7 +48,24 @@ const idOf = (value: unknown) => {
 };
 
 /** Sends an approved template with positional body parameters. Returns the WhatsApp message id. */
-export async function sendWhatsAppTemplate(to: string, template: string, params: string[]): Promise<string> {
+export const sendWhatsAppTemplate = (to: string, template: string, params: string[]) => sendTemplate(to, template, params, []);
+
+/** Sends an approved template with a PDF as header. The file goes to Meta directly and never gets a public link. */
+export async function sendWhatsAppDocument(to: string, template: string, params: string[], file: { bytes: Uint8Array; filename: string }): Promise<string> {
+  const form = new FormData();
+  form.append('messaging_product', 'whatsapp');
+  form.append('type', 'application/pdf');
+  form.append('file', new Blob([new Uint8Array(file.bytes)], { type: 'application/pdf' }), file.filename);
+  // Nothing is sent until the message itself, so a failed upload is always safe to retry.
+  const id = await graph(`${env('WA_PHONE_ID')}/media`, env('WA_TOKEN'), form)
+    .then((r) => idOf(r.id))
+    .catch((e) => {
+      throw new MetaError(`PDF gagal diunggah ke WhatsApp. ${e instanceof Error ? e.message : ''}`.trim());
+    });
+  return sendTemplate(to, template, params, [{ type: 'header', parameters: [{ type: 'document', document: { id, filename: file.filename } }] }]);
+}
+
+async function sendTemplate(to: string, template: string, params: string[], header: Record<string, unknown>[]): Promise<string> {
   const json = await graph(`${env('WA_PHONE_ID')}/messages`, env('WA_TOKEN'), {
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
@@ -56,7 +74,7 @@ export async function sendWhatsAppTemplate(to: string, template: string, params:
     template: {
       name: template,
       language: { code: 'id' },
-      components: [{ type: 'body', parameters: params.map((text) => ({ type: 'text', text })) }],
+      components: [...header, { type: 'body', parameters: params.map((text) => ({ type: 'text', text })) }],
     },
   });
   return idOf((json.messages as { id?: string }[] | undefined)?.[0]?.id);

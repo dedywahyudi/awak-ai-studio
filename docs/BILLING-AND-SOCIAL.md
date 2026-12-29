@@ -1,11 +1,12 @@
-# Payment reminders, WhatsApp inbox and social posting
+# Payment reminders, invoices, WhatsApp inbox and social posting
 
 All are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron calls the site every 15 minutes.
 
 ## Setup
 
 1. **Database**: in the Supabase SQL editor run `supabase/migrations/0005_billing.sql`, then `0006_social_posts.sql`,
-   then `0007_inbox.sql`. Run 0007 **before** deploying the inbox: without it customer messages cannot be saved.
+   then `0007_inbox.sql` and `0008_invoices.sql`. Run them **before** deploying: without 0007 customer messages cannot be
+   saved, without 0008 there are no invoices. 0008 also creates the private `invoices` storage bucket.
 2. **Vercel environment**: the Supabase keys, `ADMIN_EMAILS`, `AUTOMATION_SECRET` (`openssl rand -hex 32`) and the
    Meta values below, then redeploy. `RESEND_*` and `LEAD_NOTIFY_EMAIL` are used for alerts to you.
 3. **Schedule**: in Supabase enable the `pg_cron`, `pg_net` and `vault` extensions, then run this once with your values:
@@ -31,8 +32,9 @@ All are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron c
 1. In Meta for Developers, create a Business app with the WhatsApp product and add a phone number. **Use a separate
    number, not the one on your website**: a number on the API stops working as a normal WhatsApp chat.
 2. Create a permanent system user token with `whatsapp_business_messaging`. Set `WA_PHONE_ID` and `WA_TOKEN`.
-3. In WhatsApp Manager create the two templates shown at `/admin/tagihan/pengaturan` (category Utility, language
-   Indonesian, exactly the same text) and wait for approval. Add a payment method: Meta charges per message.
+3. In WhatsApp Manager create the three templates shown at `/admin/tagihan/pengaturan` (category Utility, language
+   Indonesian, exactly the same text) and wait for approval. `invoice_baru` needs a **document header**; upload a draft
+   invoice PDF as its sample. Add a payment method: Meta charges per message.
 4. Webhook: callback `<site>/api/whatsapp/webhook`, verify token `WA_VERIFY_TOKEN`, subscribe to `messages`, and set
    `WA_APP_SECRET` (App settings > Basic). Without it reminders still go out, but you will not see "Sampai",
    "Dibaca" or late failures, and no customer message reaches the inbox.
@@ -56,6 +58,21 @@ system user token does not expire.
 - Failures are shown and emailed, never retried on their own: use "Kirim Ulang". "Tidak pasti" means Meta did not
   answer, so the message may have arrived. Ask the client first.
 - After the last reminder you get one email per unpaid bill, to follow up yourself.
+
+## How invoices behave
+
+- On a client's page: Buat Invoice, check the draft and PDF, then Setujui dan Kirim. Nothing is made or sent by itself.
+- First fill in "Data pengirim invoice" at `/admin/tagihan/pengaturan`. NPWP is required for bills with PPN.
+- Email needs `RESEND_API_KEY` and `RESEND_FROM` with a domain verified in Resend. Replies go to `NEXT_PUBLIC_CONTACT_EMAIL`.
+- The number (`INV-2027-0001`) is given at approval. From then on the invoice and its bill's text, price and due date are
+  locked. To correct one, cancel it, change the bill and make a new one. Cancelled numbers are never reused.
+- Bills made before 0008 have no PPN until you edit them and tick "Kena PPN".
+- PPN is 12% of 11/12 of the price (PMK 131/2024), in `lib/tax.ts`. If the rule changes, change it there; repeating bills use
+  the new rate from the next one, and an open bill must be saved again before it can be invoiced.
+- The invoice is not a faktur pajak: make that in Coretax. PPh 23 withheld by a client is not calculated.
+- "Tidak pasti" means there was no answer, so the invoice may have arrived. Ask the client before pressing Kirim Ulang.
+- Invoices are not deleted automatically.
+- Database tests: `bash tests/sql/run.sh` (needs a local Postgres installation; uses a temporary database).
 
 ## How the inbox behaves
 

@@ -46,3 +46,24 @@ export async function sendOwnerEmail(subject: string, text: string): Promise<boo
     return false;
   }
 }
+
+export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM);
+
+/**
+ * Sends a client an email with a PDF. Throws with uncertain = true when Resend gave no clear answer, so the email may
+ * have gone out. The same key never sends twice.
+ */
+export async function sendClientEmail(mail: { to: string; subject: string; text: string; file: { bytes: Uint8Array; filename: string }; key: string; replyTo: string }): Promise<void> {
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send(
+    {
+      from: process.env.RESEND_FROM ?? '',
+      to: mail.to,
+      ...(mail.replyTo ? { replyTo: mail.replyTo } : {}),
+      subject: mail.subject,
+      text: mail.text,
+      attachments: [{ filename: mail.file.filename, content: Buffer.from(mail.file.bytes) }],
+    },
+    { idempotencyKey: mail.key },
+  );
+  if (error) throw Object.assign(new Error(error.message), { uncertain: ['application_error', 'internal_server_error'].includes(error.name) });
+}

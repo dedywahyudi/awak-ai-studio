@@ -23,7 +23,14 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Social post images are uploaded through a server action (resized to JPEG in the browser first).
-  experimental: { serverActions: { bodySizeLimit: '4mb' } },
+  experimental: {
+    serverActions: { bodySizeLimit: '4mb' },
+    // The invoice PDF reads the logo and its fonts from disk while running. Next cannot see that, so without this
+    // list they are missing on Vercel and every PDF fails.
+    outputFileTracingIncludes: {
+      '/admin/tagihan/**/*': ['./public/images/logo-wordmark.png', './node_modules/pdfkit/js/standard-fonts/**/*', './node_modules/pdfkit/js/data/**/*'],
+    },
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: supabaseHost

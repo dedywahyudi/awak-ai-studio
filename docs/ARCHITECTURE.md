@@ -87,6 +87,8 @@ n8n (self-hosted) sits beside the site and talks to it over three narrow interfa
 
 **WhatsApp inbox** (`/admin/pesan`) runs in the site, not in n8n: the webhook saves a message, answers Meta, then `lib/inbox-runner.ts` asks Claude and either sends or leaves a draft. `lib/inbox.ts` holds the rules. A conditional update on `wa_conversations` decides who may send, so AI never answers after the owner took over. If the owner sends in the moment AI is already sending, both go out.
 
+**Invoices** (`/admin/tagihan`): `lib/invoices.ts` and `lib/tax.ts` hold the rules, `lib/invoice-runner.ts` stores and sends. Postgres functions in `0008_invoices.sql` give the number, freeze the content and lock the bill, so an invoice and its reminders never ask for different amounts. PDFs are in a private bucket and are served only through an admin route.
+
 Rule: automation drafts, humans publish and send. Exceptions are listed in `AGENTS.md`. Publishing is a manual `status` flip, which RLS already enforces for the public site.
 
 ## Feature roadmap

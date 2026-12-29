@@ -1,8 +1,10 @@
 /** Tiny in-memory stand-in for the parts of supabase-js the runners use, including unique keys.
- * uniques: { table: ['a', 'b'] } for one key, or { table: [['a'], ['b', 'c']] } for several. Nulls never clash, as in Postgres. */
-export function fakeDb(tables, uniques = {}) {
+ * uniques: { table: ['a', 'b'] } for one key, or { table: [['a'], ['b', 'c']] } for several.  Nulls never clash, as in Postgres.
+ * End a key with { status: 'sending' } to apply it only to those rows. rpcs: { name: (args) => result } for database functions. */
+export function fakeDb(tables, uniques = {}, rpcs = {}) {
   let n = 0;
   return {
+    rpc: async (name, args) => ({ data: rpcs[name](args), error: null }),
     from(name) {
       const rows = (tables[name] ??= []);
       const filters = [];
@@ -11,7 +13,12 @@ export function fakeDb(tables, uniques = {}) {
       const run = () => {
         if (op === 'insert') {
           const keys = uniques[name] ?? [];
-          const clash = (Array.isArray(keys[0]) ? keys : [keys]).some((key) => key.length && rows.some((r) => key.every((k) => body[k] != null && r[k] === body[k])));
+          const clash = (Array.isArray(keys[0]) ? keys : [keys]).some((key) => {
+            const only = Object.entries(key.find((k) => typeof k === 'object') ?? {});
+            const cols = key.filter((k) => typeof k === 'string');
+            const applies = (r) => only.every(([k, v]) => r[k] === v);
+            return cols.length && applies(body) && rows.some((r) => applies(r) && cols.every((k) => body[k] != null && r[k] === body[k]));
+          });
           if (clash) return { data: null, error: { code: '23505', message: 'duplicate' } };
           const row = { id: name === 'wa_messages' ? ++n : `${name}-${++n}`, status: name === 'bill_reminders' ? 'sending' : 'publishing', updated_at: new Date().toISOString(), ...body };
           rows.push(row);

@@ -3,6 +3,7 @@ import { sendOwnerEmail } from '@/lib/email';
 import { isWaId, messageText, type WaContent } from '@/lib/inbox';
 import { inboxDeps } from '@/lib/inbox-deps';
 import { applyDeliveryStatus, missingMigration, processInbound, statusFrom, storeInbound } from '@/lib/inbox-runner';
+import { applyInvoiceStatus } from '@/lib/invoice-runner';
 import { verifyMetaSignature } from '@/lib/meta';
 import { getServiceClient } from '@/lib/supabase/server';
 
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60; // covers the AI answer written after Meta has its response
 
 /**
- * WhatsApp callback from Meta: delivery status of reminders and inbox replies, and customer messages. Messages are
+ * WhatsApp callback from Meta: delivery status of reminders, invoices and inbox replies, and customer messages. Messages are
  * saved before Meta gets its answer; the AI part runs afterwards (lib/inbox-runner.ts).
  */
 interface WaStatus {
@@ -79,6 +80,14 @@ export async function POST(request: Request) {
         await sendOwnerEmail('Pengingat tagihan tidak sampai', `WhatsApp tidak dapat mengirim satu pengingat: ${reason}\n\nBuka /admin/tagihan untuk memeriksa.`);
       }
       if (!data?.length) {
+        try {
+          const invoice = await applyInvoiceStatus({ db, notify: sendOwnerEmail }, s.id, s.status, reason);
+          if (invoice === 'done') continue;
+          if (invoice === 'retry') retry = true;
+        } catch (e) {
+          // Without migration 0008 there are no invoices.
+          if (!missingMigration(e)) retry = true;
+        }
         try {
           if ((await applyDeliveryStatus(inbox, s.id, s.status, reason)) === 'retry') retry = true;
         } catch (e) {
