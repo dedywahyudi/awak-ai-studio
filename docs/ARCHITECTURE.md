@@ -83,9 +83,11 @@ n8n (self-hosted) sits beside the site and talks to it over three narrow interfa
 
 - **Site to n8n**: the lead webhook (`LEAD_WEBHOOK_URL`, header `x-webhook-secret`), now including `leadId`.
 - **n8n to site**: `GET /api/knowledge` (services, prices and FAQ as text, built from the same files as the pages) and `POST /api/revalidate`, both guarded by `AUTOMATION_SECRET` via `x-automation-secret` (503 if unset, 401 if wrong, timing-safe compare).
-- **n8n to Supabase**: REST with the service role key, which never leaves the server. Tables: `leads` (AI columns), `posts` (drafts), `content_topics`, `social_drafts`, `wa_messages`. All have RLS on and no public policies.
+- **n8n to Supabase**: REST with the service role key, which never leaves the server. Tables: `leads` (AI columns), `posts` (drafts), `content_topics`, `social_drafts`. All have RLS on and no public policies.
 
-Rule: automation drafts, humans publish and send. Publishing is a manual `status` flip, which RLS already enforces for the public site.
+**WhatsApp inbox** (`/admin/pesan`) runs in the site, not in n8n: the webhook saves a message, answers Meta, then `lib/inbox-runner.ts` asks Claude and either sends or leaves a draft. `lib/inbox.ts` holds the rules. A conditional update on `wa_conversations` decides who may send, so AI never answers after the owner took over. If the owner sends in the moment AI is already sending, both go out.
+
+Rule: automation drafts, humans publish and send. Exceptions are listed in `AGENTS.md`. Publishing is a manual `status` flip, which RLS already enforces for the public site.
 
 ## Feature roadmap
 
@@ -99,7 +101,7 @@ Ordered by impact on revenue, not by effort.
 - **Live demo chatbot on the site** (a chat widget answering about your own services). It is the strongest sales asset for an AI chat product. Build on Supabase pgvector + a model API, scoped to your own content.
 - Cloudflare Turnstile on the forms.
 - Booking embed (Cal.com) for the free consultation.
-- Content pipeline: built. See `automation/README.md` (workflows 01 to 04). It stays human-approved: drafts only, you publish.
+- Content pipeline: built. See `automation/README.md` (workflows 01 to 03). It stays human-approved: drafts only, you publish.
 - Testimonials and client logos once you have real ones.
 
 **Later**

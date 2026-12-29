@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-/** Meta Graph API calls: WhatsApp templates, Instagram and Facebook Page posts. Server only. */
+/** Meta Graph API calls: WhatsApp messages, Instagram and Facebook Page posts. Server only. */
 
 /** `uncertain` = Meta may have accepted the request (timeout, 5xx). Never retry those without a human check. */
 export class MetaError extends Error {
@@ -58,6 +58,18 @@ export async function sendWhatsAppTemplate(to: string, template: string, params:
       language: { code: 'id' },
       components: [{ type: 'body', parameters: params.map((text) => ({ type: 'text', text })) }],
     },
+  });
+  return idOf((json.messages as { id?: string }[] | undefined)?.[0]?.id);
+}
+
+/** Sends a free-form text. WhatsApp accepts it only within 24 hours of the customer's last message. */
+export async function sendWhatsAppText(to: string, body: string): Promise<string> {
+  const json = await graph(`${env('WA_PHONE_ID')}/messages`, env('WA_TOKEN'), {
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to,
+    type: 'text',
+    text: { body },
   });
   return idOf((json.messages as { id?: string }[] | undefined)?.[0]?.id);
 }

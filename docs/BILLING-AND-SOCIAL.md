@@ -1,10 +1,11 @@
-# Payment reminders and social posting
+# Payment reminders, WhatsApp inbox and social posting
 
-Both are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron calls the site every 15 minutes.
+All are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron calls the site every 15 minutes.
 
 ## Setup
 
-1. **Database**: in the Supabase SQL editor run `supabase/migrations/0005_billing.sql`, then `0006_social_posts.sql`.
+1. **Database**: in the Supabase SQL editor run `supabase/migrations/0005_billing.sql`, then `0006_social_posts.sql`,
+   then `0007_inbox.sql`. Run 0007 **before** deploying the inbox: without it customer messages cannot be saved.
 2. **Vercel environment**: the Supabase keys, `ADMIN_EMAILS`, `AUTOMATION_SECRET` (`openssl rand -hex 32`) and the
    Meta values below, then redeploy. `RESEND_*` and `LEAD_NOTIFY_EMAIL` are used for alerts to you.
 3. **Schedule**: in Supabase enable the `pg_cron`, `pg_net` and `vault` extensions, then run this once with your values:
@@ -25,7 +26,7 @@ Both are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron 
 
    Check it: `select status_code, content from net._http_response order by created desc limit 5;`
 
-### WhatsApp (payment reminders)
+### WhatsApp (payment reminders and inbox)
 
 1. In Meta for Developers, create a Business app with the WhatsApp product and add a phone number. **Use a separate
    number, not the one on your website**: a number on the API stops working as a normal WhatsApp chat.
@@ -34,8 +35,10 @@ Both are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron 
    Indonesian, exactly the same text) and wait for approval. Add a payment method: Meta charges per message.
 4. Webhook: callback `<site>/api/whatsapp/webhook`, verify token `WA_VERIFY_TOKEN`, subscribe to `messages`, and set
    `WA_APP_SECRET` (App settings > Basic). Without it reminders still go out, but you will not see "Sampai",
-   "Dibaca" or late failures, and client replies are lost. Meta allows one callback per app, so n8n workflow 04
-   needs its own app.
+   "Dibaca" or late failures, and no customer message reaches the inbox.
+5. AI replies: set `ANTHROPIC_API_KEY` (and a monthly spend limit in the Claude console), then choose the mode in
+   `/admin/pesan`. It starts at Mati. Use Draf for the first two weeks, then decide on Otomatis. If n8n workflow 04
+   was ever imported, deactivate it.
 
 ### Instagram and Facebook Page
 
@@ -53,6 +56,19 @@ system user token does not expire.
 - Failures are shown and emailed, never retried on their own: use "Kirim Ulang". "Tidak pasti" means Meta did not
   answer, so the message may have arrived. Ask the client first.
 - After the last reminder you get one email per unpaid bill, to follow up yourself.
+
+## How the inbox behaves
+
+- Only chats to the API number appear, not chats to your normal WhatsApp number.
+- Mati: messages wait for you. Draf: AI writes, you send. Otomatis: AI answers general service questions itself.
+- Always waits for you: existing clients, prices, discounts, complaints, payments, contracts, schedules, photos and
+  files, anything outside the service information, any amount, percentage, time or unknown link in the answer, and
+  chats with 10 automatic replies in 24 hours. Harmless answers can be held too ("24 jam").
+- Answering by hand takes the chat over: AI stays out until "Aktifkan AI Lagi".
+- You get one email when a chat starts waiting, without the message text.
+- WhatsApp allows replies only within 24 hours of the customer's last message.
+- "Tidak pasti" means Meta did not answer, so the message may have arrived. It is never sent again on its own.
+- Chats are deleted after 90 days (by the 15-minute schedule).
 
 ## How social posts behave
 

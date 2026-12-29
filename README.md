@@ -68,4 +68,4 @@ More detail on design decisions, security, and the feature roadmap: [`docs/ARCHI
 
 ## Automation
 
-Lead qualifier, weekly blog drafts, social captions, and a WhatsApp assistant run on n8n. Setup, workflows, tests and limits are in [`automation/README.md`](automation/README.md). Regenerate workflow JSON with `npm run automation:build`. Weekly SEO crawl: `npm run seo -- https://your-domain` (also runs in GitHub Actions; set the repository variable `SITE_URL`).
+Lead qualifier, weekly blog drafts and social captions run on n8n. The WhatsApp inbox with AI replies is part of the site (`/admin/pesan`, see `docs/BILLING-AND-SOCIAL.md`). Setup, workflows, tests and limits are in [`automation/README.md`](automation/README.md). Regenerate workflow JSON with `npm run automation:build`. Weekly SEO crawl: `npm run seo -- https://your-domain` (also runs in GitHub Actions; set the repository variable `SITE_URL`).

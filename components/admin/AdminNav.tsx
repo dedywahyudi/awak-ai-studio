@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 const items = [
   { href: '/admin', label: 'Tulisan', match: (p: string) => p === '/admin' || p.startsWith('/admin/posts') },
   { href: '/admin/tagihan', label: 'Tagihan', match: (p: string) => p.startsWith('/admin/tagihan') },
+  { href: '/admin/pesan', label: 'Pesan', match: (p: string) => p.startsWith('/admin/pesan') },
   { href: '/admin/sosial', label: 'Media Sosial', match: (p: string) => p.startsWith('/admin/sosial') },
 ];
 
