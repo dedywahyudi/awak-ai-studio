@@ -1,16 +1,18 @@
 /** Tiny in-memory stand-in for the parts of supabase-js the runners use, including unique keys.
  * uniques: { table: ['a', 'b'] } for one key, or { table: [['a'], ['b', 'c']] } for several.  Nulls never clash, as in Postgres.
- * End a key with { status: 'sending' } to apply it only to those rows. rpcs: { name: (args) => result } for database functions. */
-export function fakeDb(tables, uniques = {}, rpcs = {}) {
+ * End a key with { status: 'sending' } to apply it only to those rows. rpcs: { name: (args) => result } for database functions.
+ * fails: { 'leads.update': error, 'rpc.name': error } to make one kind of call fail. */
+export function fakeDb(tables, uniques = {}, rpcs = {}, fails = {}) {
   let n = 0;
   return {
-    rpc: async (name, args) => ({ data: rpcs[name](args), error: null }),
+    rpc: async (name, args) => (fails[`rpc.${name}`] ? { data: null, error: fails[`rpc.${name}`] } : { data: rpcs[name](args), error: null }),
     from(name) {
       const rows = (tables[name] ??= []);
       const filters = [];
       let op = 'select', body, one = false, maybe = false, max = Infinity;
       const orders = [];
       const run = () => {
+        if (fails[`${name}.${op}`]) return { data: null, error: fails[`${name}.${op}`] };
         if (op === 'insert') {
           const keys = uniques[name] ?? [];
           const clash = (Array.isArray(keys[0]) ? keys : [keys]).some((key) => {

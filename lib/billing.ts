@@ -104,14 +104,19 @@ export function nextDueDate(due: string, recurrence: Recurrence, anchorDay: numb
   return new Date(Date.UTC(year, month - 1, Math.min(anchorDay, lastDay))).toISOString().slice(0, 10);
 }
 
-/** 0812..., +62 812..., 62812... -> 62812... Returns null when it cannot be a WhatsApp number. */
+/** 0812..., +62 812..., 0062 812..., 62812... -> 62812... Returns null when it cannot be a WhatsApp number. */
 export function normalizeWa(input: string): string | null {
-  const plus = input.trim().startsWith('+');
+  let plus = input.trim().startsWith('+');
   let digits = input.replace(/\D/g, '');
+  // 00 is the international prefix, the same as +.
+  if (!plus && digits.startsWith('00')) {
+    plus = true;
+    digits = digits.slice(2);
+  }
   if (!plus && digits.startsWith('0')) digits = `62${digits.slice(1)}`;
   else if (!plus && digits.startsWith('8')) digits = `62${digits}`;
   if (digits.startsWith('620')) digits = `62${digits.slice(3)}`;
-  return /^[1-9]\d{7,14}$/.test(digits) ? digits : null;
+  return /^(?!620)[1-9]\d{7,14}$/.test(digits) ? digits : null;
 }
 
 export const formatRupiah = (n: number) => `Rp ${Math.round(n).toLocaleString('id-ID')}`;

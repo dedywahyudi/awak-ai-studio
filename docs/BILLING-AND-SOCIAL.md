@@ -1,12 +1,12 @@
-# Payment reminders, invoices, WhatsApp inbox and social posting
+# Leads, payment reminders, invoices, WhatsApp inbox and social posting
 
 All are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron calls the site every 15 minutes.
 
 ## Setup
 
 1. **Database**: in the Supabase SQL editor run `supabase/migrations/0005_billing.sql`, then `0006_social_posts.sql`,
-   then `0007_inbox.sql` and `0008_invoices.sql`. Run them **before** deploying: without 0007 customer messages cannot be
-   saved, without 0008 there are no invoices. 0008 also creates the private `invoices` storage bucket.
+   then `0007_inbox.sql`, `0008_invoices.sql` and `0009_leads.sql`. Run them **before** deploying: without 0007 customer messages cannot be
+   saved, without 0008 there are no invoices, without 0009 leads cannot become clients. 0008 also creates the private `invoices` storage bucket.
 2. **Vercel environment**: the Supabase keys, `ADMIN_EMAILS`, `AUTOMATION_SECRET` (`openssl rand -hex 32`) and the
    Meta values below, then redeploy. `RESEND_*` and `LEAD_NOTIFY_EMAIL` are used for alerts to you.
 3. **Schedule**: in Supabase enable the `pg_cron`, `pg_net` and `vault` extensions, then run this once with your values:
@@ -48,6 +48,18 @@ An Instagram Business or Creator account linked to your Facebook Page, and a tok
 `instagram_content_publish`, `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. Set `IG_USER_ID`,
 `IG_ACCESS_TOKEN`, `FB_PAGE_ID` and `FB_PAGE_ACCESS_TOKEN`. A 60-day token must be renewed before it expires; a
 system user token does not expire.
+
+## How leads behave
+
+- **Lead** (`/admin/lead`) lists what visitors sent through the website form. The site never writes to a lead: Buka
+  WhatsApp and Buka Email open your own app with the text filled in, and you press send. Mark the lead yourself after that.
+- **Jadikan Klien** creates the client from the lead and opens it, ready for the first bill. A lead that only left an email
+  needs a WhatsApp number first. If the number already belongs to a client, you can link the lead to that client.
+- Consent for WhatsApp reminders and invoices stays off. Ask the client, then tick it on the client page.
+- Lepas dari Klien undoes a wrong link: the client stays, the lead returns to Dihubungi.
+- A WhatsApp chat from an unknown number has Jadikan Klien too. From then on the AI no longer replies there by itself.
+- The AI summary, priority and draft only appear when n8n workflow 01 is running (`automation/README.md`).
+- To delete a lead when someone asks for it, delete its row in the Supabase `leads` table.
 
 ## How reminders behave
 

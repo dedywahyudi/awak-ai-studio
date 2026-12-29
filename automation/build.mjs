@@ -243,7 +243,7 @@ return [{ json: { subject: subject, text: lines.join('\n') } }];
 const row = $input.first().json;
 if (!row || row.status !== 'new') return [];
 const j = $('Parse result').first().json;
-return [{ json: { subject: 'Belum dibalas 24 jam: ' + j.lead.nama, text: 'Lead ini masih berstatus "new" setelah 24 jam.\n\n' + j.ai.summary + '\nKontak: ' + j.lead.kontak + (j.waLink ? '\nWhatsApp: ' + j.waLink : '') + '\n\nUbah status di tabel leads setelah dibalas agar pengingat ini berhenti.' } }];
+return [{ json: { subject: 'Belum dibalas 24 jam: ' + j.lead.nama, text: 'Lead ini masih berstatus "new" setelah 24 jam.\n\n' + j.ai.summary + '\nKontak: ' + j.lead.kontak + (j.waLink ? '\nWhatsApp: ' + j.waLink : '') + '\n\nUbah status di /admin/lead setelah dibalas agar pengingat ini berhenti.' } }];
 `,
     { col: 11, row: 0 },
   );

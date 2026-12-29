@@ -52,6 +52,8 @@ export default async function ClientPage({ params }: { params: { id: string } })
     : { data: [], error: null };
   const invoiceError = invoiceLoadError ?? sendError;
   const sends = (sendRows ?? []) as InvoiceSend[];
+  // Fails until migration 0009 has run. Billing never depends on it.
+  const { data: leadRows } = await db.from('leads').select('id, created_at').eq('client_id', client.id).order('created_at', { ascending: false });
   const open = bills.filter((b) => b.status === 'open');
   const closed = bills.filter((b) => b.status !== 'open');
   const today = todayWib();
@@ -62,6 +64,15 @@ export default async function ClientPage({ params }: { params: { id: string } })
         <ArrowLeft size={16} aria-hidden="true" /> Semua tagihan
       </Link>
       <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-strong">{client.name}</h1>
+      {Boolean(leadRows?.length) && (
+        <p className="flex flex-wrap gap-x-4 text-sm">
+          {leadRows?.map((l) => (
+            <Link key={l.id} href={`/admin/lead/${l.id}`} className="inline-flex min-h-11 items-center text-link hover:text-white">
+              Dari formulir, {formatWib(l.created_at)}
+            </Link>
+          ))}
+        </p>
+      )}
       <SetupNotice settings={settings} />
 
       <section className="flex flex-col gap-4">

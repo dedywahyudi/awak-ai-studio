@@ -1,8 +1,9 @@
 import { Resend } from 'resend';
+import { site } from './site.ts';
 import type { LeadInput } from '@/lib/schema';
 
 /** Plain-text only on purpose: user input is never interpolated into HTML. */
-export async function sendLeadEmail(lead: LeadInput): Promise<boolean> {
+export async function sendLeadEmail(lead: LeadInput, leadId: string | null): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
   const to = process.env.LEAD_NOTIFY_EMAIL;
@@ -25,6 +26,7 @@ export async function sendLeadEmail(lead: LeadInput): Promise<boolean> {
       `Halaman: ${lead.sourcePage}`,
       '',
       lead.deskripsi,
+      ...(leadId ? ['', `Buka di admin: ${site.url}/admin/lead/${leadId}`] : []),
     ].join('\n'),
   });
   if (error) throw new Error(error.message);

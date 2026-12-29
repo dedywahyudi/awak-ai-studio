@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { discardDraft, markDone, setTakenOver } from '@/app/admin/pesan/actions';
 import { ActionButton } from '@/components/admin/fields';
 import { AutoRefresh, ReplyForm } from '@/components/admin/Inbox';
+import { ConvertChatForm } from '@/components/admin/LeadForms';
 import { Badge } from '@/components/ui/Badge';
 import { Container } from '@/components/ui/Section';
 import { formatWib } from '@/lib/admin';
@@ -19,7 +20,7 @@ export default async function ChatPage({ params }: { params: { waId: string } })
   const db = getServiceClient();
   const { waId } = params;
   if (!db || !isWaId(waId)) notFound();
-  const [{ data: chatRow }, { data: messageRows }, { data: clientRow }] = await Promise.all([
+  const [{ data: chatRow }, { data: messageRows }, { data: clientRow, error: clientError }] = await Promise.all([
     db.from('wa_conversations').select('*').eq('wa_id', waId).maybeSingle(),
     db.from('wa_messages').select('*').eq('wa_id', waId).order('id', { ascending: false }).limit(100),
     db.from('clients').select('id, name').eq('whatsapp', waId).limit(1).maybeSingle(),
@@ -47,6 +48,13 @@ export default async function ChatPage({ params }: { params: { waId: string } })
         </div>
         <ActionButton action={setTakenOver.bind(null, waId, !chat.taken_over)}>{chat.taken_over ? 'Aktifkan AI Lagi' : 'Ambil Alih'}</ActionButton>
       </div>
+
+      {!client && !clientError && (
+        <details className="rounded-card border border-line bg-card px-5 py-2">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-link hover:text-white">Jadikan Klien</summary>
+          <ConvertChatForm waId={waId} name={chat.profile_name} />
+        </details>
+      )}
 
       <ol aria-label="Percakapan" className="flex flex-col gap-3">
         {messages.map((m) => {

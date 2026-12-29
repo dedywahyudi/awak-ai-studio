@@ -4,7 +4,7 @@ Three workflows that run next to the website. Everything that reaches the public
 
 | # | Workflow | Trigger | What it does | You do |
 |---|---|---|---|---|
-| 01 | Lead qualifier | Website form (webhook) | Claude classifies the lead, scores priority, drafts a WhatsApp reply, saves it on the `leads` row, emails you. Reminds you after 24h if status is still `new`. | Tap the `wa.me` link, edit the draft, send. |
+| 01 | Lead qualifier | Website form (webhook) | Claude classifies the lead, scores priority, drafts a WhatsApp reply, saves it on the `leads` row, emails you. Reminds you after 24h if status is still `new`. | Tap the `wa.me` link or open `/admin/lead`, edit the draft, send, then mark the lead Dihubungi. |
 | 02 | Blog draft | Monday 08:00, or manual webhook | Takes the next topic from `content_topics`, writes a draft with Claude, saves it as `status='draft'`, emails the full text. | Fact-check, then set `status='published'` in Supabase. |
 | 03 | Social captions | Supabase webhook when a post becomes published | Revalidates the site, drafts Instagram, TikTok and carousel copy into `social_drafts`, emails it. | Post it yourself. |
 
