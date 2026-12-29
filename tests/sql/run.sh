@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the invoice and lead functions on a throwaway local Postgres. Needs initdb, pg_ctl and psql on the PATH.
+# Tests the invoice, lead and content functions on a throwaway local Postgres. Needs initdb, pg_ctl and psql on the PATH.
 # Usage: bash tests/sql/run.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -21,8 +21,12 @@ sql -f supabase/migrations/0008_invoices.sql
 sql -c "insert into leads (nama, nama_bisnis, kontak, jenis_kebutuhan, deskripsi, status) values ('Lead lama', 'Usaha', '0812', 'Asisten AI', 'Butuh bot', 'closed')"
 sql -f supabase/migrations/0009_leads.sql
 sql -f supabase/migrations/0009_leads.sql
+sql -c "insert into social_posts (caption, image_url, channels, status, scheduled_at) values ('Posting lama', 'https://x.test/lama.jpg', '{instagram}', 'scheduled', now())"
+sql -f supabase/migrations/0010_content_studio.sql
+sql -f supabase/migrations/0010_content_studio.sql
 sql -f tests/sql/invoices.sql
 sql -f tests/sql/leads.sql
+sql -f tests/sql/content.sql
 
 fail() { echo "FAIL: $1"; exit 1; }
 
@@ -85,6 +89,27 @@ id=$(sql -c "select t.lead('lambat2')")
 slow "t.convert('$id', '6281400000005')"
 slow_ready
 [ "$(sql -c "select convert_chat('6281400000005', 'Sari')->>'result'")" = exists ] || fail "the chat did not wait for the number"
+wait
+
+# Tulis Draf pressed twice at once: one press writes.
+set=$(sql -c "select gen_random_uuid()")
+pids=()
+for i in 1 2 3 4 5; do sql -c "select t.claim('$set')->>'claimed'" >>"$dir/claims" & pids+=($!); done
+for p in "${pids[@]}"; do wait "$p"; done
+[ "$(grep -c true "$dir/claims")" = 1 ] || fail "several presses write one set"
+
+# An edit and the posting job on one post: whoever comes second waits, so the job sees the edit and the edit sees the job.
+post=$(sql -c "select t.carousel()")
+seen=$(sql -c "select updated_at from social_posts where id = '$post'")
+slow "t.save('$post', '$seen', 'draft')"
+slow_ready
+[ "$(sql -c "insert into social_post_results (post_id, channel) values ('$post', 'instagram'); select status || caption from social_posts where id = '$post'")" = draftBaru ] || fail "the job did not wait for the edit"
+wait
+post=$(sql -c "select t.carousel()")
+seen=$(sql -c "select updated_at from social_posts where id = '$post'")
+sql -c "begin; insert into social_post_results (post_id, channel) values ('$post', 'instagram'); select pg_sleep(1.5); commit" >/dev/null &
+slow_ready
+[ "$(sql -c "select t.save('$post', '$seen')->>'result'")" = posted ] || fail "the edit did not wait for the job"
 wait
 
 echo 'sql ok'

@@ -42,6 +42,7 @@ export function fakeDb(tables, uniques = {}, rpcs = {}, fails = {}) {
         insert: (b) => ((op = 'insert'), (body = b), q),
         update: (b) => ((op = 'update'), (body = b), q),
         eq: (k, v) => (filters.push((r) => r[k] === v), q),
+        is: (k, v) => (filters.push((r) => (r[k] ?? null) === v), q),
         in: (k, v) => (filters.push((r) => v.includes(r[k])), q),
         lt: (k, v) => (filters.push((r) => r[k] < v), q),
         lte: (k, v) => (filters.push((r) => r[k] <= v), q),

@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { hasMark, MARK_ERROR } from '@/lib/content';
 import { allColumns, fromWibInput, postSchema, type AdminFormState, type AdminPost, type PostInput } from '@/lib/admin';
 import { createAuthClient, adminEmails, requireAdmin } from '@/lib/supabase/auth';
 import { getServiceClient } from '@/lib/supabase/server';
@@ -96,6 +97,12 @@ export async function savePost(id: string | null, _prev: AdminFormState, formDat
     status = 'draft';
   }
   if (status === 'scheduled' && !scheduledAt && !existing?.scheduled_at) errors.scheduledAt = 'Pilih tanggal dan jam terbit.';
+  // The mark AI drafts use for claims it could not verify. Never let one go public.
+  if (status !== 'draft') {
+    if (hasMark(input.title, input.content)) errors.content = MARK_ERROR;
+    if (hasMark(input.excerpt)) errors.excerpt = MARK_ERROR;
+    if (hasMark(input.instagramCaption)) errors.instagramCaption = MARK_ERROR;
+  }
   if (Object.keys(errors).length) return { ok: false, message: 'Periksa kolom yang ditandai.', errors };
 
   // Instagram: pending only while the post is approved (scheduled or published) and the box is ticked.

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Slide } from './content.ts';
 
 /** Pure rules for social posts written in /admin/sosial. */
 export const channels = { instagram: 'Instagram', facebook: 'Facebook Page' } as const;
@@ -13,7 +14,15 @@ export interface SocialPost {
   status: 'draft' | 'scheduled';
   scheduled_at: string | null;
   updated_at: string;
+  /** Carousels from the content studio (migration 0010). Posts made by hand have none of these. */
+  set_id?: string | null;
+  slides?: Slide[] | null;
+  image_urls?: string[];
 }
+/** The pictures to post, in order. */
+export const postImages = (post: Pick<SocialPost, 'image_url' | 'image_urls'>): string[] =>
+  post.image_urls?.length ? post.image_urls : post.image_url ? [post.image_url] : [];
+
 export interface SocialResult {
   id: string;
   post_id: string;

@@ -29,6 +29,7 @@ export async function saveSocialPost(id: string | null, _prev: ActionResult, for
     existing = data as SocialPost | null;
     if (!existing) return { ok: false, message: 'Posting tidak ditemukan.' };
     if (results?.length) return { ok: false, message: 'Posting ini sudah diproses dan tidak bisa diubah.' };
+    if (existing.slides) return { ok: false, message: 'Carousel diubah di halaman kontennya.' };
   }
 
   const parsed = socialSchema.safeParse({

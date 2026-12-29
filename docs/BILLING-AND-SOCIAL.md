@@ -5,8 +5,8 @@ All are run from `/admin` (sign-in setup: `docs/SCHEDULING.md`). Supabase Cron c
 ## Setup
 
 1. **Database**: in the Supabase SQL editor run `supabase/migrations/0005_billing.sql`, then `0006_social_posts.sql`,
-   then `0007_inbox.sql`, `0008_invoices.sql` and `0009_leads.sql`. Run them **before** deploying: without 0007 customer messages cannot be
-   saved, without 0008 there are no invoices, without 0009 leads cannot become clients. 0008 also creates the private `invoices` storage bucket.
+   then `0007_inbox.sql`, `0008_invoices.sql`, `0009_leads.sql` and `0010_content_studio.sql`. Run them **before** deploying: without 0007 customer messages cannot be
+   saved, without 0008 there are no invoices, without 0009 leads cannot become clients, without 0010 the content studio stays off. 0008 also creates the private `invoices` storage bucket.
 2. **Vercel environment**: the Supabase keys, `ADMIN_EMAILS`, `AUTOMATION_SECRET` (`openssl rand -hex 32`) and the
    Meta values below, then redeploy. `RESEND_*` and `LEAD_NOTIFY_EMAIL` are used for alerts to you.
 3. **Schedule**: in Supabase enable the `pg_cron`, `pg_net` and `vault` extensions, then run this once with your values:
@@ -103,5 +103,25 @@ system user token does not expire.
 
 - Only posts you approved go out, within about 15 minutes of the chosen time. Each channel posts once.
 - A post more than 24 hours late is not sent; it shows as "Terlewat" and you pick a new time.
+- Before posting, the job checks that the post is still the approved version. For carousels, an edit is either used or
+  refused. A hand-made post saved in the same second it goes out can still go out in its old version.
 - Blog posts keep their own Instagram option (`docs/SCHEDULING.md`). That job runs separately.
 - Uploaded images are public (Instagram and Facebook fetch them by URL). Unused images stay in the `social` bucket.
+
+## How the content studio behaves
+
+`/admin/sosial`, then "Buat dengan AI". Needs `ANTHROPIC_API_KEY` and migration 0010.
+
+- One topic becomes an Instagram carousel (also for the Facebook Page, if ticked) and a TikTok script. Artikel web makes
+  a draft in Tulisan; the blog itself is offline.
+- The AI may use only your topic, your note and the content of this website. What it cannot support is marked
+  `[PERLU DIVERIFIKASI: ...]`, and nothing with that mark can be approved. This also holds for articles in Tulisan.
+- Digits that appear nowhere in those sources are listed, and you confirm them. Numbers written as words ("dua kali
+  lipat"), and small counts that also occur somewhere on the site ("5 klien"), are not noticed: read for them yourself.
+- "Setujui dan Jadwalkan" uploads exactly the pictures on your screen. Until you approve a change or save a draft, the
+  previously approved version stays scheduled.
+- TikTok does not allow a tool like this to post to your own account, so you post by hand. At the planned time you get
+  one email (`LEAD_NOTIFY_EMAIL`) with a link to the script, caption and slides.
+- Each Tulis Draf, Tulis Ulang and Sarankan 5 Ide is one paid AI request. Artikel web adds a second one.
+- Saved ideas are the same list (`content_topics`) that n8n workflow 02 takes its blog topics from.
+- **Before relying on the schedule**, post one test carousel to Instagram and the Facebook Page and look at both.
